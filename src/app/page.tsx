@@ -702,7 +702,7 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">
-                    {locale === 'ar' ? 'Ù†Ø¸Ø§Ù… Ø§Ù„Ø³Ù„Ø§Ù…Ø© ÙˆØ§Ù„ØµØ­Ø© Ø§Ù„Ù…Ù‡Ù†ÙŠØ©' : 'Safety & HSE Platform'}
+                    {locale === 'ar' ? '\u0645\u0646\u0635\u0629 \u0633\u0644\u0627\u0645\u062a\u064a \u0627\u0644\u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}
                   </h1>
                   <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">
                     {locale === 'ar' ? dict.appSubtitle : 'Unified light-cyan HSE workspace'}
@@ -717,7 +717,7 @@ export default function HomePage() {
                     onChange={(e) => setActiveWorkspaceId(e.target.value || null)}
                     className="max-w-full shrink-0 rounded-xl border border-cyan-300 bg-cyan-50 px-3 py-2 text-xs font-medium text-cyan-950"
                   >
-                    <option value="">{isAr ? 'Ø§Ù„ÙƒÙ„ / ØºÙŠØ± Ù…Ø­Ø¯Ø¯' : 'All / Unassigned'}</option>
+                    <option value="">{isAr ? '\u0627\u0644\u0643\u0644 / \u063a\u064a\u0631 \u0645\u062d\u062f\u062f' : 'All / Unassigned'}</option>
                     {workspaces.map((ws) => (
                       <option key={ws.id} value={ws.id}>
                         {ws.name}
