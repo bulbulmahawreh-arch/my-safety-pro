@@ -1,9 +1,16 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   AuditLogEntry,
+  SafetyRecordSmart,
+  SafetySector,
+  SafetySeverity,
+  SafetyStatus,
   SectorProfileConfig,
   SectorType,
   StopWorkAuthorityRecord,
 } from '../types/hse-core';
+
+export const DEFAULT_WORKSPACE_ID = 'dbafd1ff-630a-4970-b790-10e35c6a90d4';
 
 export const SECTOR_PROFILES: Record<SectorType, SectorProfileConfig> = {
   universal: {
@@ -193,4 +200,107 @@ export function saveStopWorkRecords(
   items: StopWorkAuthorityRecord[]
 ): void {
   writeList(workspaceId, 'swa', items);
+}
+
+export function hasClosureProof(
+  record: Pick<SafetyRecordSmart, 'attachments' | 'metadata'>
+): boolean {
+  const hasAttachments =
+    Array.isArray(record.attachments) && record.attachments.length > 0;
+  const closureNote =
+    typeof record.metadata?.closure_note === 'string'
+      ? record.metadata.closure_note.trim()
+      : '';
+  return hasAttachments || closureNote.length > 0;
+}
+
+export function estimateRiskScore(
+  metadata?: SafetyRecordSmart['metadata']
+): number {
+  const likelihood = Math.min(5, Math.max(1, Number(metadata?.likelihood ?? 3)));
+  const impact = Math.min(5, Math.max(1, Number(metadata?.impact ?? 3)));
+  return likelihood * impact;
+}
+
+export async function listSmartSafetyRecords(
+  supabase: SupabaseClient,
+  filters?: {
+    workspaceId?: string;
+    sector?: SafetySector | 'all';
+    siteName?: string | 'all';
+    status?: SafetyStatus | 'all';
+    severity?: SafetySeverity | 'all';
+  }
+): Promise<SafetyRecordSmart[]> {
+  let query = supabase
+    .from('safety_records')
+    .select('*')
+    .eq('workspace_id', filters?.workspaceId ?? DEFAULT_WORKSPACE_ID)
+    .order('created_at', { ascending: false });
+
+  if (filters?.sector && filters.sector !== 'all') {
+    query = query.eq('sector', filters.sector);
+  }
+  if (filters?.siteName && filters.siteName !== 'all') {
+    query = query.eq('site_name', filters.siteName);
+  }
+  if (filters?.status && filters.status !== 'all') {
+    query = query.eq('status', filters.status);
+  }
+  if (filters?.severity && filters.severity !== 'all') {
+    query = query.eq('severity', filters.severity);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return (data ?? []) as SafetyRecordSmart[];
+}
+
+export async function upsertSmartSafetyRecord(
+  supabase: SupabaseClient,
+  record: SafetyRecordSmart,
+  actor?: { name?: string; role?: string }
+): Promise<SafetyRecordSmart> {
+  if (record.status === 'مغلق' && !hasClosureProof(record)) {
+    throw new Error(
+      'يلزم إرفاق مرفق إثبات أو كتابة ملاحظة إغلاق (closure_note) قبل إغلاق السجل.'
+    );
+  }
+
+  const workspaceId = record.workspace_id || DEFAULT_WORKSPACE_ID;
+  const metadata = {
+    likelihood: 3,
+    impact: 3,
+    ...(record.metadata ?? {}),
+  };
+
+  const payload: SafetyRecordSmart = {
+    ...record,
+    workspace_id: workspaceId,
+    sector: record.sector || 'universal',
+    site_name: record.site_name || 'القسطل',
+    record_type: record.record_type || 'hazard',
+    risk_score: record.risk_score ?? estimateRiskScore(metadata),
+    attachments: Array.isArray(record.attachments) ? record.attachments : [],
+    metadata,
+  };
+
+  const { data, error } = await supabase
+    .from('safety_records')
+    .upsert(payload)
+    .select()
+    .single();
+
+  if (error) throw error;
+
+  appendAuditLog({
+    workspaceId,
+    moduleName: 'Safety Records',
+    action: record.id ? 'UPDATE_SAFETY_RECORD' : 'CREATE_SAFETY_RECORD',
+    actorName: actor?.name || 'HSE System',
+    actorRole: actor?.role || 'Safety Manager',
+    details: `${payload.site_name} | ${payload.sector} | ${payload.status} | score=${payload.risk_score}`,
+  });
+
+  return data as SafetyRecordSmart;
 }

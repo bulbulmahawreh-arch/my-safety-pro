@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { SyncQueueBar } from '../components/SyncQueueBar';
 import { loadLocalClinicLogs } from '../lib/clinicDemoAdapter';
@@ -83,19 +83,19 @@ const ALLOWED_TABS: ActiveTabKey[] = [
 
 function formatTaskStatusAr(status: unknown): string {
   const raw = String(status ?? '').trim();
-  if (!raw) return 'مفتوح';
+  if (!raw) return 'Ù…ÙØªÙˆØ­';
   const key = raw.toLowerCase();
-  if (key === 'open' || raw === 'مفتوح') return 'مفتوح';
-  if (key === 'in_progress' || key === 'in progress' || raw === 'قيد المعالجة') return 'قيد المعالجة';
-  if (key === 'closed' || raw === 'مغلق') return 'مغلق';
-  if (key === 'active' || raw === 'نشط' || raw === 'معتمد') return 'معتمد';
+  if (key === 'open' || raw === 'Ù…ÙØªÙˆØ­') return 'Ù…ÙØªÙˆØ­';
+  if (key === 'in_progress' || key === 'in progress' || raw === 'Ù‚ÙŠØ¯ Ø§Ù„Ù…Ø¹Ø§Ù„Ø¬Ø©') return 'Ù‚ÙŠØ¯ Ø§Ù„Ù…Ø¹Ø§Ù„Ø¬Ø©';
+  if (key === 'closed' || raw === 'Ù…ØºÙ„Ù‚') return 'Ù…ØºÙ„Ù‚';
+  if (key === 'active' || raw === 'Ù†Ø´Ø·' || raw === 'Ù…Ø¹ØªÙ…Ø¯') return 'Ù…Ø¹ØªÙ…Ø¯';
   return raw;
 }
 
 function formatTaskZoneAr(zone: unknown): string {
   const raw = String(zone ?? '').trim();
-  if (!raw) return 'عام';
-  if (raw.toLowerCase() === 'general') return 'عام';
+  if (!raw) return 'Ø¹Ø§Ù…';
+  if (raw.toLowerCase() === 'general') return 'Ø¹Ø§Ù…';
   return raw;
 }
 
@@ -109,7 +109,7 @@ class TabErrorBoundary extends Component<
   }
 
   static getDerivedStateFromError(error: Error) {
-    return { hasError: true, message: error?.message || 'حدث خطأ أثناء تحميل التبويب.' };
+    return { hasError: true, message: error?.message || 'Ø­Ø¯Ø« Ø®Ø·Ø£ Ø£Ø«Ù†Ø§Ø¡ ØªØ­Ù…ÙŠÙ„ Ø§Ù„ØªØ¨ÙˆÙŠØ¨.' };
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
@@ -120,14 +120,14 @@ class TabErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <div className="space-y-2 rounded-xl border border-cyan-300 bg-cyan-50 p-5 text-cyan-950">
-          <div className="font-bold">تعذر تشغيل تبويب: {this.props.tabName}</div>
+          <div className="font-bold">ØªØ¹Ø°Ø± ØªØ´ØºÙŠÙ„ ØªØ¨ÙˆÙŠØ¨: {this.props.tabName}</div>
           <p className="text-sm text-cyan-800">{this.state.message}</p>
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, message: '' })}
             className="rounded-xl bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#075985]"
           >
-            إعادة محاولة التبويب
+            Ø¥Ø¹Ø§Ø¯Ø© Ù…Ø­Ø§ÙˆÙ„Ø© Ø§Ù„ØªØ¨ÙˆÙŠØ¨
           </button>
         </div>
       );
@@ -210,14 +210,14 @@ export default function HomePage() {
       const safeLogs = Array.isArray(clinicRes)
         ? clinicRes
         : ((clinicRes as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-  const localRecs = loadLocalSafetyRecords() as unknown as SafetyRecord[];
-  const remoteRecs = asArray<SafetyRecord>(safeRecords);
-  const mergedMap = new Map<string, SafetyRecord>();
-  for (const r of [...localRecs, ...remoteRecs]) {
-    const key = String((r as any)?.id ?? (r as any)?.reference_code ?? '');
-    if (key && !mergedMap.has(key)) mergedMap.set(key, r);
-  }
-  setSafetyRecords(Array.from(mergedMap.values()));
+      const localRecs = loadLocalSafetyRecords() as unknown as SafetyRecord[];
+      const remoteRecs = asArray<SafetyRecord>(safeRecords);
+      const mergedMap = new Map<string, SafetyRecord>();
+      for (const r of [...localRecs, ...remoteRecs]) {
+        const key = String((r as any)?.id ?? (r as any)?.reference_code ?? '');
+        if (key && !mergedMap.has(key)) mergedMap.set(key, r);
+      }
+      setSafetyRecords(Array.from(mergedMap.values()));
       const localClinicLogs = loadLocalClinicLogs() as unknown as ClinicEmergencyEntry[];
       const remoteClinicLogs = asArray<ClinicEmergencyEntry>(safeLogs);
       const clinicMap = new Map<string, ClinicEmergencyEntry>();
@@ -285,11 +285,11 @@ export default function HomePage() {
         workspace_id: activeWorkspaceId ?? resolvedWorkspaceId,
       } as Parameters<typeof addSafetyRecord>[0]);
       setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
-      setStatusBanner(t.common?.savedSuccess || 'تم الحفظ بنجاح.');
+      setStatusBanner(t.common?.savedSuccess || 'ØªÙ… Ø§Ù„Ø­ÙØ¸ Ø¨Ù†Ø¬Ø§Ø­.');
     } catch {
-      const hazard = String(record.hazard ?? record.hazard_title ?? record.title ?? 'بلاغ سلامة');
-      const zone = String(record.zone ?? record.zone_name ?? record.location ?? 'عام');
-      const action = String(record.action ?? record.corrective_action ?? 'حفظ محلي - وضع تجريبي');
+      const hazard = String(record.hazard ?? record.hazard_title ?? record.title ?? 'Ø¨Ù„Ø§Øº Ø³Ù„Ø§Ù…Ø©');
+      const zone = String(record.zone ?? record.zone_name ?? record.location ?? 'Ø¹Ø§Ù…');
+      const action = String(record.action ?? record.corrective_action ?? 'Ø­ÙØ¸ Ù…Ø­Ù„ÙŠ - ÙˆØ¶Ø¹ ØªØ¬Ø±ÙŠØ¨ÙŠ');
       const severity = String(record.severity ?? 'medium');
       const status = String(record.status ?? 'open');
 
@@ -314,21 +314,44 @@ export default function HomePage() {
       } as unknown as SafetyRecord;
 
       setSafetyRecords((prev) => [fallbackRecord, ...prev]);
-      setStatusBanner('تم الحفظ محلياً (وضع تجريبي)');
+      setStatusBanner('ØªÙ… Ø§Ù„Ø­ÙØ¸ Ù…Ø­Ù„ÙŠØ§Ù‹ (ÙˆØ¶Ø¹ ØªØ¬Ø±ÙŠØ¨ÙŠ)');
     }
   };
 
-  const handleChangeSafetyStatus = useCallback(async (id: string, status: SafetyRecord['status']) => {
-    const result = await updateSafetyStatus(id, status, activeWorkspaceId ?? resolvedWorkspaceId);
-    setSafetyRecords(Array.isArray(result) ? result : (result?.records ?? []));
-    try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
-    setStatusBanner(t.common?.updatedSuccess || 'تم التحديث بنجاح.');
-  }, [activeWorkspaceId, resolvedWorkspaceId, t]);
+  const handleChangeSafetyStatus = useCallback(
+    async (
+      id: string,
+      status: SafetyRecord['status'],
+      closureProof?: Parameters<typeof updateSafetyStatus>[3]
+    ) => {
+      const result = await updateSafetyStatus(
+        id,
+        status as Parameters<typeof updateSafetyStatus>[1],
+        activeWorkspaceId ?? resolvedWorkspaceId,
+        closureProof
+      );
+      if (Array.isArray(result)) {
+        setSafetyRecords(result as unknown as SafetyRecord[]);
+      } else if (result && typeof result === 'object' && 'id' in result) {
+        const updated = result as unknown as SafetyRecord;
+        setSafetyRecords((prev) =>
+          prev.map((row) => (String((row as any)?.id) === String(id) ? { ...row, ...updated } : row))
+        );
+      } else {
+        await refreshRecords(resolvedWorkspaceId);
+      }
+      try {
+        await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id });
+      } catch {}
+      setStatusBanner(t.common?.updatedSuccess || 'ØªÙ… Ø§Ù„ØªØ­Ø¯ÙŠØ« Ø¨Ù†Ø¬Ø§Ø­.');
+    },
+    [activeWorkspaceId, resolvedWorkspaceId, refreshRecords, t]
+  );
 
   const handleDeleteSafety = useCallback(async (id: string) => {
     const result = await deleteSafetyRecord(id, activeWorkspaceId ?? resolvedWorkspaceId);
     setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
-    setStatusBanner(t.common?.deletedSuccess || 'تم الحذف بنجاح.');
+    setStatusBanner(t.common?.deletedSuccess || 'ØªÙ… Ø§Ù„Ø­Ø°Ù Ø¨Ù†Ø¬Ø§Ø­.');
   }, [activeWorkspaceId, resolvedWorkspaceId, t]);
 
   useEffect(() => {
@@ -338,9 +361,19 @@ export default function HomePage() {
       void handleDeleteSafety(id);
     };
     const onStatusChangeEvent = (event: Event) => {
-      const detail = (event as CustomEvent<{ id?: string; status?: SafetyRecord['status'] }>).detail;
+      const detail = (
+        event as CustomEvent<{
+          id?: string;
+          status?: SafetyRecord['status'];
+          closureProof?: Parameters<typeof updateSafetyStatus>[3];
+        }>
+      ).detail;
       if (!detail?.id || !detail?.status) return;
-      void handleChangeSafetyStatus(detail.id, detail.status);
+      void handleChangeSafetyStatus(detail.id, detail.status, detail.closureProof).catch((err) => {
+        setStatusBanner(
+          err instanceof Error ? err.message : 'ØªØ¹Ø°Ø± ØªØ­Ø¯ÙŠØ« Ø­Ø§Ù„Ø© Ø§Ù„Ø³Ø¬Ù„.'
+        );
+      });
     };
     window.addEventListener('safety-record-delete', onDeleteRecordEvent as EventListener);
     window.addEventListener('safety-record-status-change', onStatusChangeEvent as EventListener);
@@ -353,7 +386,7 @@ export default function HomePage() {
   const handleAddClinic = async (entry: ClinicEmergencyEntry) => {
     const result = await addClinicLog(entry, activeWorkspaceId ?? resolvedWorkspaceId);
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
-    setStatusBanner(t.common?.savedSuccess || 'تم الحفظ بنجاح.');
+    setStatusBanner(t.common?.savedSuccess || 'ØªÙ… Ø§Ù„Ø­ÙØ¸ Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleChangeClinicStatus = async (id: string, status: ClinicEmergencyEntry['status']) => {
@@ -364,55 +397,55 @@ export default function HomePage() {
     );
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
     try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
-    setStatusBanner(t.common?.updatedSuccess || 'تم التحديث بنجاح.');
+    setStatusBanner(t.common?.updatedSuccess || 'ØªÙ… Ø§Ù„ØªØ­Ø¯ÙŠØ« Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleDeleteClinic = async (id: string) => {
     const result = await deleteClinicLog(id, activeWorkspaceId ?? resolvedWorkspaceId);
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
-    setStatusBanner(t.common?.deletedSuccess || 'تم الحذف بنجاح.');
+    setStatusBanner(t.common?.deletedSuccess || 'ØªÙ… Ø§Ù„Ø­Ø°Ù Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleSaveDepartments = (items: DepartmentItem[]) => {
     setDepartments(items);
     void saveDepartments(items);
-    setStatusBanner('تم حفظ الأقسام بنجاح.');
+    setStatusBanner('ØªÙ… Ø­ÙØ¸ Ø§Ù„Ø£Ù‚Ø³Ø§Ù… Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleSaveZones = (items: ZoneItem[]) => {
     setZones(items);
     void saveZones(items);
-    setStatusBanner('تم حفظ المناطق بنجاح.');
+    setStatusBanner('ØªÙ… Ø­ÙØ¸ Ø§Ù„Ù…Ù†Ø§Ø·Ù‚ Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleSaveVehicles = (items: VehicleInspectionEntry[]) => {
     setVehicles(items);
     void saveVehicleInspections(items);
-    setStatusBanner('تم حفظ فحوصات المركبات بنجاح.');
+    setStatusBanner('ØªÙ… Ø­ÙØ¸ ÙØ­ÙˆØµØ§Øª Ø§Ù„Ù…Ø±ÙƒØ¨Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleSavePermits = (items: WorkPermitEntry[]) => {
     setPermits(items);
     void saveWorkPermits(items);
-    setStatusBanner('تم حفظ تصاريح العمل بنجاح.');
+    setStatusBanner('ØªÙ… Ø­ÙØ¸ ØªØµØ§Ø±ÙŠØ­ Ø§Ù„Ø¹Ù…Ù„ Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleSaveAlarms = (items: FireAlarmEntry[]) => {
     setAlarms(items);
     void saveFireAlarms(items);
-    setStatusBanner('تم حفظ بيانات الإنذار المبكر بنجاح.');
+    setStatusBanner('ØªÙ… Ø­ÙØ¸ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¥Ù†Ø°Ø§Ø± Ø§Ù„Ù…Ø¨ÙƒØ± Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleSaveTrainings = (items: TrainingSessionEntry[]) => {
     setTrainings(items);
     void saveTrainingSessions(items);
-    setStatusBanner('تم حفظ الجلسات التدريبية بنجاح.');
+    setStatusBanner('ØªÙ… Ø­ÙØ¸ Ø§Ù„Ø¬Ù„Ø³Ø§Øª Ø§Ù„ØªØ¯Ø±ÙŠØ¨ÙŠØ© Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const handleSaveRisks = (items: RiskAssessmentEntry[]) => {
     setRisks(items);
     void saveRiskAssessments(items);
-    setStatusBanner('تم حفظ تقييمات المخاطر بنجاح.');
+    setStatusBanner('ØªÙ… Ø­ÙØ¸ ØªÙ‚ÙŠÙŠÙ…Ø§Øª Ø§Ù„Ù…Ø®Ø§Ø·Ø± Ø¨Ù†Ø¬Ø§Ø­.');
   };
 
   const openSafetyHazardComposer = useCallback(() => {
@@ -434,14 +467,14 @@ export default function HomePage() {
   }, []);
 
   const navItems: { key: ActiveTabKey; label: string; icon: any }[] = [
-    { key: 'safety_risk', label: locale === 'ar' ? 'سجل المخاطر والتفتيش' : 'Safety Risk & Inspection', icon: ShieldAlert },
-    { key: 'clinic_emergency', label: locale === 'ar' ? 'العيادة والطوارئ' : 'Clinic & Emergency', icon: Siren },
-    { key: 'evacuation_plan', label: locale === 'ar' ? 'خطة الإخلاء والطوارئ' : 'Evacuation Plan', icon: BellRing },
-    { key: 'permits_equipment', label: locale === 'ar' ? 'التصاريح والمعدات' : 'Permits & Equipment', icon: Flame },
-    { key: 'training_awareness', label: locale === 'ar' ? 'التدريب والتوعية' : 'Training & Awareness', icon: GraduationCap },
-    { key: 'risk_analysis', label: locale === 'ar' ? 'تحليل المخاطر' : 'Risk Analysis', icon: BarChart3 },
-    { key: 'ready_forms', label: locale === 'ar' ? 'النماذج الجاهزة' : 'Ready Forms', icon: FileCheck },
-    { key: 'settings_zones', label: locale === 'ar' ? 'الإعدادات والمناطق' : 'Settings & Zones', icon: Settings },
+    { key: 'safety_risk', label: locale === 'ar' ? 'Ø³Ø¬Ù„ Ø§Ù„Ù…Ø®Ø§Ø·Ø± ÙˆØ§Ù„ØªÙØªÙŠØ´' : 'Safety Risk & Inspection', icon: ShieldAlert },
+    { key: 'clinic_emergency', label: locale === 'ar' ? 'Ø§Ù„Ø¹ÙŠØ§Ø¯Ø© ÙˆØ§Ù„Ø·ÙˆØ§Ø±Ø¦' : 'Clinic & Emergency', icon: Siren },
+    { key: 'evacuation_plan', label: locale === 'ar' ? 'Ø®Ø·Ø© Ø§Ù„Ø¥Ø®Ù„Ø§Ø¡ ÙˆØ§Ù„Ø·ÙˆØ§Ø±Ø¦' : 'Evacuation Plan', icon: BellRing },
+    { key: 'permits_equipment', label: locale === 'ar' ? 'Ø§Ù„ØªØµØ§Ø±ÙŠØ­ ÙˆØ§Ù„Ù…Ø¹Ø¯Ø§Øª' : 'Permits & Equipment', icon: Flame },
+    { key: 'training_awareness', label: locale === 'ar' ? 'Ø§Ù„ØªØ¯Ø±ÙŠØ¨ ÙˆØ§Ù„ØªÙˆØ¹ÙŠØ©' : 'Training & Awareness', icon: GraduationCap },
+    { key: 'risk_analysis', label: locale === 'ar' ? 'ØªØ­Ù„ÙŠÙ„ Ø§Ù„Ù…Ø®Ø§Ø·Ø±' : 'Risk Analysis', icon: BarChart3 },
+    { key: 'ready_forms', label: locale === 'ar' ? 'Ø§Ù„Ù†Ù…Ø§Ø°Ø¬ Ø§Ù„Ø¬Ø§Ù‡Ø²Ø©' : 'Ready Forms', icon: FileCheck },
+    { key: 'settings_zones', label: locale === 'ar' ? 'Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ÙˆØ§Ù„Ù…Ù†Ø§Ø·Ù‚' : 'Settings & Zones', icon: Settings },
   ];
 
   const activeNavLabel = navItems.find((n) => n.key === activeTab)?.label ?? '';
@@ -450,7 +483,7 @@ export default function HomePage() {
   const openSafetyCount = useMemo(
     () =>
       (Array.isArray(safetyRecords) ? safetyRecords : []).filter((r: any) =>
-        ['open', 'in_progress', 'in progress', 'مفتوح', 'قيد المعالجة'].includes(
+        ['open', 'in_progress', 'in progress', 'Ù…ÙØªÙˆØ­', 'Ù‚ÙŠØ¯ Ø§Ù„Ù…Ø¹Ø§Ù„Ø¬Ø©'].includes(
           String(r?.status ?? '').toLowerCase()
         )
       ).length,
@@ -460,7 +493,7 @@ export default function HomePage() {
   const activePermitsCount = useMemo(() => {
     const list = Array.isArray(permits) ? permits : [];
     const activeOnes = list.filter(
-      (p: any) => !['closed', 'cancelled', 'canceled', 'مغلق', 'ملغى'].includes(String(p?.status ?? '').toLowerCase())
+      (p: any) => !['closed', 'cancelled', 'canceled', 'Ù…ØºÙ„Ù‚', 'Ù…Ù„ØºÙ‰'].includes(String(p?.status ?? '').toLowerCase())
     );
     return activeOnes.length > 0 ? activeOnes.length : list.length;
   }, [permits]);
@@ -479,15 +512,15 @@ export default function HomePage() {
 
   const myTasksItems = useMemo<MobileTimelineItem[]>(() => {
     const openRecs = (Array.isArray(safetyRecords) ? safetyRecords : [])
-      .filter((r: any) => !['closed', 'مغلق'].includes(String(r?.status ?? '').toLowerCase()))
+      .filter((r: any) => !['closed', 'Ù…ØºÙ„Ù‚'].includes(String(r?.status ?? '').toLowerCase()))
       .slice(0, 4)
       .map((r: any, i: number) => ({
         id: String(r?.id ?? `rec-${i}`),
         time: r?.created_at
           ? new Date(r.created_at).toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' })
           : '08:30',
-        title: String(r?.hazard_title || r?.reference_code || 'بلاغ سلامة'),
-        meta: `${formatTaskZoneAr(r?.zone_name)} • ${formatTaskStatusAr(r?.status)}`,
+        title: String(r?.hazard_title || r?.reference_code || 'Ø¨Ù„Ø§Øº Ø³Ù„Ø§Ù…Ø©'),
+        meta: `${formatTaskZoneAr(r?.zone_name)} â€¢ ${formatTaskStatusAr(r?.status)}`,
         tone: 'alert' as const,
       }));
     return openRecs;
@@ -497,37 +530,37 @@ export default function HomePage() {
     const clinicRows = (Array.isArray(clinicLogs) ? clinicLogs : []).slice(0, 3).map((c: any, i: number) => ({
       id: String(c?.id ?? `clinic-${i}`),
       time: '09:15',
-      title: `زيارة عيادة • ${c?.worker_name || c?.case_type || 'فحص روتيني'}`,
-      meta: formatTaskStatusAr(c?.status || 'مسجل'),
+      title: `Ø²ÙŠØ§Ø±Ø© Ø¹ÙŠØ§Ø¯Ø© â€¢ ${c?.worker_name || c?.case_type || 'ÙØ­Øµ Ø±ÙˆØªÙŠÙ†ÙŠ'}`,
+      meta: formatTaskStatusAr(c?.status || 'Ù…Ø³Ø¬Ù„'),
       tone: 'info' as const,
     }));
     const permitRows = (Array.isArray(permits) ? permits : []).slice(0, 2).map((p: any, i: number) => ({
       id: String(p?.id ?? `permit-${i}`),
       time: '08:00',
-      title: `تصريح عمل • ${p?.permit_number || p?.title || 'PTW'}`,
-      meta: `${formatTaskZoneAr(p?.zone_name)} • ${formatTaskStatusAr(p?.status || 'معتمد')}`,
+      title: `ØªØµØ±ÙŠØ­ Ø¹Ù…Ù„ â€¢ ${p?.permit_number || p?.title || 'PTW'}`,
+      meta: `${formatTaskZoneAr(p?.zone_name)} â€¢ ${formatTaskStatusAr(p?.status || 'Ù…Ø¹ØªÙ…Ø¯')}`,
       tone: 'ok' as const,
     }));
     return [...permitRows, ...clinicRows];
   }, [clinicLogs, permits]);
 
   const topShortcuts: MobileQuickAction[] = [
-    { id: 'hazard', label: 'بلاغ خطر', badge: '!', onClick: openSafetyHazardComposer },
-    { id: 'qr', label: 'مسح QR', badge: 'QR', onClick: () => openEquipmentSection('qr') },
-    { id: 'inspect', label: 'فحص ميداني', badge: '✓', onClick: () => setActiveTab('risk_analysis') },
-    { id: 'clinic', label: 'العيادة', badge: '+', onClick: () => setActiveTab('clinic_emergency') },
-    { id: 'permits', label: 'التصاريح', badge: 'PTW', onClick: () => openEquipmentSection('permits') },
+    { id: 'hazard', label: 'Ø¨Ù„Ø§Øº Ø®Ø·Ø±', badge: '!', onClick: openSafetyHazardComposer },
+    { id: 'qr', label: 'Ù…Ø³Ø­ QR', badge: 'QR', onClick: () => openEquipmentSection('qr') },
+    { id: 'inspect', label: 'ÙØ­Øµ Ù…ÙŠØ¯Ø§Ù†ÙŠ', badge: 'âœ“', onClick: () => setActiveTab('risk_analysis') },
+    { id: 'clinic', label: 'Ø§Ù„Ø¹ÙŠØ§Ø¯Ø©', badge: '+', onClick: () => setActiveTab('clinic_emergency') },
+    { id: 'permits', label: 'Ø§Ù„ØªØµØ§Ø±ÙŠØ­', badge: 'PTW', onClick: () => openEquipmentSection('permits') },
   ];
 
   const moduleTiles: MobileQuickAction[] = [
-    { id: 'evac', label: 'خطة الإخلاء', badge: '🚨', onClick: () => setActiveTab('evacuation_plan') },
-    { id: 'audit', label: 'سجل التدقيق', badge: '📋', onClick: () => setActiveTab('ready_forms') },
-    { id: 'ppe', label: 'المعدات', badge: '🦺', onClick: () => openEquipmentSection('vehicles') },
-    { id: 'alarms', label: 'الإنذار', badge: '🔔', onClick: () => openEquipmentSection('alarms') },
-    { id: 'training', label: 'التدريب', badge: '🎓', onClick: () => setActiveTab('training_awareness') },
-    { id: 'analysis', label: 'التحليل', badge: '📊', onClick: () => setActiveTab('risk_analysis') },
-    { id: 'forms', label: 'النماذج', badge: '📄', onClick: () => setActiveTab('ready_forms') },
-    { id: 'settings', label: 'الإعدادات', badge: '⚙️', onClick: () => setActiveTab('settings_zones') },
+    { id: 'evac', label: 'Ø®Ø·Ø© Ø§Ù„Ø¥Ø®Ù„Ø§Ø¡', badge: 'ðŸš¨', onClick: () => setActiveTab('evacuation_plan') },
+    { id: 'audit', label: 'Ø³Ø¬Ù„ Ø§Ù„ØªØ¯Ù‚ÙŠÙ‚', badge: 'ðŸ“‹', onClick: () => setActiveTab('ready_forms') },
+    { id: 'ppe', label: 'Ø§Ù„Ù…Ø¹Ø¯Ø§Øª', badge: 'ðŸ¦º', onClick: () => openEquipmentSection('vehicles') },
+    { id: 'alarms', label: 'Ø§Ù„Ø¥Ù†Ø°Ø§Ø±', badge: 'ðŸ””', onClick: () => openEquipmentSection('alarms') },
+    { id: 'training', label: 'Ø§Ù„ØªØ¯Ø±ÙŠØ¨', badge: 'ðŸŽ“', onClick: () => setActiveTab('training_awareness') },
+    { id: 'analysis', label: 'Ø§Ù„ØªØ­Ù„ÙŠÙ„', badge: 'ðŸ“Š', onClick: () => setActiveTab('risk_analysis') },
+    { id: 'forms', label: 'Ø§Ù„Ù†Ù…Ø§Ø°Ø¬', badge: 'ðŸ“„', onClick: () => setActiveTab('ready_forms') },
+    { id: 'settings', label: 'Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª', badge: 'âš™ï¸', onClick: () => setActiveTab('settings_zones') },
   ];
 
   const activeMobileNav: MobileNavItem['id'] =
@@ -542,11 +575,11 @@ export default function HomePage() {
             : 'home';
 
   const mobileNavItems: MobileNavItem[] = [
-    { id: 'home', label: 'الرئيسية', onClick: () => setActiveTab('safety_risk') },
-    { id: 'permits', label: 'التصاريح', onClick: () => openEquipmentSection('permits') },
-    { id: 'map', label: 'الخريطة', onClick: () => setActiveTab('evacuation_plan') },
-    { id: 'reports', label: 'التقارير', onClick: () => setActiveTab('risk_analysis') },
-    { id: 'more', label: 'المزيد', onClick: () => setActiveTab('ready_forms') },
+    { id: 'home', label: 'Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©', onClick: () => setActiveTab('safety_risk') },
+    { id: 'permits', label: 'Ø§Ù„ØªØµØ§Ø±ÙŠØ­', onClick: () => openEquipmentSection('permits') },
+    { id: 'map', label: 'Ø§Ù„Ø®Ø±ÙŠØ·Ø©', onClick: () => setActiveTab('evacuation_plan') },
+    { id: 'reports', label: 'Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ±', onClick: () => setActiveTab('risk_analysis') },
+    { id: 'more', label: 'Ø§Ù„Ù…Ø²ÙŠØ¯', onClick: () => setActiveTab('ready_forms') },
   ];
 
   const renderActiveTabContent = (recordsForSafety: SafetyRecord[]) => (
@@ -614,11 +647,11 @@ export default function HomePage() {
   return (
     <>
       <MobileOneHandedShell
-        siteName={activeWorkspaceLabel || 'الشركة التجارية للمواد الأساسية - القسطل'}
+        siteName={activeWorkspaceLabel || 'Ø§Ù„Ø´Ø±ÙƒØ© Ø§Ù„ØªØ¬Ø§Ø±ÙŠØ© Ù„Ù„Ù…ÙˆØ§Ø¯ Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ© - Ø§Ù„Ù‚Ø³Ø·Ù„'}
         isOnline={isOnline}
         activePermitsCount={activePermitsCount}
-        siteStatusLabel={openSafetyCount > 0 ? `${openSafetyCount} مفتوح` : 'آمن'}
-        shiftLabel={isAr ? 'صباحية' : 'Day Shift'}
+        siteStatusLabel={openSafetyCount > 0 ? `${openSafetyCount} Ù…ÙØªÙˆØ­` : 'Ø¢Ù…Ù†'}
+        shiftLabel={isAr ? 'ØµØ¨Ø§Ø­ÙŠØ©' : 'Day Shift'}
         searchValue={mobileSearch}
         onSearchChange={setMobileSearch}
         onNewPermit={() => {
@@ -649,7 +682,7 @@ export default function HomePage() {
           <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-3.5 py-2 text-xs font-medium text-cyan-950">
             <span>{statusBanner}</span>
             <button type="button" onClick={() => setStatusBanner('')} className="text-cyan-700">
-              ✕
+              âœ•
             </button>
           </div>
         )}
@@ -669,7 +702,7 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">
-                    {locale === 'ar' ? 'نظام السلامة والصحة المهنية' : 'Safety & HSE Platform'}
+                    {locale === 'ar' ? 'Ù†Ø¸Ø§Ù… Ø§Ù„Ø³Ù„Ø§Ù…Ø© ÙˆØ§Ù„ØµØ­Ø© Ø§Ù„Ù…Ù‡Ù†ÙŠØ©' : 'Safety & HSE Platform'}
                   </h1>
                   <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">
                     {locale === 'ar' ? dict.appSubtitle : 'Unified light-cyan HSE workspace'}
@@ -684,7 +717,7 @@ export default function HomePage() {
                     onChange={(e) => setActiveWorkspaceId(e.target.value || null)}
                     className="max-w-full shrink-0 rounded-xl border border-cyan-300 bg-cyan-50 px-3 py-2 text-xs font-medium text-cyan-950"
                   >
-                    <option value="">{isAr ? 'الكل / غير محدد' : 'All / Unassigned'}</option>
+                    <option value="">{isAr ? 'Ø§Ù„ÙƒÙ„ / ØºÙŠØ± Ù…Ø­Ø¯Ø¯' : 'All / Unassigned'}</option>
                     {workspaces.map((ws) => (
                       <option key={ws.id} value={ws.id}>
                         {ws.name}
@@ -695,10 +728,10 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={toggleLocale}
-                  aria-label={locale === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
+                  aria-label={locale === 'ar' ? 'Switch to English' : 'Ø§Ù„ØªØ¨Ø¯ÙŠÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©'}
                   className="inline-flex shrink-0 items-center rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-bold text-cyan-950 whitespace-nowrap hover:bg-cyan-50"
                 >
-                  {locale === 'ar' ? 'EN' : 'عربي'}
+                  {locale === 'ar' ? 'EN' : 'Ø¹Ø±Ø¨ÙŠ'}
                 </button>
               </div>
             </div>
@@ -725,7 +758,6 @@ export default function HomePage() {
               })}
             </nav>
           </header>
-
           {statusBanner && (
             <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-4 py-2.5 text-xs font-medium text-cyan-950">
               <span>{statusBanner}</span>
@@ -752,4 +784,3 @@ export default function HomePage() {
     </>
   );
 }
-

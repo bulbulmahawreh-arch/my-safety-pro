@@ -1,9 +1,23 @@
 import { supabase } from '../lib/supabase';
 import { toNullableWorkspaceUuid } from './syncContract';
 
-export type SafetySeverity = 'Low' | 'Medium' | 'High' | 'Critical';
-export type SafetyStatus = 'Open' | 'In Progress' | 'Closed';
+export type SafetySeverity = 'Low' | 'Medium' | 'High' | 'Critical' | 'عالي' | 'متوسط' | 'منخفض';
+export type SafetyStatus = 'Open' | 'In Progress' | 'Closed' | 'مفتوح' | 'قيد المعالجة' | 'مغلق';
 export type ClinicStatus = 'Open' | 'In Progress' | 'Closed';
+
+export interface SafetyAttachmentItem {
+  name?: string;
+  url: string;
+  type?: string;
+}
+
+export interface SafetyRecordMetadataPayload {
+  likelihood?: number;
+  impact?: number;
+  closure_note?: string | null;
+  checklist?: Array<{ id: string; label: string; done: boolean }>;
+  [key: string]: unknown;
+}
 
 export interface SafetyRecordInput {
   id?: string;
@@ -19,6 +33,21 @@ export interface SafetyRecordInput {
   corrective_action?: string;
   workspaceId?: string | null;
   workspace_id?: string | null;
+  sector?: string;
+  siteName?: string;
+  site_name?: string;
+  recordType?: string;
+  record_type?: string;
+  riskScore?: number | null;
+  risk_score?: number | null;
+  dueDate?: string | null;
+  due_date?: string | null;
+  assignedTo?: string | null;
+  assigned_to?: string | null;
+  closedAt?: string | null;
+  closed_at?: string | null;
+  attachments?: SafetyAttachmentItem[];
+  metadata?: SafetyRecordMetadataPayload;
   createdAt?: string;
   created_at?: string;
 }
@@ -31,6 +60,28 @@ export interface SafetyRecordInsertPayload {
   status: SafetyStatus;
   corrective_action: string;
   workspace_id: string | null;
+  sector: string;
+  site_name: string;
+  record_type: string;
+  risk_score: number | null;
+  due_date: string | null;
+  assigned_to: string | null;
+  closed_at?: string | null;
+  attachments: SafetyAttachmentItem[];
+  metadata: SafetyRecordMetadataPayload;
+}
+
+export interface SafetyRecordFilters {
+  sector?: string;
+  siteName?: string;
+  status?: string;
+  severity?: string;
+}
+
+export interface ClosureProofInput {
+  attachments?: SafetyAttachmentItem[] | null;
+  metadata?: SafetyRecordMetadataPayload | null;
+  closureNote?: string | null;
 }
 
 export interface ClinicLogInput {
@@ -58,11 +109,20 @@ const ALLOWED_SEVERITIES: SafetySeverity[] = [
   'Medium',
   'High',
   'Critical',
+  'عالي',
+  'متوسط',
+  'منخفض',
 ];
 
-const ALLOWED_STATUSES: SafetyStatus[] = ['Open', 'In Progress', 'Closed'];
+const ALLOWED_STATUSES: SafetyStatus[] = [
+  'Open',
+  'In Progress',
+  'Closed',
+  'مفتوح',
+  'قيد المعالجة',
+  'مغلق',
+];
 
-// عدّل هذه القائمة فقط لتطابق أعمدة جدول public.safety_records الفعلية
 const ALLOWED_SAFETY_RECORD_KEYS = new Set<keyof SafetyRecordInsertPayload>([
   'reference_code',
   'zone_name',
@@ -71,7 +131,33 @@ const ALLOWED_SAFETY_RECORD_KEYS = new Set<keyof SafetyRecordInsertPayload>([
   'status',
   'corrective_action',
   'workspace_id',
+  'sector',
+  'site_name',
+  'record_type',
+  'risk_score',
+  'due_date',
+  'assigned_to',
+  'closed_at',
+  'attachments',
+  'metadata',
 ]);
+
+function isClosedStatus(status?: string | null): boolean {
+  return status === 'Closed' || status === 'مغلق';
+}
+
+export function hasClosureProof(proof?: ClosureProofInput): boolean {
+  const hasAttachments =
+    Array.isArray(proof?.attachments) &&
+    proof.attachments.some((item) => Boolean(item && typeof item.url === 'string' && item.url.trim()));
+  const metaNote =
+    typeof proof?.metadata?.closure_note === 'string'
+      ? proof.metadata.closure_note.trim()
+      : '';
+  const directNote =
+    typeof proof?.closureNote === 'string' ? proof.closureNote.trim() : '';
+  return hasAttachments || metaNote.length > 0 || directNote.length > 0;
+}
 
 function normalizeSeverity(value?: string): SafetySeverity {
   if (value && ALLOWED_SEVERITIES.includes(value as SafetySeverity)) {
@@ -105,6 +191,23 @@ function sanitizePayload(
 export function toSafetyRecordPayload(
   record: SafetyRecordInput
 ): SafetyRecordInsertPayload {
+  const metadata: SafetyRecordMetadataPayload = {
+    likelihood: 3,
+    impact: 3,
+    ...(record.metadata ?? {}),
+  };
+
+  const computedRiskScore =
+    record.risk_score ??
+    record.riskScore ??
+    Math.min(
+      25,
+      Math.max(
+        1,
+        Number(metadata.likelihood ?? 3) * Number(metadata.impact ?? 3)
+      )
+    );
+
   const rawPayload: Record<string, unknown> = {
     reference_code: String(
       record.reference_code ?? record.referenceCode ?? ''
@@ -121,6 +224,18 @@ export function toSafetyRecordPayload(
     workspace_id: toNullableWorkspaceUuid(
       record.workspace_id ?? record.workspaceId ?? null
     ),
+    sector: String(record.sector ?? 'general').trim() || 'general',
+    site_name: String(record.site_name ?? record.siteName ?? 'القسطل').trim() || 'القسطل',
+    record_type:
+      String(record.record_type ?? record.recordType ?? 'hazard').trim() || 'hazard',
+    risk_score: Number.isFinite(Number(computedRiskScore))
+      ? Number(computedRiskScore)
+      : null,
+    due_date: record.due_date ?? record.dueDate ?? null,
+    assigned_to: record.assigned_to ?? record.assignedTo ?? null,
+    closed_at: record.closed_at ?? record.closedAt,
+    attachments: Array.isArray(record.attachments) ? record.attachments : [],
+    metadata,
   };
 
   return sanitizePayload(rawPayload);
@@ -128,6 +243,12 @@ export function toSafetyRecordPayload(
 
 export async function createSafetyRecord(record: SafetyRecordInput) {
   const payload = toSafetyRecordPayload(record);
+
+  if (isClosedStatus(payload.status) && !hasClosureProof(payload)) {
+    throw new Error(
+      'يلزم إرفاق مرفق إثبات أو كتابة ملاحظة إغلاق (closure_note) قبل إغلاق السجل.'
+    );
+  }
 
   const { data, error } = await supabase
     .from('safety_records')
@@ -142,20 +263,34 @@ export async function createSafetyRecord(record: SafetyRecordInput) {
   return data;
 }
 
-// توافقية كاملة مع الواجهة الحالية (page.tsx و SafetyRecordsTab.tsx)
 export const addSafetyRecord = createSafetyRecord;
 export const saveSafetyRecord = createSafetyRecord;
 export const upsertSafetyRecord = createSafetyRecord;
 
 async function safeSelectTable<T = Record<string, unknown>>(
   tableName: string,
-  workspaceId?: string | null
+  workspaceId?: string | null,
+  filters?: SafetyRecordFilters
 ): Promise<T[]> {
   try {
     let query = supabase.from(tableName).select('*');
     const validWorkspaceId = toNullableWorkspaceUuid(workspaceId);
     if (validWorkspaceId) {
       query = query.eq('workspace_id', validWorkspaceId);
+    }
+    if (tableName === 'safety_records' && filters) {
+      if (filters.sector && filters.sector !== 'all') {
+        query = query.eq('sector', filters.sector);
+      }
+      if (filters.siteName && filters.siteName !== 'all') {
+        query = query.eq('site_name', filters.siteName);
+      }
+      if (filters.status && filters.status !== 'all') {
+        query = query.eq('status', filters.status);
+      }
+      if (filters.severity && filters.severity !== 'all') {
+        query = query.eq('severity', filters.severity);
+      }
     }
     const { data, error } = await query;
     if (error || !Array.isArray(data)) {
@@ -167,8 +302,11 @@ async function safeSelectTable<T = Record<string, unknown>>(
   }
 }
 
-export async function loadSafetyRecords(workspaceId?: string | null) {
-  return safeSelectTable('safety_records', workspaceId);
+export async function loadSafetyRecords(
+  workspaceId?: string | null,
+  filters?: SafetyRecordFilters
+) {
+  return safeSelectTable('safety_records', workspaceId, filters);
 }
 
 export async function loadDepartments(workspaceId?: string | null) {
@@ -210,9 +348,31 @@ export async function loadClinicLogs(workspaceId?: string | null) {
 export async function updateSafetyStatus(
   id: string,
   status: SafetyStatus,
-  workspaceId?: string | null
+  workspaceId?: string | null,
+  proof?: ClosureProofInput
 ) {
+  if (isClosedStatus(status) && !hasClosureProof(proof)) {
+    throw new Error(
+      'يلزم إرفاق مرفق إثبات أو كتابة ملاحظة إغلاق (closure_note) قبل إغلاق السجل.'
+    );
+  }
+
   const payload: Record<string, unknown> = { status };
+  if (isClosedStatus(status)) {
+    payload.closed_at = new Date().toISOString();
+    if (proof?.attachments) {
+      payload.attachments = proof.attachments;
+    }
+    if (proof?.metadata || proof?.closureNote) {
+      payload.metadata = {
+        ...(proof?.metadata ?? {}),
+        ...(proof?.closureNote ? { closure_note: proof.closureNote.trim() } : {}),
+      };
+    }
+  } else {
+    payload.closed_at = null;
+  }
+
   const validWorkspaceId = toNullableWorkspaceUuid(workspaceId);
 
   let query = supabase

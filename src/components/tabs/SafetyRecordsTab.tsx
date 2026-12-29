@@ -3,7 +3,11 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { fetchOrgUnits, type OrgUnitRecord } from '../../lib/safetySync';
-import type { SafetySeverity, SafetyStatus } from '../../services/safetyStorageService';
+import {
+  hasClosureProof,
+  type SafetySeverity,
+  type SafetyStatus,
+} from '../../services/safetyStorageService';
 import { QuickChips } from '../QuickChips';
 
 export interface SafetyRecordItem {
@@ -20,6 +24,20 @@ export interface SafetyRecordItem {
   correctiveAction?: string;
   workspace_id?: string | null;
   workspaceId?: string | null;
+  sector?: string;
+  site_name?: string;
+  record_type?: string;
+  risk_score?: number | null;
+  due_date?: string | null;
+  assigned_to?: string | null;
+  closed_at?: string | null;
+  attachments?: Array<{ name?: string; url: string; type?: string }>;
+  metadata?: {
+    closure_note?: string | null;
+    likelihood?: number;
+    impact?: number;
+    [key: string]: unknown;
+  };
   created_at?: string;
   createdAt?: string;
 }
@@ -32,6 +50,25 @@ export interface SafetyRecordsTabProps {
   onRefresh?: () => Promise<void> | void;
   isLoading?: boolean;
 }
+
+const SECTOR_OPTIONS = [
+  { value: 'universal', ar: 'شامل', en: 'Universal' },
+  { value: 'warehouses', ar: 'المستودعات', en: 'Warehouses' },
+  { value: 'manufacturing', ar: 'التصنيع', en: 'Manufacturing' },
+  { value: 'logistics', ar: 'اللوجستيات', en: 'Logistics' },
+  { value: 'fire_energy', ar: 'الإطفاء والطاقة', en: 'Fire & Energy' },
+  { value: 'clinic', ar: 'العيادة الطبية', en: 'Clinic' },
+  { value: 'office', ar: 'مكتبي', en: 'Office' },
+  { value: 'construction', ar: 'إنشائي', en: 'Construction' },
+  { value: 'healthcare', ar: 'صحي', en: 'Healthcare' },
+];
+
+const SITE_OPTIONS = [
+  'القسطل',
+  'مستودعات الأعلاف',
+  'العقبة',
+  'المنطقة الحرة بالزرقاء',
+];
 
 function getRefCode(r: SafetyRecordItem): string {
   return String(r.reference_code ?? r.referenceCode ?? '').trim();
@@ -47,6 +84,18 @@ function getCorrectiveAction(r: SafetyRecordItem): string {
 }
 function getCreatedAt(r: SafetyRecordItem): string {
   return String(r.created_at ?? r.createdAt ?? '');
+}
+function getSector(r: SafetyRecordItem): string {
+  return String(r.sector ?? 'universal').trim() || 'universal';
+}
+function getSiteName(r: SafetyRecordItem): string {
+  return String(r.site_name ?? 'القسطل').trim() || 'القسطل';
+}
+
+function formatSector(sector: string, isAr: boolean): string {
+  const found = SECTOR_OPTIONS.find((s) => s.value === sector);
+  if (!found) return sector;
+  return isAr ? found.ar : found.en;
 }
 
 function formatSeverity(value: string | undefined, isAr: boolean): string {
@@ -79,6 +128,10 @@ function formatZone(value: string | undefined, isAr: boolean): string {
   if (!raw) return '-';
   if (isAr && raw.toLowerCase() === 'general') return 'عام';
   return raw;
+}
+
+function isClosedValue(val: string): boolean {
+  return val === 'Closed' || val === 'مغلق';
 }
 
 const SEVERITY_TO_CHIP: Record<string, string> = {
@@ -127,13 +180,31 @@ export function SafetyRecordsTab({
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [severityFilter, setSeverityFilter] = useState<string>('ALL');
+  const [sectorFilter, setSectorFilter] = useState<string>('ALL');
+  const [siteFilter, setSiteFilter] = useState<string>('ALL');
 
   const [referenceCode, setReferenceCode] = useState('');
   const [zoneName, setZoneName] = useState('');
   const [hazardTitle, setHazardTitle] = useState('');
+  const [sector, setSector] = useState<string>('warehouses');
+  const [siteName, setSiteName] = useState<string>('القسطل');
+  const [recordType, setRecordType] = useState<string>('hazard');
+  const [dueDate, setDueDate] = useState<string>('');
+  const [assignedTo, setAssignedTo] = useState<string>('');
+  const [likelihood, setLikelihood] = useState<number>(3);
+  const [impact, setImpact] = useState<number>(3);
   const [severity, setSeverity] = useState<SafetySeverity>('Medium');
   const [status, setStatus] = useState<SafetyStatus>('Open');
   const [correctiveAction, setCorrectiveAction] = useState('');
+  const [closureNoteDraft, setClosureNoteDraft] = useState('');
+
+  const [pendingCloseRecord, setPendingCloseRecord] = useState<{
+    record: SafetyRecordItem;
+    nextStatus: string;
+  } | null>(null);
+  const [modalClosureNote, setModalClosureNote] = useState('');
+  const [modalAttachmentUrl, setModalAttachmentUrl] = useState('');
+  const [modalError, setModalError] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -159,9 +230,11 @@ export function SafetyRecordsTab({
 
   const stats = useMemo(() => {
     const total = safeRecords.length;
-    const open = safeRecords.filter((r) => r.status === 'Open').length;
-    const inProgress = safeRecords.filter((r) => r.status === 'In Progress').length;
-    const closed = safeRecords.filter((r) => r.status === 'Closed').length;
+    const open = safeRecords.filter((r) => r.status === 'Open' || r.status === 'مفتوح').length;
+    const inProgress = safeRecords.filter(
+      (r) => r.status === 'In Progress' || r.status === 'قيد المعالجة'
+    ).length;
+    const closed = safeRecords.filter((r) => isClosedValue(String(r.status ?? ''))).length;
     return { total, open, inProgress, closed };
   }, [safeRecords]);
 
@@ -170,7 +243,9 @@ export function SafetyRecordsTab({
     return safeRecords.filter((r) => {
       const matchesStatus = statusFilter === 'ALL' || r.status === statusFilter;
       const matchesSeverity = severityFilter === 'ALL' || r.severity === severityFilter;
-      if (!matchesStatus || !matchesSeverity) return false;
+      const matchesSector = sectorFilter === 'ALL' || getSector(r) === sectorFilter;
+      const matchesSite = siteFilter === 'ALL' || getSiteName(r) === siteFilter;
+      if (!matchesStatus || !matchesSeverity || !matchesSector || !matchesSite) return false;
       if (!q) return true;
       const haystack = [
         getRefCode(r),
@@ -178,6 +253,9 @@ export function SafetyRecordsTab({
         formatZone(getZoneName(r), true),
         getHazardTitle(r),
         getCorrectiveAction(r),
+        getSector(r),
+        getSiteName(r),
+        String(r.assigned_to ?? ''),
         String(r.status ?? ''),
         formatStatus(String(r.status ?? ''), true),
         String(r.severity ?? ''),
@@ -187,15 +265,71 @@ export function SafetyRecordsTab({
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [safeRecords, searchTerm, statusFilter, severityFilter]);
+  }, [safeRecords, searchTerm, statusFilter, severityFilter, sectorFilter, siteFilter]);
 
-  function dispatchStatusChange(recId: string, nextStatus: string) {
+  function dispatchStatusChange(
+    recId: string,
+    nextStatus: string,
+    proof?: { closureNote?: string; attachments?: Array<{ url: string; type?: string }> }
+  ) {
     if (!recId || typeof window === 'undefined') return;
     window.dispatchEvent(
       new CustomEvent('safety-record-status-change', {
-        detail: { id: recId, status: nextStatus },
+        detail: {
+          id: recId,
+          status: nextStatus,
+          ...(proof ? { closureProof: proof } : {}),
+        },
       })
     );
+  }
+
+  function handleStatusSelectChange(record: SafetyRecordItem, nextStatus: string) {
+    const recId = String(record.id ?? '');
+    if (!recId) return;
+    if (isClosedValue(nextStatus)) {
+      const existingProof = hasClosureProof({
+        attachments: record.attachments,
+        metadata: record.metadata,
+      });
+      if (!existingProof) {
+        setModalClosureNote(String(record.metadata?.closure_note ?? ''));
+        setModalAttachmentUrl(String(record.attachments?.[0]?.url ?? ''));
+        setModalError(null);
+        setPendingCloseRecord({ record, nextStatus });
+        return;
+      }
+    }
+    dispatchStatusChange(recId, nextStatus);
+  }
+
+  function handleConfirmClosureModal(e: React.FormEvent) {
+    e.preventDefault();
+    if (!pendingCloseRecord) return;
+    const attachments = modalAttachmentUrl.trim()
+      ? [{ url: modalAttachmentUrl.trim(), type: 'evidence' }]
+      : [];
+    const valid = hasClosureProof({
+      attachments,
+      closureNote: modalClosureNote,
+    });
+    if (!valid) {
+      setModalError(
+        isAr
+          ? 'يلزم إدخال ملاحظة إغلاق أو رابط مرفق إثبات قبل إغلاق السجل.'
+          : 'A closure note or evidence attachment URL is required to close this record.'
+      );
+      return;
+    }
+    const recId = String(pendingCloseRecord.record.id ?? '');
+    dispatchStatusChange(recId, pendingCloseRecord.nextStatus, {
+      closureNote: modalClosureNote.trim(),
+      attachments,
+    });
+    setPendingCloseRecord(null);
+    setModalClosureNote('');
+    setModalAttachmentUrl('');
+    setModalError(null);
   }
 
   function dispatchDelete(recId: string) {
@@ -216,6 +350,22 @@ export function SafetyRecordsTab({
       return;
     }
 
+    const attachments =
+      isClosedValue(status) && closureNoteDraft.trim().length === 0
+        ? []
+        : [];
+    if (isClosedValue(status) && !hasClosureProof({ attachments, closureNote: closureNoteDraft })) {
+      setFeedback({
+        type: 'error',
+        text: isAr
+          ? 'يلزم إدخال ملاحظة إغلاق عند حفظ السجل بحالة مغلق.'
+          : 'Closure note is required when saving a Closed record.',
+      });
+      return;
+    }
+
+    const riskScore = Math.min(25, Math.max(1, likelihood * impact));
+
     const payload: SafetyRecordItem = {
       reference_code: referenceCode.trim() || `SR-${Date.now()}`,
       zone_name: zoneName.trim() || 'General',
@@ -225,6 +375,18 @@ export function SafetyRecordsTab({
       status,
       corrective_action: correctiveAction.trim(),
       workspace_id: workspaceId ?? null,
+      sector,
+      site_name: siteName,
+      record_type: recordType,
+      risk_score: riskScore,
+      due_date: dueDate || null,
+      assigned_to: assignedTo.trim() || null,
+      attachments,
+      metadata: {
+        likelihood,
+        impact,
+        ...(closureNoteDraft.trim() ? { closure_note: closureNoteDraft.trim() } : {}),
+      },
     };
 
     const submitHandler = onAddRecord ?? onSaveRecord;
@@ -242,6 +404,11 @@ export function SafetyRecordsTab({
       setSeverity('Medium');
       setStatus('Open');
       setCorrectiveAction('');
+      setClosureNoteDraft('');
+      setDueDate('');
+      setAssignedTo('');
+      setLikelihood(3);
+      setImpact(3);
       setFeedback({ type: 'success', text: isAr ? 'تم حفظ السجل بنجاح.' : 'Saved successfully.' });
       if (onRefresh) await onRefresh();
     } catch (err) {
@@ -336,6 +503,54 @@ export function SafetyRecordsTab({
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <select
+            id="record-sector"
+            name="recordSector"
+            aria-label="القطاع"
+            value={sector}
+            onChange={(e) => setSector(e.target.value)}
+            className={fieldClass}
+          >
+            {SECTOR_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {isAr ? opt.ar : opt.en}
+              </option>
+            ))}
+          </select>
+
+          <select
+            id="record-site"
+            name="recordSite"
+            aria-label="الموقع"
+            value={siteName}
+            onChange={(e) => setSiteName(e.target.value)}
+            className={fieldClass}
+          >
+            {SITE_OPTIONS.map((site) => (
+              <option key={site} value={site}>
+                {site}
+              </option>
+            ))}
+          </select>
+
+          <select
+            id="record-type"
+            name="recordType"
+            aria-label="نوع السجل"
+            value={recordType}
+            onChange={(e) => setRecordType(e.target.value)}
+            className={fieldClass}
+          >
+            <option value="hazard">{isAr ? 'مخاطرة' : 'Hazard'}</option>
+            <option value="incident">{isAr ? 'حادث' : 'Incident'}</option>
+            <option value="near_miss">{isAr ? 'حادث وشيك' : 'Near Miss'}</option>
+            <option value="inspection">{isAr ? 'تفتيش' : 'Inspection'}</option>
+            <option value="ptw">{isAr ? 'تصريح عمل' : 'PTW'}</option>
+            <option value="environmental">{isAr ? 'بيئي' : 'Environmental'}</option>
+          </select>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
+          <select
             id="record-severity"
             name="recordSeverity"
             aria-label="درجة الخطورة"
@@ -363,6 +578,29 @@ export function SafetyRecordsTab({
           </select>
 
           <input
+            id="record-due-date"
+            name="recordDueDate"
+            aria-label="تاريخ الاستحقاق"
+            type="date"
+            value={dueDate}
+            onChange={(e) => setDueDate(e.target.value)}
+            className={fieldClass}
+          />
+
+          <input
+            id="record-assigned-to"
+            name="recordAssignedTo"
+            aria-label="المسؤول عن التنفيذ"
+            type="text"
+            placeholder={isAr ? 'المسؤول عن التنفيذ' : 'Assigned To'}
+            value={assignedTo}
+            onChange={(e) => setAssignedTo(e.target.value)}
+            className={fieldClass}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <input
             id="record-corrective-action"
             name="recordCorrectiveAction"
             aria-label="الإجراء التصحيحي"
@@ -372,6 +610,42 @@ export function SafetyRecordsTab({
             onChange={(e) => setCorrectiveAction(e.target.value)}
             className={fieldClass}
           />
+          <div className="flex items-center gap-2 rounded-xl border border-cyan-200 bg-white px-3 py-2 text-[15px]">
+            <span className="font-semibold text-cyan-900">
+              {isAr ? 'درجة الخطورة:' : 'Risk:'} {likelihood * impact}/25
+            </span>
+            <input
+              type="number"
+              min={1}
+              max={5}
+              value={likelihood}
+              onChange={(e) => setLikelihood(Number(e.target.value) || 3)}
+              aria-label="الاحتمالية"
+              className="w-16 rounded border border-cyan-200 px-2 py-1 text-center"
+            />
+            <span>×</span>
+            <input
+              type="number"
+              min={1}
+              max={5}
+              value={impact}
+              onChange={(e) => setImpact(Number(e.target.value) || 3)}
+              aria-label="الأثر"
+              className="w-16 rounded border border-cyan-200 px-2 py-1 text-center"
+            />
+          </div>
+          {isClosedValue(status) && (
+            <input
+              id="record-closure-note"
+              name="recordClosureNote"
+              aria-label="ملاحظة إثبات الإغلاق"
+              type="text"
+              placeholder={isAr ? 'ملاحظة إثبات الإغلاق (مطلوبة) *' : 'Closure note (required) *'}
+              value={closureNoteDraft}
+              onChange={(e) => setClosureNoteDraft(e.target.value)}
+              className={fieldClass}
+            />
+          )}
         </div>
 
         {feedback && (
@@ -404,8 +678,38 @@ export function SafetyRecordsTab({
           placeholder={isAr ? 'بحث بالرمز أو المنطقة أو المخاطرة...' : 'Search by code, zone, or hazard...'}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className={`min-w-0 flex-1 sm:min-w-[220px] ${fieldClass}`}
+          className={`min-w-0 flex-1 sm:min-w-[200px] ${fieldClass}`}
         />
+        <select
+          id="records-sector-filter"
+          name="recordsSectorFilter"
+          aria-label="تصفية حسب القطاع"
+          value={sectorFilter}
+          onChange={(e) => setSectorFilter(e.target.value)}
+          className={`sm:w-auto ${fieldClass}`}
+        >
+          <option value="ALL">{isAr ? 'كل القطاعات' : 'All Sectors'}</option>
+          {SECTOR_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {isAr ? opt.ar : opt.en}
+            </option>
+          ))}
+        </select>
+        <select
+          id="records-site-filter"
+          name="recordsSiteFilter"
+          aria-label="تصفية حسب الموقع"
+          value={siteFilter}
+          onChange={(e) => setSiteFilter(e.target.value)}
+          className={`sm:w-auto ${fieldClass}`}
+        >
+          <option value="ALL">{isAr ? 'كل المواقع' : 'All Sites'}</option>
+          {SITE_OPTIONS.map((site) => (
+            <option key={site} value={site}>
+              {site}
+            </option>
+          ))}
+        </select>
         <select
           id="records-status-filter"
           name="recordsStatusFilter"
@@ -435,7 +739,7 @@ export function SafetyRecordsTab({
         </select>
       </div>
 
-      {/* بطاقات عرض للموبايل بدون اقتطاع أو شريط تمرير */}
+      {/* بطاقات عرض للموبايل */}
       <div className="space-y-5 md:hidden">
         {isLoading ? (
           <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-[16px] text-cyan-700">
@@ -467,19 +771,35 @@ export function SafetyRecordsTab({
                   </div>
                   <span className="shrink-0 rounded-lg bg-cyan-50 px-2 py-1 text-[16px] font-semibold text-cyan-900">
                     {formatSeverity(String(record.severity ?? ''), isAr)}
+                    {record.risk_score ? ` (${record.risk_score})` : ''}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-[16px] text-cyan-800">
-                  <div className="break-words">
+                <div className="grid grid-cols-2 gap-2 text-[15px] text-cyan-800">
+                  <div>
+                    <span className="font-semibold">{isAr ? 'القطاع: ' : 'Sector: '}</span>
+                    {formatSector(getSector(record), isAr)}
+                  </div>
+                  <div>
+                    <span className="font-semibold">{isAr ? 'الموقع: ' : 'Site: '}</span>
+                    {getSiteName(record)}
+                  </div>
+                  <div>
                     <span className="font-semibold">{isAr ? 'المنطقة: ' : 'Zone: '}</span>
                     {formatZone(getZoneName(record), isAr)}
                   </div>
-                  <div className="text-start text-cyan-700">
+                  <div>
                     <span className="font-semibold">{isAr ? 'التاريخ: ' : 'Date: '}</span>
                     {dateStr}
                   </div>
                 </div>
+
+                {record.due_date && (
+                  <div className="text-[14px] text-amber-800">
+                    {isAr ? 'الاستحقاق: ' : 'Due: '}
+                    {record.due_date}
+                  </div>
+                )}
 
                 {getCorrectiveAction(record) && (
                   <div className="break-words rounded-lg bg-[#f4fdff] px-3 py-2 text-[16px] text-cyan-900">
@@ -494,7 +814,7 @@ export function SafetyRecordsTab({
                     name={`recordCardStatus_${record.id ?? idx}`}
                     aria-label="تغيير حالة السجل"
                     value={currentStatus}
-                    onChange={(e) => dispatchStatusChange(recId, e.target.value)}
+                    onChange={(e) => handleStatusSelectChange(record, e.target.value)}
                     className="min-w-0 flex-1 rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2.5 py-1.5 text-[16px] text-[#0b2e3d]"
                   >
                     <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
@@ -515,18 +835,18 @@ export function SafetyRecordsTab({
         )}
       </div>
 
-      {/* جدول لسطح المكتب مع no-scrollbar */}
+      {/* جدول لسطح المكتب */}
       <div className="no-scrollbar hidden overflow-x-auto rounded-xl border border-cyan-200 bg-white md:block">
-        <table className="w-full min-w-[720px] text-start text-[16px] text-cyan-950">
+        <table className="w-full min-w-[920px] text-start text-[16px] text-cyan-950">
           <thead className="border-b border-cyan-200 bg-cyan-100 text-cyan-950">
             <tr>
               <th className="p-3.5 font-semibold">{isAr ? 'الرمز' : 'Code'}</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'القطاع / الموقع' : 'Sector / Site'}</th>
               <th className="p-3.5 font-semibold">{isAr ? 'المنطقة' : 'Zone'}</th>
               <th className="p-3.5 font-semibold">{isAr ? 'المخاطرة' : 'Hazard'}</th>
               <th className="p-3.5 font-semibold">{isAr ? 'الخطورة' : 'Severity'}</th>
               <th className="p-3.5 font-semibold">{isAr ? 'الحالة' : 'Status'}</th>
-              <th className="p-3.5 font-semibold">{isAr ? 'الإجراء التصحيحي' : 'Corrective Action'}</th>
-              <th className="p-3.5 font-semibold">{isAr ? 'التاريخ' : 'Date'}</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'الاستحقاق' : 'Due'}</th>
               <th data-col="actions" className="px-3 py-2.5 text-right font-semibold">
                 {isAr ? 'إجراءات' : 'Actions'}
               </th>
@@ -554,15 +874,34 @@ export function SafetyRecordsTab({
                     className="border-b border-cyan-100 hover:bg-cyan-50/80"
                   >
                     <td className="p-3.5 font-mono text-cyan-900">{getRefCode(record) || '-'}</td>
+                    <td className="p-3.5">
+                      <div className="font-semibold text-cyan-950">{getSiteName(record)}</div>
+                      <div className="text-sm text-cyan-700">{formatSector(getSector(record), isAr)}</div>
+                    </td>
                     <td className="p-3.5">{formatZone(getZoneName(record), isAr)}</td>
-                    <td className="p-3.5 font-semibold text-cyan-950">{getHazardTitle(record) || '-'}</td>
-                    <td className="p-3.5">{formatSeverity(String(record.severity ?? ''), isAr)}</td>
-                    <td className="p-3.5">{formatStatus(String(record.status ?? ''), isAr)}</td>
-                    <td className="p-3.5">{getCorrectiveAction(record) || '-'}</td>
+                    <td className="p-3.5">
+                      <div className="font-semibold text-cyan-950">{getHazardTitle(record) || '-'}</div>
+                      {getCorrectiveAction(record) && (
+                        <div className="text-sm text-cyan-700">{getCorrectiveAction(record)}</div>
+                      )}
+                    </td>
+                    <td className="p-3.5">
+                      {formatSeverity(String(record.severity ?? ''), isAr)}
+                      {record.risk_score ? ` (${record.risk_score})` : ''}
+                    </td>
+                    <td className="p-3.5">
+                      <div>{formatStatus(String(record.status ?? ''), isAr)}</div>
+                      {record.closed_at && (
+                        <div className="text-xs text-emerald-700">
+                          {new Date(record.closed_at).toLocaleDateString(isAr ? 'ar-JO' : 'en-US')}
+                        </div>
+                      )}
+                    </td>
                     <td className="p-3.5 text-cyan-700">
-                      {getCreatedAt(record)
-                        ? new Date(getCreatedAt(record)).toLocaleDateString(isAr ? 'ar-JO' : 'en-US')
-                        : '-'}
+                      {record.due_date ||
+                        (getCreatedAt(record)
+                          ? new Date(getCreatedAt(record)).toLocaleDateString(isAr ? 'ar-JO' : 'en-US')
+                          : '-')}
                     </td>
                     <td data-cell="actions" className="whitespace-nowrap px-3 py-2.5">
                       <div className="flex items-center gap-3">
@@ -571,7 +910,7 @@ export function SafetyRecordsTab({
                           name={`recordRowStatus_${record.id ?? idx}`}
                           aria-label="تغيير حالة السجل"
                           value={String(record.status ?? 'Open')}
-                          onChange={(e) => dispatchStatusChange(recId, e.target.value)}
+                          onChange={(e) => handleStatusSelectChange(record, e.target.value)}
                           className="rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2 py-1 text-[16px] text-[#0b2e3d]"
                         >
                           <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
@@ -594,6 +933,62 @@ export function SafetyRecordsTab({
           </tbody>
         </table>
       </div>
+
+      {/* نافذة إثبات الإغلاق */}
+      {pendingCloseRecord && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
+          <form
+            onSubmit={handleConfirmClosureModal}
+            className="w-full max-w-md space-y-4 rounded-2xl border border-cyan-200 bg-white p-5 shadow-xl"
+          >
+            <h4 className="text-lg font-bold text-cyan-950">
+              {isAr ? 'إثبات إغلاق السجل' : 'Closure Proof Required'}
+            </h4>
+            <p className="text-sm text-cyan-800">
+              {isAr
+                ? 'أدخل ملاحظة إغلاق أو رابط صورة/مرفق إثبات قبل اعتماد إغلاق السجل.'
+                : 'Enter a closure note or evidence URL before closing this record.'}
+            </p>
+            <textarea
+              value={modalClosureNote}
+              onChange={(e) => setModalClosureNote(e.target.value)}
+              rows={3}
+              placeholder={isAr ? 'ملاحظة الإغلاق / الإجراء المنفذ...' : 'Closure note...'}
+              className={fieldClass}
+            />
+            <input
+              type="url"
+              value={modalAttachmentUrl}
+              onChange={(e) => setModalAttachmentUrl(e.target.value)}
+              placeholder={isAr ? 'رابط مرفق الإثبات (اختياري)' : 'Evidence URL (optional)'}
+              className={fieldClass}
+            />
+            {modalError && (
+              <div className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-800">
+                {modalError}
+              </div>
+            )}
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setPendingCloseRecord(null);
+                  setModalError(null);
+                }}
+                className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700"
+              >
+                {isAr ? 'إلغاء' : 'Cancel'}
+              </button>
+              <button
+                type="submit"
+                className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+              >
+                {isAr ? 'تأكيد الإغلاق' : 'Confirm Close'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }
