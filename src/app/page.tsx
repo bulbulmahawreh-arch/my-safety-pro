@@ -636,6 +636,7 @@ export default function HomePage() {
       )}
       {activeTab === 'permits_equipment' && (
         <PermitsEquipmentTab
+              locale={locale}
           departments={departments}
           zones={zones}
           vehicles={vehicles}

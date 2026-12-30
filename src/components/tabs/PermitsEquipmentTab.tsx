@@ -29,6 +29,8 @@ import {
 import { generateReferenceCode, sanitizeText } from '../../lib/safety-engine';
 import { downloadCsvFile, exportPrintablePdfReport } from '../../lib/export-reports';
 import WaterAndHandheldFireModule from '../WaterAndHandheldFireModule';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { type AppLocale, pickLocale } from '../../i18n/tabsDictionary';
 
 interface PermitsEquipmentTabProps {
   departments: DepartmentItem[];
@@ -42,15 +44,20 @@ interface PermitsEquipmentTabProps {
   autoOpenQr?: boolean;
   qrOpenNonce?: number;
   onConsumeAutoOpenQr?: () => void;
+  locale?: AppLocale;
 }
 
 type SubSection = 'vehicles' | 'permits' | 'alarms' | 'water_extinguishers';
 
-const VEHICLE_CATEGORY_LABELS: Record<VehicleCategory, string> = {
-  freight_distribution: 'نقل وتوزيع',
-  service: 'خدمة',
-  administrative: 'إدارية',
+const VEHICLE_CATEGORY_LABELS: Record<VehicleCategory, { ar: string; en: string }> = {
+  freight_distribution: { ar: '\u0646\u0642\u0644 \u0648\u062a\u0648\u0632\u064a\u0639', en: 'Freight Distribution' },
+  service: { ar: '\u062e\u062f\u0645\u0629', en: 'Service' },
+  administrative: { ar: '\u0625\u062f\u0627\u0631\u064a\u0629', en: 'Administrative' },
 };
+function getVehicleCategoryLabel(locale: AppLocale, category: VehicleCategory): string {
+  const entry = VEHICLE_CATEGORY_LABELS[category];
+  return pickLocale(locale, entry.ar, entry.en);
+}
 
 const WORTHINESS_LABELS: Record<RoadWorthiness, string> = {
   fit: 'صالحة للاستخدام (Fit)',
@@ -84,6 +91,8 @@ export default function PermitsEquipmentTab({
   qrOpenNonce = 0,
   onConsumeAutoOpenQr,
 }: PermitsEquipmentTabProps) {
+  const { locale: ctxLocale } = useLanguage();
+  const activeLocale: AppLocale = ctxLocale ?? 'ar';
   const [sub, setSub] = useState<SubSection>('vehicles');
   const [quickNotice, setQuickNotice] = useState<string>('');
 
@@ -479,7 +488,7 @@ export default function PermitsEquipmentTab({
         v.referenceCode,
         v.inspectedAt,
         v.vehicleIdentifier,
-        VEHICLE_CATEGORY_LABELS[v.vehicleCategory],
+        getVehicleCategoryLabel(activeLocale, v.vehicleCategory),
         v.departmentName,
         v.odometerKm || '-',
         v.loadStatus,
@@ -506,7 +515,7 @@ export default function PermitsEquipmentTab({
         v.referenceCode,
         v.inspectedAt,
         v.vehicleIdentifier,
-        VEHICLE_CATEGORY_LABELS[v.vehicleCategory],
+        getVehicleCategoryLabel(activeLocale, v.vehicleCategory),
         `${v.departmentName} - ${v.zoneName}`,
         WORTHINESS_LABELS[v.roadWorthiness],
         v.correctiveNotes || v.newDamageNotes || '-',
@@ -691,9 +700,7 @@ export default function PermitsEquipmentTab({
         <div className="space-y-6">
           <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-extrabold text-slate-900">
-                نموذج فحص وتفتيش سلامة المركبات والآليات
-              </h2>
+              <h2 className="text-lg font-extrabold text-slate-900">{pickLocale(activeLocale, '\u0646\u0645\u0648\u0630\u062c \u0641\u062d\u0635 \u0648\u062a\u0641\u062a\u064a\u0634 \u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0645\u0631\u0643\u0628\u0627\u062a \u0648\u0627\u0644\u0622\u0644\u064a\u0627\u062a', 'Vehicle & Equipment Safety Inspection Form')}</h2>
               <p className="mt-0.5 text-[16px] text-slate-500">
                 فحص شامل للهيكل، السلامة المرورية، الإطارات والحمولة، تجهيزات الطوارئ، والقرار الفني
               </p>
@@ -704,9 +711,7 @@ export default function PermitsEquipmentTab({
                 onClick={exportVehiclesCsv}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-[16px] font-bold text-white hover:bg-emerald-700"
               >
-                <FileDown className="h-4 w-4" />
-                تصدير CSV
-              </button>
+                <FileDown className="h-4 w-4" />{pickLocale(activeLocale, '\u062a\u0635\u062f\u064a\u0631 CSV', 'Export CSV')}</button>
               <button
                 type="button"
                 onClick={exportVehiclesPdf}
@@ -724,7 +729,7 @@ export default function PermitsEquipmentTab({
           >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
-                <label className="mb-1 block text-[16px] font-bold text-slate-700">* رقم المركبة / اللوحة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">* ${pickLocale(activeLocale, '\u0631\u0642\u0645 \u0627\u0644\u0645\u0631\u0643\u0628\u0629 / \u0627\u0644\u0644\u0648\u062d\u0629', 'Vehicle / Plate No.')}</label>
                 <input
                   type="text"
                   required
@@ -742,7 +747,7 @@ export default function PermitsEquipmentTab({
                   onChange={(e) => setVehCat(e.target.value as VehicleCategory)}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
-                  <option value="freight_distribution">نقل وتوزيع</option>
+                  <option value="freight_distribution">{pickLocale(activeLocale, 'نقل وتوزيع', 'Freight Distribution')}</option>
                   <option value="service">خدمة</option>
                   <option value="administrative">إدارية</option>
                 </select>
@@ -1034,7 +1039,7 @@ export default function PermitsEquipmentTab({
                       <td className="px-4 py-3 font-mono text-[16px] font-bold">{v.referenceCode}</td>
                       <td className="px-4 py-3 text-[16px]">{v.inspectedAt}</td>
                       <td className="px-4 py-3 font-bold">{v.vehicleIdentifier}</td>
-                      <td className="px-4 py-3 text-[16px]">{VEHICLE_CATEGORY_LABELS[v.vehicleCategory]}</td>
+                      <td className="px-4 py-3 text-[16px]">{getVehicleCategoryLabel(activeLocale, v.vehicleCategory)}</td>
                       <td className="px-4 py-3 text-[16px]">
                         {v.departmentName} - {v.zoneName}
                       </td>
