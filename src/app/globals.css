@@ -521,3 +521,17 @@ select.field-control {
   padding: 0.65rem 0.9rem;
 }
 /* MSP_CLEAN_MENUS_AND_TABS_END */
+
+/* my-safety-pro-rtl-fix */
+input[type="date"],
+input[type="datetime-local"],
+[data-date-field="true"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+thead th {
+  white-space: nowrap;
+  vertical-align: middle;
+}
