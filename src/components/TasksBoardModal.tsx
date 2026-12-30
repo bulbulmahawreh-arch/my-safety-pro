@@ -778,7 +778,7 @@ const loadRemoteTasks = async () => {
             </div>
             <div>
               <h2 className="text-lg font-bold text-white">{isAr ? "لوحة مهام السلامة" : "Safety Tasks Board"}</h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 {isAr ? 'مساحة العمل:' : 'Workspace:'} <span className="font-medium text-slate-200">{workspaceName || effectiveWsId}</span>
                 {loading ? ' • جار المزامنة...' : ` • {isAr ? ${tasks.length} مهمة : ${tasks.length} task(s)}`}
                 {overdueCount > 0 ? ` • ${overdueCount} overdue` : ''}
@@ -791,7 +791,7 @@ const loadRemoteTasks = async () => {
             <button
               type="button"
               onClick={handleExportTasksCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20"
               title={isAr ? "تصدير المهام بصيغة CSV متوافقة مع Excel" : "Export tasks to Excel-compatible CSV"}
             >
               <Download className="h-3.5 w-3.5" />
@@ -812,7 +812,7 @@ const loadRemoteTasks = async () => {
         {/* Body */}
         <div className="flex-1 space-y-6 overflow-y-auto px-6 py-5">
           {exportFeedback && (
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs text-emerald-200">
+            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-sm text-emerald-200">
               {exportFeedback}
             </div>
           )}
@@ -822,7 +822,7 @@ const loadRemoteTasks = async () => {
             onSubmit={handleCreateTask}
             className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4"
           >
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <div className="text-sm font-semibold uppercase tracking-wider text-slate-400">
               {isAr ? 'إسناد مهمة سلامة جديدة' : 'Assign New Safety Task'}
             </div>
 
@@ -881,27 +881,27 @@ const loadRemoteTasks = async () => {
                 className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-6" id={`${a11yId}-tasksboardmodal-input-6`} />
 
               <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5">
-                <span className="text-[11px] text-slate-400">{isAr ? "من" : "From"}</span>
+                <span className="text-sm text-slate-400">{isAr ? "من" : "From"}</span>
                 <input
                   type="time"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="w-full bg-transparent text-xs text-white focus:outline-none" name="tasksboardmodal-input-7" id={`${a11yId}-tasksboardmodal-input-7`} />
+                  className="w-full bg-transparent text-sm text-white focus:outline-none" name="tasksboardmodal-input-7" id={`${a11yId}-tasksboardmodal-input-7`} />
               </div>
 
               <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5">
-                <span className="text-[11px] text-slate-400">{isAr ? "إلى" : "To"}</span>
+                <span className="text-sm text-slate-400">{isAr ? "إلى" : "To"}</span>
                 <input
                   type="time"
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
-                  className="w-full bg-transparent text-xs text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-8" id={`${a11yId}-tasksboardmodal-input-8`} />
+                  className="w-full bg-transparent text-sm text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-8" id={`${a11yId}-tasksboardmodal-input-8`} />
               </div>
             </div>
 
             {/* Sub-tasks Builder */}
             <div className="space-y-2 rounded-lg border border-slate-800 bg-slate-900/70 p-3">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
+              <div className="flex items-center gap-1.5 text-sm font-medium text-slate-300">
                 <ListChecks className="h-3.5 w-3.5 text-emerald-400" />
                 <span>{isAr ? `قائمة التحقق / المهام الفرعية (${draftSubTasks.length})` : `Checklist / Sub-tasks (${draftSubTasks.length})`}</span>
               </div>
@@ -918,11 +918,11 @@ const loadRemoteTasks = async () => {
                     }
                   }}
                   placeholder={isAr ? "أضف خطوة فرعية..." : "Add sub-task step..."}
-                  className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-9" id={`${a11yId}-tasksboardmodal-input-9`} />
+                  className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-9" id={`${a11yId}-tasksboardmodal-input-9`} />
                 <button
                   type="button"
                   onClick={handleAddDraftSubTask}
-                  className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
+                  className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:bg-slate-700"
                 >
                   Add Step
                 </button>
@@ -933,13 +933,13 @@ const loadRemoteTasks = async () => {
                   {draftSubTasks.map((st, idx) => (
                     <li
                       key={`${st}-${idx}`}
-                      className="flex items-center justify-between rounded bg-slate-950/80 px-2.5 py-1 text-xs text-slate-300"
+                      className="flex items-center justify-between rounded bg-slate-950/80 px-2.5 py-1 text-sm text-slate-300"
                     >
                       <span>• {st}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveDraftSubTask(idx)}
-                        className="text-[11px] text-rose-400 hover:text-rose-300"
+                        className="text-sm text-rose-400 hover:text-rose-300"
                        disabled={!canEdit}>
                         Remove
                       </button>
@@ -950,7 +950,7 @@ const loadRemoteTasks = async () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300 hover:text-white">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-300 hover:text-white">
                 <Paperclip className="h-4 w-4 text-slate-400" />
                 <span>{attachment ? attachment.name : (isAr ? 'إرفاق ملف (الحد الأقصى 2 ميجا)' : 'Attach file (max 2MB)')}</span>
                 <input type="file" onChange={handleFileChange} className="hidden field-control" name="tasksboardmodal-input-10" id={`${a11yId}-tasksboardmodal-input-10`} />
@@ -966,7 +966,7 @@ const loadRemoteTasks = async () => {
               </button>
             </div>
 
-            {statusMessage && <p className="text-xs text-amber-300">{statusMessage}</p>}
+            {statusMessage && <p className="text-sm text-amber-300">{statusMessage}</p>}
           </form>
 
           {/* Completion Proof Modal / Drawer Card */}
@@ -983,7 +983,7 @@ const loadRemoteTasks = async () => {
                 <button
                   type="button"
                   onClick={cancelCompletionModal}
-                  className="text-xs text-slate-400 hover:text-white"
+                  className="text-sm text-slate-400 hover:text-white"
                 >
                   Cancel
                 </button>
@@ -994,10 +994,10 @@ const loadRemoteTasks = async () => {
                 onChange={(e) => setProofNoteInput(e.target.value)}
                 rows={2}
                 placeholder={isAr ? "صف ما تم إنجازه أو التحقق منه في الموقع..." : "Describe what was completed or verified on site..."}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-textarea-11" id={`${a11yId}-tasksboardmodal-textarea-11`} />
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-textarea-11" id={`${a11yId}-tasksboardmodal-textarea-11`} />
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300 hover:text-white">
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-300 hover:text-white">
                   <Paperclip className="h-4 w-4 text-emerald-400" />
                   <span>
                     {proofAttachmentInput
@@ -1009,7 +1009,7 @@ const loadRemoteTasks = async () => {
 
                 <button
                   type="submit"
-                  className="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                  className="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-emerald-500"
                  disabled={!canEdit}>
               {isAr ? 'تأكيد الإتمام' : 'Confirm Completed'}
                 </button>
@@ -1043,12 +1043,12 @@ const loadRemoteTasks = async () => {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold text-white">{task.title}</span>
 
-                        <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-300">
+                        <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-sm text-slate-300">
                           {task.priority}
                         </span>
 
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                          className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${
                             task.status === 'Completed'
                               ? 'bg-emerald-500/15 text-emerald-300'
                               : task.status === 'In Progress'
@@ -1060,14 +1060,14 @@ const loadRemoteTasks = async () => {
                         </span>
 
                         {alertInfo.kind === 'overdue' && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/20 px-2.5 py-0.5 text-xs font-semibold text-rose-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/20 px-2.5 py-0.5 text-sm font-semibold text-rose-300">
                             <BellRing className="h-3 w-3" />
                             {alertInfo.label}
                           </span>
                         )}
 
                         {alertInfo.kind === 'due_soon' && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-sm font-semibold text-amber-300">
                             <BellRing className="h-3 w-3" />
                             {alertInfo.label}
                           </span>
@@ -1075,13 +1075,13 @@ const loadRemoteTasks = async () => {
                       </div>
 
                       {task.description && (
-                        <p className="text-xs text-slate-300">{task.description}</p>
+                        <p className="text-sm text-slate-300">{task.description}</p>
                       )}
 
                       {/* Sub-tasks interactive checklist */}
                       {Array.isArray(task.subTasks) && task.subTasks.length > 0 && (
                         <div className="space-y-1.5 rounded-lg border border-slate-800/90 bg-slate-950/50 p-2.5">
-                          <div className="flex items-center justify-between text-[11px] text-slate-400">
+                          <div className="flex items-center justify-between text-sm text-slate-400">
                             <span>
                               Sub-tasks: {subProgress.done}/{subProgress.total}
                             </span>
@@ -1097,7 +1097,7 @@ const loadRemoteTasks = async () => {
                             {task.subTasks.map((st) => (
                               <label
                                 key={st.id}
-                                className="flex cursor-pointer items-center gap-2 text-xs text-slate-300"
+                                className="flex cursor-pointer items-center gap-2 text-sm text-slate-300"
                               >
                                 <input
                                   type="checkbox"
@@ -1119,7 +1119,7 @@ const loadRemoteTasks = async () => {
 
                       {/* Proof display when completed */}
                       {task.status === 'Completed' && (task.proofNote || task.proofAttachment) && (
-                        <div className="space-y-1 rounded-lg border border-emerald-500/25 bg-emerald-950/20 p-2.5 text-xs text-emerald-200">
+                        <div className="space-y-1 rounded-lg border border-emerald-500/25 bg-emerald-950/20 p-2.5 text-sm text-emerald-200">
                           <div className="font-semibold text-emerald-300">
                             Completion Proof
                             {task.completedByEmail ? ` • by ${task.completedByEmail}` : ''}
@@ -1129,7 +1129,7 @@ const loadRemoteTasks = async () => {
                             <a
                               href={task.proofAttachment.dataUrl}
                               download={task.proofAttachment.name}
-                              className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300 underline hover:text-emerald-200"
+                              className="inline-flex items-center gap-1 text-sm font-medium text-emerald-300 underline hover:text-emerald-200"
                             >
                               <Paperclip className="h-3 w-3" />
                               <span>{isAr ? "تحميل الإثبات:" : "Download Proof:"} {task.proofAttachment.name}</span>
@@ -1138,7 +1138,7 @@ const loadRemoteTasks = async () => {
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+                      <div className="flex flex-wrap items-center gap-3 text-sm text-slate-400">
                         {task.assigneeEmail && <span>{isAr ? "المسؤول:" : "Assignee:"} {task.assigneeEmail}</span>}
                         {(task.dueDate || task.startTime || task.endTime) && (
                           <span className="inline-flex items-center gap-1">
@@ -1165,7 +1165,7 @@ const loadRemoteTasks = async () => {
                       <select
                         value={task.status}
                         onChange={(e) => void handleStatusChange(task.id, e.target.value as TaskStatus)}
-                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-select-14" id={`${a11yId}-tasksboardmodal-select-14`}>
+                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-select-14" id={`${a11yId}-tasksboardmodal-select-14`}>
                         <option value="Pending">{isAr ? "قيد الانتظار" : "Pending"}</option>
                         <option value="In Progress">{isAr ? "قيد التنفيذ" : "In Progress"}</option>
                         <option value="Completed">{isAr ? "مكتملة" : "Completed"}</option>

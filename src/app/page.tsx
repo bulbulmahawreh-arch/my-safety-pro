@@ -128,7 +128,7 @@ class TabErrorBoundary extends Component<
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, message: '' })}
-            className="rounded-xl bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#075985]"
+            className="rounded-xl bg-cyan-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#075985]"
           >
             إعادة المحاولة
           </button>
@@ -719,7 +719,7 @@ export default function HomePage() {
         </div>
 
         {statusBanner && (
-          <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-3.5 py-2 text-xs font-medium text-cyan-950">
+          <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-3.5 py-2 text-sm font-medium text-cyan-950">
             <span>{statusBanner}</span>
             <button type="button" onClick={() => setStatusBanner('')} className="text-cyan-700">
               •
@@ -744,7 +744,7 @@ export default function HomePage() {
                   <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">
                     {locale === 'ar' ? '\u0645\u0646\u0635\u0629 \u0633\u0644\u0627\u0645\u062a\u064a \u0627\u0644\u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}
                   </h1>
-                  <p className="line-clamp-2 text-xs sm:text-sm leading-tight text-cyan-700 sm:truncate sm:text-xs">
+                  <p className="line-clamp-2 text-sm sm:text-sm leading-tight text-cyan-700 sm:truncate sm:text-sm">
                     {locale === 'ar' ? dict.appSubtitle : 'Unified light-cyan HSE workspace'}
                   </p>
                 </div>
@@ -755,7 +755,7 @@ export default function HomePage() {
                   <select
                     value={activeWorkspaceId ?? ''}
                     onChange={(e) => setActiveWorkspaceId(e.target.value || null)}
-                    className="max-w-full shrink-0 rounded-xl border border-cyan-300 bg-cyan-50 px-3 py-2 text-xs font-medium text-cyan-950"
+                    className="max-w-full shrink-0 rounded-xl border border-cyan-300 bg-cyan-50 px-3 py-2 text-sm font-medium text-cyan-950"
                   >
                     <option value="">{isAr ? '\u0627\u0644\u0643\u0644 / \u063a\u064a\u0631 \u0645\u062d\u062f\u062f' : 'All / Unassigned'}</option>
                     {workspaces.map((ws) => (
@@ -769,7 +769,7 @@ export default function HomePage() {
                   type="button"
                   onClick={toggleLocale}
                   aria-label={locale === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
-                  className="inline-flex shrink-0 items-center rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-bold text-cyan-950 whitespace-nowrap hover:bg-cyan-50"
+                  className="inline-flex shrink-0 items-center rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-sm font-bold text-cyan-950 whitespace-nowrap hover:bg-cyan-50"
                 >
                   {locale === 'ar' ? 'EN' : 'العربية'}
                 </button>
@@ -785,7 +785,7 @@ export default function HomePage() {
                     key={item.key}
                     type="button"
                     onClick={() => setActiveTab(item.key)}
-                    className={`inline-flex min-h-[2.5rem] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                    className={`inline-flex min-h-[2.5rem] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
                       selected
                         ? 'bg-[#0369a1] text-white shadow-sm shadow-cyan-200'
                         : 'border border-[#6ba8c2] bg-[#d6ebf5] text-[#0b2e3d] hover:bg-[#bfe0ef]'

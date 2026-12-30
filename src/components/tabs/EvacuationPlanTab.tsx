@@ -436,7 +436,7 @@ export default function EvacuationPlanTab() {
                 </div>
               </div>
               <div className="rounded-lg bg-red-700 px-5 py-3 text-center text-white">
-                <div className="text-[11px] opacity-90">العد التنازلي (هدف 5 دقائق)</div>
+                <div className="text-sm opacity-90">العد التنازلي (هدف 5 دقائق)</div>
                 <div className="font-mono text-3xl font-black">
                   {overtimeSec > 0 ? formatDuration(overtimeSec) : formatDuration(remainingSec)}
                 </div>

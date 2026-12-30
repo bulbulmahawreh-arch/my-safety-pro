@@ -157,7 +157,7 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
             <Users className="h-5 w-5 text-emerald-400" />
             <div>
               <h2 className="text-base font-bold">Team Members & Roles</h2>
-              <p className="text-xs text-slate-400">Workspace: {workspaceName || 'All / Local'}</p>
+              <p className="text-sm text-slate-400">Workspace: {workspaceName || 'All / Local'}</p>
             </div>
           </div>
           <button type="button" onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="إغلاق">
@@ -172,17 +172,17 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="member@company.com"
-            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-5" name="teammembersmodal-input-1" id={`${a11yId}-teammembersmodal-input-1`} />
+            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-5" name="teammembersmodal-input-1" id={`${a11yId}-teammembersmodal-input-1`} />
           <input
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="الاسم (اختياري)"
-            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-3" name="teammembersmodal-input-2" id={`${a11yId}-teammembersmodal-input-2`} />
+            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-3" name="teammembersmodal-input-2" id={`${a11yId}-teammembersmodal-input-2`} />
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as MemberRole)}
-            className="rounded-xl border border-slate-700 bg-slate-800 px-2 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none sm:col-span-2" name="teammembersmodal-select-3" id={`${a11yId}-teammembersmodal-select-3`}>
+            className="rounded-xl border border-slate-700 bg-slate-800 px-2 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none sm:col-span-2" name="teammembersmodal-select-3" id={`${a11yId}-teammembersmodal-select-3`}>
             <option value="Admin">مسؤول نظام</option>
             <option value="Safety Officer">مسؤول سلامة</option>
             <option value="Member">عضو</option>
@@ -190,7 +190,7 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50 sm:col-span-2"
+            className="flex items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50 sm:col-span-2"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>إضافة</span>
@@ -198,22 +198,22 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
         </form>
 
         {statusMsg && (
-          <div className="mb-3 rounded-xl border border-emerald-700/60 bg-emerald-950/40 px-3 py-1.5 text-xs text-emerald-200">
+          <div className="mb-3 rounded-xl border border-emerald-700/60 bg-emerald-950/40 px-3 py-1.5 text-sm text-emerald-200">
             {statusMsg}
           </div>
         )}
 
         <div className="max-h-60 space-y-2 overflow-y-auto">
           {members.length === 0 ? (
-            <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-4 text-center text-xs text-slate-400">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-4 text-center text-sm text-slate-400">
               No team members added yet for this workspace.
             </div>
           ) : (
             members.map((m) => (
               <div key={m.id} className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-800/60 px-3 py-2">
                 <div>
-                  <div className="text-xs font-semibold text-white">{m.email}</div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-sm font-semibold text-white">{m.email}</div>
+                  <div className="text-sm text-slate-400">
                     {m.fullName ? m.fullName + ' ? ' : ''}Role: <span className="text-emerald-300">{m.role}</span>
                   </div>
                 </div>

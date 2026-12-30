@@ -21,7 +21,7 @@ export function MobileFieldHome({activePermitsCount }: MobileFieldHomeProps) {
 >
   <div className="flex items-start justify-between gap-3">
     <div>
-      <p className="text-xs font-medium text-amber-100/90">{dict.mobileHome.bannerTitle}</p>
+      <p className="text-sm font-medium text-amber-100/90">{dict.mobileHome.bannerTitle}</p>
       <div className="mt-1 flex items-baseline gap-2">
         <span className="text-3xl font-extrabold leading-normal">{activePermitsCount}</span>
         <span className="text-sm font-semibold text-white/95">{dict.mobileHome.bannerSubtitle}</span>

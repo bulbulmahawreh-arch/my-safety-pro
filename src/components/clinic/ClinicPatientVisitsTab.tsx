@@ -28,7 +28,7 @@ export default function ClinicPatientVisitsTab({ visits, onSelectVisitForDispens
             visits.map((v) => (
               <tr key={v.id} className="border-b border-slate-100">
                 <td className="p-3 font-medium">{v.patientName}</td>
-                <td className="p-3 font-mono text-xs">{v.visitDate}</td>
+                <td className="p-3 font-mono text-sm">{v.visitDate}</td>
                 <td className="p-3">{v.complaint}</td>
                 <td className="p-3">{v.actionTaken}</td>
                 <td className="p-3">{v.status}</td>
@@ -37,7 +37,7 @@ export default function ClinicPatientVisitsTab({ visits, onSelectVisitForDispens
                     <button
                       type="button"
                       onClick={() => onSelectVisitForDispense(v.id)}
-                      className="px-3 py-1 rounded bg-teal-700 text-white text-xs hover:bg-teal-800"
+                      className="px-3 py-1 rounded bg-teal-700 text-white text-sm hover:bg-teal-800"
                     >
                       صرف للزيارة
                     </button>

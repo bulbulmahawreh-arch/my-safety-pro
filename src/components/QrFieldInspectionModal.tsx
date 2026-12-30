@@ -378,7 +378,7 @@ export default function QrFieldInspectionModal({
             </div>
             <div>
               <h2 className="text-base font-bold text-white">فحص QR الميداني</h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 {workspaceName || effectiveWsId}
               </p>
             </div>
@@ -395,14 +395,14 @@ export default function QrFieldInspectionModal({
         </div>
 
         {feedback && (
-          <div className="mt-3 rounded-xl border border-emerald-800/60 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-200">
+          <div className="mt-3 rounded-xl border border-emerald-800/60 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-200">
             {feedback}
           </div>
         )}
 
         <div className="mt-4 grid flex-1 grid-cols-1 gap-4 overflow-y-auto pr-1 lg:grid-cols-12">
           <div className="space-y-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5 lg:col-span-4">
-            <div className="text-xs font-bold text-white">الأصول المسجلة</div>
+            <div className="text-sm font-bold text-white">الأصول المسجلة</div>
 
             <div className="max-h-40 space-y-1.5 overflow-y-auto pr-0.5">
               {assets.map((asset) => {
@@ -412,7 +412,7 @@ export default function QrFieldInspectionModal({
                     key={asset.id}
                     type="button"
                     onClick={() => handleSelectAsset(asset)}
-                    className={`w-full rounded-xl border p-2.5 text-right text-xs transition ${
+                    className={`w-full rounded-xl border p-2.5 text-right text-sm transition ${
                       selected
                         ? 'border-emerald-500 bg-emerald-950/30 text-white'
                         : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700'
@@ -420,11 +420,11 @@ export default function QrFieldInspectionModal({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-white">{asset.name}</span>
-                      <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                      <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-sm text-emerald-300">
                         {asset.code}
                       </span>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-slate-400">
+                    <div className="mt-0.5 text-sm text-slate-400">
                       {asset.location} • {asset.kind}
                     </div>
                   </button>
@@ -432,7 +432,7 @@ export default function QrFieldInspectionModal({
               })}
             </div>
 
-            <form onSubmit={handleAddQrAsset} className="space-y-2 border-t border-slate-800 pt-3 text-xs">
+            <form onSubmit={handleAddQrAsset} className="space-y-2 border-t border-slate-800 pt-3 text-sm">
               <div className="font-semibold text-slate-200">إضافة أصل QR</div>
               <input
                 type="text"
@@ -463,7 +463,7 @@ export default function QrFieldInspectionModal({
                 className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-white" name="qrfieldinspectionmodal-input-4" id={`${a11yId}-qrfieldinspectionmodal-input-4`} />
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>إضافة الأصل</span>
@@ -478,24 +478,24 @@ export default function QrFieldInspectionModal({
                 value={scanCodeInput}
                 onChange={(e) => setScanCodeInput(e.target.value)}
                 placeholder="MSP-ZN-01"
-                className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-xs text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-5" id={`${a11yId}-qrfieldinspectionmodal-input-5`} />
+                className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-sm text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-5" id={`${a11yId}-qrfieldinspectionmodal-input-5`} />
               <button
                 type="submit"
-                className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
+                className="rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-sky-500"
               >
                 بحث
               </button>
             </form>
 
             {activeAsset && (
-              <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-xs">
+              <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <div className="font-mono text-xs font-bold text-emerald-300">
+                    <div className="font-mono text-sm font-bold text-emerald-300">
                       {activeAsset.code}
                     </div>
                     <div className="text-sm font-bold text-white">{activeAsset.name}</div>
-                    <div className="text-[11px] text-slate-400">{activeAsset.location}</div>
+                    <div className="text-sm text-slate-400">{activeAsset.location}</div>
                   </div>
 
                   <div className="flex flex-col items-center gap-1">
@@ -512,7 +512,7 @@ export default function QrFieldInspectionModal({
                     <button
                       type="button"
                       onClick={handlePrintQrTag}
-                      className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700"
+                      className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-0.5 text-sm text-slate-200 hover:bg-slate-700"
                     >
                       <Printer className="h-3 w-3" />
                       <span>طباعة</span>
@@ -521,11 +521,11 @@ export default function QrFieldInspectionModal({
                 </div>
 
                 <div className="mt-2.5 border-t border-slate-800 pt-2">
-                  <div className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-sky-300">
+                  <div className="mb-1 flex items-center gap-1 text-sm font-semibold text-sky-300">
                     <ClipboardCheck className="h-3.5 w-3.5" />
                     <span>قائمة التحقق</span>
                   </div>
-                  <ul className="space-y-1 text-[11px] text-slate-300">
+                  <ul className="space-y-1 text-sm text-slate-300">
                     {activeAsset.checklist.map((chk, idx) => (
                       <li key={idx}>• {chk}</li>
                     ))}
@@ -534,14 +534,14 @@ export default function QrFieldInspectionModal({
               </div>
             )}
 
-            <form onSubmit={handleRecordInspection} className="space-y-2 text-xs">
+            <form onSubmit={handleRecordInspection} className="space-y-2 text-sm">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block text-[11px] text-slate-400">النتيجة</label>
+                  <label className="mb-1 block text-sm text-slate-400">النتيجة</label>
                   <select
                     value={inspectionResult}
                     onChange={(e) => setInspectionResult(e.target.value as QrInspectionResult)}
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-select-6" id={`${a11yId}-qrfieldinspectionmodal-select-6`}>
+                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-select-6" id={`${a11yId}-qrfieldinspectionmodal-select-6`}>
                     <option value="Pass">Pass</option>
                     <option value="Observation">Observation</option>
                     <option value="Fail">Fail</option>
@@ -549,27 +549,27 @@ export default function QrFieldInspectionModal({
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[11px] text-slate-400">المفتش</label>
+                  <label className="mb-1 block text-sm text-slate-400">المفتش</label>
                   <input
                     type="text"
                     value={inspector}
                     onChange={(e) => setInspector(e.target.value)}
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-7" id={`${a11yId}-qrfieldinspectionmodal-input-7`} />
+                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-7" id={`${a11yId}-qrfieldinspectionmodal-input-7`} />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">ملاحظات</label>
+                <label className="mb-1 block text-sm text-slate-400">ملاحظات</label>
                 <input
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-8" id={`${a11yId}-qrfieldinspectionmodal-input-8`} />
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-8" id={`${a11yId}-qrfieldinspectionmodal-input-8`} />
               </div>
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-sm font-bold text-white hover:bg-emerald-500"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 <span>حفظ الفحص</span>
@@ -578,10 +578,10 @@ export default function QrFieldInspectionModal({
           </div>
 
           <div className="space-y-2.5 rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5 lg:col-span-4">
-            <div className="text-xs font-bold text-white">سجل الفحوصات</div>
+            <div className="text-sm font-bold text-white">سجل الفحوصات</div>
 
             {logs.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 text-center text-xs text-slate-400">
+              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 text-center text-sm text-slate-400">
                 لا توجد سجلات بعد
               </div>
             ) : (
@@ -589,21 +589,21 @@ export default function QrFieldInspectionModal({
                 {logs.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-xl border border-slate-800 bg-slate-900/90 p-2.5 text-xs"
+                    className="rounded-xl border border-slate-800 bg-slate-900/90 p-2.5 text-sm"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                          <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-sm font-bold text-emerald-300">
                             {item.assetCode}
                           </span>
                           <span className="font-bold text-white">{item.assetName}</span>
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-400">{item.inspector}</div>
+                        <div className="mt-0.5 text-sm text-slate-400">{item.inspector}</div>
                       </div>
 
                       <span
-                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-full border px-2 py-0.5 text-sm font-bold ${
                           item.result === 'Pass'
                             ? 'border-emerald-500/40 bg-emerald-500/20 text-emerald-300'
                             : item.result === 'Fail'
@@ -615,7 +615,7 @@ export default function QrFieldInspectionModal({
                       </span>
                     </div>
 
-                    <div className="mt-1.5 flex items-start gap-1.5 text-[11px] text-slate-200">
+                    <div className="mt-1.5 flex items-start gap-1.5 text-sm text-slate-200">
                       {item.result !== 'Pass' && (
                         <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
                       )}
@@ -626,7 +626,7 @@ export default function QrFieldInspectionModal({
                       <button
                         type="button"
                         onClick={() => handleConvertLogToTask(item)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-sky-600/20 px-2 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-600/30"
+                        className="inline-flex items-center gap-1 rounded-lg bg-sky-600/20 px-2 py-1 text-sm font-semibold text-sky-300 hover:bg-sky-600/30"
                       >
                         <ArrowRightCircle className="h-3.5 w-3.5" />
                         <span>تحويل لمهمة</span>
@@ -635,7 +635,7 @@ export default function QrFieldInspectionModal({
                       <button
                         type="button"
                         onClick={() => handleDeleteLog(item.id)}
-                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] text-rose-300 hover:bg-rose-950/50"
+                        className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm text-rose-300 hover:bg-rose-950/50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>حذف</span>

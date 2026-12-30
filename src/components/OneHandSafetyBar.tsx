@@ -36,7 +36,7 @@ export function OneHandSafetyBar({
               key={item.key}
               type="button"
               onClick={() => onSelectTab(item.key)}
-              className={`relative flex min-h-[48px] flex-col items-center justify-center rounded-xl text-xs font-semibold transition ${
+              className={`relative flex min-h-[48px] flex-col items-center justify-center rounded-xl text-sm font-semibold transition ${
                 isActive
                   ? "bg-teal-700 text-white shadow-sm"
                   : "text-slate-700 hover:bg-slate-100"
@@ -45,7 +45,7 @@ export function OneHandSafetyBar({
               <span>{item.label}</span>
               {typeof item.badge === "number" && item.badge > 0 && (
                 <span
-                  className={`mt-0.5 rounded-full px-1.5 text-[10px] ${
+                  className={`mt-0.5 rounded-full px-1.5 text-sm ${
                     isActive
                       ? "bg-white/20 text-white"
                       : "bg-amber-100 text-amber-900"

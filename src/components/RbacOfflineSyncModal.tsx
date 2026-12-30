@@ -301,7 +301,7 @@ export default function RbacOfflineSyncModal({
               <h2 className="text-base font-bold text-white">
                 الصلاحيات والأدوار والمزامنة دون اتصال (RBAC &amp; Offline Sync)
               </h2>
-              <p className="text-xs text-slate-400">مزامنة الصلاحيات</p>
+              <p className="text-sm text-slate-400">مزامنة الصلاحيات</p>
             </div>
           </div>
 
@@ -318,7 +318,7 @@ export default function RbacOfflineSyncModal({
         {/* Status Cards */}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-sm text-slate-400">
               <span>حالة الاتصال (Network)</span>
               {isOnline ? (
                 <Wifi className="h-4 w-4 text-emerald-400" />
@@ -328,7 +328,7 @@ export default function RbacOfflineSyncModal({
             </div>
             <div className="mt-1.5 flex items-center gap-2">
               <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                className={`rounded-full px-2.5 py-0.5 text-sm font-bold ${
                   isOnline
                     ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                     : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
@@ -340,7 +340,7 @@ export default function RbacOfflineSyncModal({
           </div>
 
           <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-sm text-slate-400">
               <span>الدور النشط (Active Role)</span>
               <UserCheck className="h-4 w-4 text-sky-400" />
             </div>
@@ -348,13 +348,13 @@ export default function RbacOfflineSyncModal({
           </div>
 
           <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-sm text-slate-400">
               <span>السجلات المحفوظة محلياً</span>
               <Database className="h-4 w-4 text-emerald-400" />
             </div>
             <div className="mt-1.5 text-base font-bold text-white">
               {totalCachedRecords} سجل{' '}
-              <span className="text-[11px] font-normal text-slate-400">مزامنة الصلاحيات</span>
+              <span className="text-sm font-normal text-slate-400">مزامنة الصلاحيات</span>
             </div>
           </div>
         </div>
@@ -363,7 +363,7 @@ export default function RbacOfflineSyncModal({
         <div className="mt-4 grid flex-1 grid-cols-1 gap-4 overflow-y-auto pr-1 lg:grid-cols-12">
           {/* Role Selector & Permissions Matrix */}
           <div className="space-y-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 lg:col-span-7">
-            <div className="flex items-center gap-2 text-xs font-bold text-white">
+            <div className="flex items-center gap-2 text-sm font-bold text-white">
               <Lock className="h-4 w-4 text-amber-400" />
               <span>اختر الدور الوظيفي لتطبيق الصلاحيات الفورية</span>
             </div>
@@ -383,10 +383,10 @@ export default function RbacOfflineSyncModal({
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">{item.labelAr}</span>
+                      <span className="text-sm font-bold text-white">{item.labelAr}</span>
                       {selected && <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
                     </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                    <p className="mt-1 text-sm leading-relaxed text-slate-400">
                       {item.descriptionAr}
                     </p>
                   </button>
@@ -395,7 +395,7 @@ export default function RbacOfflineSyncModal({
             </div>
 
             {/* Active Role Capabilities Breakdown */}
-            <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-xs">
+            <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-sm">
               <div className="mb-2 font-bold text-slate-200">
                 صلاحيات الدور المحدد ({activeMatrix.role}):
               </div>
@@ -458,18 +458,18 @@ export default function RbacOfflineSyncModal({
           {/* Offline Sync & Backup Panel */}
           <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 lg:col-span-5">
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-white">
+              <div className="flex items-center gap-2 text-sm font-bold text-white">
                 <RefreshCw className="h-4 w-4 text-emerald-400" />
                 <span>المزامنة السحابية والعمل دون اتصال</span>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-xs leading-relaxed text-slate-300">
+              <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-sm leading-relaxed text-slate-300">
                 يعمل النظام بتقنية <strong>Local-First</strong>؛ جميع المهام، مصفوفة المخاطر،
                 تصاريح العمل، والحوادث تُحفظ تلقائياً على الجهاز حتى عند انقطاع الشبكة في المواقع
                 الميدانية، وتتم مزامنتها فور عودة الاتصال.
               </div>
 
-              <div className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs">
+              <div className="space-y-1.5 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-400">حالة الربط السحابي:</span>
                   <span className="font-semibold text-emerald-300">
@@ -485,7 +485,7 @@ export default function RbacOfflineSyncModal({
               </div>
 
               {syncMessage && (
-                <div className="flex items-start gap-2 rounded-xl border border-emerald-800/60 bg-emerald-950/30 p-3 text-xs text-emerald-300">
+                <div className="flex items-start gap-2 rounded-xl border border-emerald-800/60 bg-emerald-950/30 p-3 text-sm text-emerald-300">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{syncMessage}</span>
                 </div>
@@ -496,7 +496,7 @@ export default function RbacOfflineSyncModal({
               type="button"
               disabled={isSyncing}
               onClick={handleRunManualSync}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-emerald-950/40 hover:bg-emerald-500 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-950/40 hover:bg-emerald-500 disabled:opacity-60"
             >
               <RefreshCw className={`h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? 'جاري المزامنة...' : 'مزامنة الآن (Sync Now)'}</span>

@@ -75,13 +75,13 @@ export function SyncQueueBar({ onSynced }: SyncQueueBarProps) {
         <span>
           {isOnline ? 'Online' : 'Offline'} - Pending sync: <strong>{pendingCount}</strong>
         </span>
-        {statusMsg ? <span className='text-xs opacity-80'>({statusMsg})</span> : null}
+        {statusMsg ? <span className='text-sm opacity-80'>({statusMsg})</span> : null}
       </div>
       <button
         type='button'
         onClick={handleSyncNow}
         disabled={isSyncing || !isOnline || pendingCount === 0}
-        className='rounded-md bg-amber-600 px-3 py-1 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50'
+        className='rounded-md bg-amber-600 px-3 py-1 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50'
       >
         {isSyncing ? 'Syncing...' : 'Sync Now'}
       </button>

@@ -71,10 +71,10 @@ export default function ClinicStockStatusTab({ items, batches }: Props) {
               return (
                 <tr key={item.id} className="border-b border-slate-100">
                   <td className="p-3 font-medium">{item.nameAr} — {item.nameEn}</td>
-                  <td className="p-3 font-mono text-xs">{item.sku}</td>
+                  <td className="p-3 font-mono text-sm">{item.sku}</td>
                   <td className="p-3 font-bold">{qty} {item.unit}</td>
                   <td className="p-3">{item.minQty}</td>
-                  <td className="p-3"><span className={`px-2 py-1 rounded-full text-xs ${badge}`}>{label}</span></td>
+                  <td className="p-3"><span className={`px-2 py-1 rounded-full text-sm ${badge}`}>{label}</span></td>
                 </tr>
               );
             })}

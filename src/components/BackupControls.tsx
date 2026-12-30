@@ -55,7 +55,7 @@ export default function BackupControls() {
       <button
         type="button"
         onClick={handleExport}
-        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 border border-slate-900 shadow-sm"
+        className="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 border border-slate-900 shadow-sm"
       >
         \u062a\u0635\u062f\u064a\u0631 JSON
       </button>
@@ -63,7 +63,7 @@ export default function BackupControls() {
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
-        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-900 hover:bg-slate-50 border border-slate-300 shadow-sm"
+        className="px-3 py-1.5 rounded-lg text-sm font-medium bg-white text-slate-900 hover:bg-slate-50 border border-slate-300 shadow-sm"
       >
         \u0627\u0633\u062a\u064a\u0631\u0627\u062f JSON
       </button>
@@ -77,7 +77,7 @@ export default function BackupControls() {
       />
 
       {pendingPayload && (
-        <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1 text-xs">
+        <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1 text-sm">
           <button
             type="button"
             onClick={() => applyRestore("merge")}
@@ -102,7 +102,7 @@ export default function BackupControls() {
         </div>
       )}
 
-      {statusMsg && <span className="text-xs text-slate-600">{statusMsg}</span>}
+      {statusMsg && <span className="text-sm text-slate-600">{statusMsg}</span>}
     </div>
   );
 }

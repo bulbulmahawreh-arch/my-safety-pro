@@ -60,7 +60,7 @@ export default function ClinicItemMasterTab({ items, onAddItem }: Props) {
           <tbody>
             {filtered.map((item) => (
               <tr key={item.id} className="border-b border-slate-100">
-                <td className="p-3 font-mono text-xs">{item.sku}</td>
+                <td className="p-3 font-mono text-sm">{item.sku}</td>
                 <td className="p-3 font-medium">{item.nameAr}</td>
                 <td className="p-3">{item.nameEn}</td>
                 <td className="p-3">{item.unit}</td>

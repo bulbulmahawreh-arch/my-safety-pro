@@ -280,7 +280,7 @@ export default function KpiReportsModal({
               <h2 className="text-base font-bold text-white">
                 لوحة مؤشرات الأداء والتقرير التنفيذي الموحّد (KPI &amp; PDF)
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 مساحة العمل: {workspaceName || (workspaceId ? workspaceId : 'Local / All')} • قراءة
                 تحليلية فورية لمؤشرات السلامة
               </p>
@@ -291,7 +291,7 @@ export default function KpiReportsModal({
             <button
               type="button"
               onClick={handleDownloadReportHtml}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600/70 bg-emerald-950/50 px-3 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-900/60"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600/70 bg-emerald-950/50 px-3 py-1.5 text-sm font-bold text-emerald-200 hover:bg-emerald-900/60"
             >
               <span>تنزيل التقرير</span>
             </button>
@@ -299,7 +299,7 @@ export default function KpiReportsModal({
             <button
               type="button"
               onClick={handlePrintUnifiedReport}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-500"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-500"
             >
               <Printer className="h-4 w-4" />
               <span>طباعة / تصدير تقرير PDF</span>
@@ -319,31 +319,31 @@ export default function KpiReportsModal({
         {/* Top KPI Cards */}
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-xl border border-emerald-800/50 bg-emerald-950/25 p-3">
-            <div className="flex items-center justify-between text-[11px] text-emerald-300">
+            <div className="flex items-center justify-between text-sm text-emerald-300">
               <span>مؤشر الجاهزية العامة</span>
               <TrendingUp className="h-4 w-4 text-emerald-400" />
             </div>
             <div className="mt-1.5 text-2xl font-extrabold text-white">
               {analytics.readinessScore}%
             </div>
-            <div className="mt-1 text-[11px] text-slate-400">بناءً على المهام والمخاطر الحرجة</div>
+            <div className="mt-1 text-sm text-slate-400">بناءً على المهام والمخاطر الحرجة</div>
           </div>
 
           <div className="rounded-xl border border-sky-800/50 bg-sky-950/25 p-3">
-            <div className="flex items-center justify-between text-[11px] text-sky-300">
+            <div className="flex items-center justify-between text-sm text-sky-300">
               <span>نسبة إغلاق المهام</span>
               <CheckSquare className="h-4 w-4 text-sky-400" />
             </div>
             <div className="mt-1.5 text-2xl font-extrabold text-white">
               {analytics.taskClosureRate}%
             </div>
-            <div className="mt-1 text-[11px] text-slate-400">
+            <div className="mt-1 text-sm text-slate-400">
               مكتملة: {analytics.taskCompleted} من {analytics.taskTotal}
             </div>
           </div>
 
           <div className="rounded-xl border border-amber-800/50 bg-amber-950/25 p-3">
-            <div className="flex items-center justify-between text-[11px] text-amber-300">
+            <div className="flex items-center justify-between text-sm text-amber-300">
               <span>تصاريح العمل المعتمدة</span>
               <FileCheck2 className="h-4 w-4 text-amber-400" />
             </div>
@@ -351,20 +351,20 @@ export default function KpiReportsModal({
               {analytics.ptwApprovedOrActive}
               <span className="text-sm font-normal text-slate-400"> / {analytics.ptwTotal}</span>
             </div>
-            <div className="mt-1 text-[11px] text-slate-400">
+            <div className="mt-1 text-sm text-slate-400">
               موقّعة إلكترونياً: {analytics.ptwSigned}
             </div>
           </div>
 
           <div className="rounded-xl border border-rose-800/50 bg-rose-950/25 p-3">
-            <div className="flex items-center justify-between text-[11px] text-rose-300">
+            <div className="flex items-center justify-between text-sm text-rose-300">
               <span>الحوادث والوشيكة</span>
               <Siren className="h-4 w-4 text-rose-400" />
             </div>
             <div className="mt-1.5 text-2xl font-extrabold text-white">
               {incidents.length}
             </div>
-            <div className="mt-1 text-[11px] text-slate-400">
+            <div className="mt-1 text-sm text-slate-400">
               حوادث: {analytics.incidentCount} • وشيكة: {analytics.nearMissCount}
             </div>
           </div>
@@ -375,16 +375,16 @@ export default function KpiReportsModal({
           {/* Risk Distribution Chart */}
           <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
             <div className="mb-3 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-bold text-white">
+              <div className="flex items-center gap-2 text-sm font-bold text-white">
                 <ShieldAlert className="h-4 w-4 text-rose-400" />
                 <span>توزيع المخاطر حسب مستوى الخطورة (5×5)</span>
               </div>
-              <span className="text-[11px] text-slate-400">الإجمالي: {analytics.riskTotal}</span>
+              <span className="text-sm text-slate-400">الإجمالي: {analytics.riskTotal}</span>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="space-y-3 text-sm">
               <div>
-                <div className="mb-1 flex justify-between text-[11px]">
+                <div className="mb-1 flex justify-between text-sm">
                   <span className="font-semibold text-rose-300">حرج (Critical 15–25)</span>
                   <span className="font-bold text-white">{analytics.riskCritical}</span>
                 </div>
@@ -397,7 +397,7 @@ export default function KpiReportsModal({
               </div>
 
               <div>
-                <div className="mb-1 flex justify-between text-[11px]">
+                <div className="mb-1 flex justify-between text-sm">
                   <span className="font-semibold text-orange-300">مرتفع (High 10–14)</span>
                   <span className="font-bold text-white">{analytics.riskHigh}</span>
                 </div>
@@ -410,7 +410,7 @@ export default function KpiReportsModal({
               </div>
 
               <div>
-                <div className="mb-1 flex justify-between text-[11px]">
+                <div className="mb-1 flex justify-between text-sm">
                   <span className="font-semibold text-amber-300">متوسط (Medium 5–9)</span>
                   <span className="font-bold text-white">{analytics.riskMedium}</span>
                 </div>
@@ -423,7 +423,7 @@ export default function KpiReportsModal({
               </div>
 
               <div>
-                <div className="mb-1 flex justify-between text-[11px]">
+                <div className="mb-1 flex justify-between text-sm">
                   <span className="font-semibold text-emerald-300">منخفض (Low 1–4)</span>
                   <span className="font-bold text-white">{analytics.riskLow}</span>
                 </div>
@@ -441,16 +441,16 @@ export default function KpiReportsModal({
           <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold text-white">
+                <div className="flex items-center gap-2 text-sm font-bold text-white">
                   <BarChart3 className="h-4 w-4 text-sky-400" />
                   <span>مؤشرات الالتزام والوقاية الاستباقية</span>
                 </div>
-                <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">
+                <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-sm font-bold text-sky-300">
                   Near-Miss Ratio: {analytics.nearMissRatio}x
                 </span>
               </div>
 
-              <div className="space-y-2.5 text-xs">
+              <div className="space-y-2.5 text-sm">
                 <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2">
                   <span className="text-slate-300">تصاريح عمل بانتظار الاعتماد</span>
                   <span className="font-bold text-amber-300">{analytics.ptwPending}</span>
@@ -466,7 +466,7 @@ export default function KpiReportsModal({
               </div>
             </div>
 
-            <div className="mt-3 rounded-xl border border-emerald-800/40 bg-emerald-950/20 p-2.5 text-[11px] text-emerald-200">
+            <div className="mt-3 rounded-xl border border-emerald-800/40 bg-emerald-950/20 p-2.5 text-sm text-emerald-200">
               اضغط على زر <strong className="text-white">«طباعة / تصدير تقرير PDF»</strong> بالأعلى
               لفتح نسخة جاهزة للطباعة أو الحفظ كملف PDF لمساحة العمل الحالية.
             </div>

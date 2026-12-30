@@ -499,7 +499,7 @@ export default function PermitToWorkModal({
               <h2 className="text-base font-bold text-white">
                 نظام تصاريح العمل (Permit to Work - PTW)
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 مساحة العمل: {workspaceName || (workspaceId ? workspaceId : 'Local / All')} • إدارة
                 تصاريح الأعمال الخطرة والصلاحية والاعتماد
               </p>
@@ -519,19 +519,19 @@ export default function PermitToWorkModal({
         {/* KPI Cards */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-            <div className="text-[11px] text-slate-400">إجمالي التصاريح</div>
+            <div className="text-sm text-slate-400">إجمالي التصاريح</div>
             <div className="mt-1 text-xl font-bold text-white">{stats.total}</div>
           </div>
           <div className="rounded-xl border border-amber-900/50 bg-amber-950/20 p-2.5">
-            <div className="text-[11px] text-amber-300">بانتظار الاعتماد</div>
+            <div className="text-sm text-amber-300">بانتظار الاعتماد</div>
             <div className="mt-1 text-xl font-bold text-amber-300">{stats.pending}</div>
           </div>
           <div className="rounded-xl border border-emerald-900/50 bg-emerald-950/20 p-2.5">
-            <div className="text-[11px] text-emerald-300">معتمدة / سارية</div>
+            <div className="text-sm text-emerald-300">معتمدة / سارية</div>
             <div className="mt-1 text-xl font-bold text-emerald-400">{stats.activeOrApproved}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-            <div className="text-[11px] text-slate-400">مغلقة</div>
+            <div className="text-sm text-slate-400">مغلقة</div>
             <div className="mt-1 text-xl font-bold text-slate-300">{stats.closed}</div>
           </div>
         </div>
@@ -543,17 +543,17 @@ export default function PermitToWorkModal({
             onSubmit={handleCreatePermit}
             className="space-y-2.5 rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5 lg:col-span-5"
           >
-            <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-white">
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
               <span>إصدار تصريح عمل جديد</span>
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] text-slate-400">نوع التصريح</label>
+              <label className="mb-1 block text-sm text-slate-400">نوع التصريح</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as PermitCategory)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
               >
                 {PERMIT_CATEGORIES.map((c) => (
                   <option key={c.value} value={c.value}>
@@ -564,64 +564,64 @@ export default function PermitToWorkModal({
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] text-slate-400">وصف العمل المطلوب</label>
+              <label className="mb-1 block text-sm text-slate-400">وصف العمل المطلوب</label>
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="مثال: لحام أنابيب في خط الإنتاج رقم 2"
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">الموقع / المنطقة</label>
+                <label className="mb-1 block text-sm text-slate-400">الموقع / المنطقة</label>
                 <input
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="مثال: غرفة الغلايات"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">المسؤول / المقاول</label>
+                <label className="mb-1 block text-sm text-slate-400">المسؤول / المقاول</label>
                 <input
                   type="text"
                   value={contractorOrAssignee}
                   onChange={(e) => setContractorOrAssignee(e.target.value)}
                   placeholder="بريد أو اسم المسؤول"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">بداية الصلاحية</label>
+                <label className="mb-1 block text-sm text-slate-400">بداية الصلاحية</label>
                 <input
                   type="datetime-local"
                   value={validFrom}
                   onChange={(e) => setValidFrom(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">نهاية الصلاحية</label>
+                <label className="mb-1 block text-sm text-slate-400">نهاية الصلاحية</label>
                 <input
                   type="datetime-local"
                   value={validTo}
                   onChange={(e) => setValidTo(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] text-slate-400">
+              <label className="mb-1 block text-sm text-slate-400">
                 اشتراطات وضوابط السلامة قبل البدء
               </label>
               <input
@@ -629,13 +629,13 @@ export default function PermitToWorkModal({
                 value={precautions}
                 onChange={(e) => setPrecautions(e.target.value)}
                 placeholder="مثال: عزل الطاقة، مراقب حريق، تهوية ميكانيكية"
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-500"
             >
               <Plus className="h-4 w-4" />
               <span>إصدار التصريح</span>
@@ -645,7 +645,7 @@ export default function PermitToWorkModal({
           {/* Permits Queue & Filters */}
           <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+              <div className="flex items-center gap-1.5 text-sm font-bold text-white">
                 <CheckCircle2 className="h-4 w-4 text-sky-400" />
                 <span>سجل تصاريح العمل ({filteredPermits.length})</span>
               </div>
@@ -654,7 +654,7 @@ export default function PermitToWorkModal({
                 <button
                   type="button"
                   onClick={handleExportPermitsCsv}
-                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-700/60 bg-emerald-950/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-700/60 bg-emerald-950/40 px-2.5 py-1 text-sm font-semibold text-emerald-300 hover:bg-emerald-900/50"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>تصدير CSV</span>
@@ -663,7 +663,7 @@ export default function PermitToWorkModal({
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as 'ALL' | PermitWorkflowStatus)}
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
+                  className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-sm text-slate-200 focus:border-emerald-500 focus:outline-none"
                 >
                   <option value="ALL">جميع الحالات ({permits.length})</option>
                   {PERMIT_STATUSES.map((st) => (
@@ -676,13 +676,13 @@ export default function PermitToWorkModal({
             </div>
 
             {feedbackMessage && (
-              <div className="rounded-xl border border-emerald-800/60 bg-emerald-950/30 px-3 py-2 text-xs text-emerald-300">
+              <div className="rounded-xl border border-emerald-800/60 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-300">
                 {feedbackMessage}
               </div>
             )}
 
             {filteredPermits.length === 0 ? (
-              <div className="flex flex-1 items-center justify-center py-10 text-center text-xs text-slate-400">
+              <div className="flex flex-1 items-center justify-center py-10 text-center text-sm text-slate-400">
                 لا توجد تصاريح عمل مطابقة حالياً. أضف تصريح عمل جديد من النموذج الجانبي.
               </div>
             ) : (
@@ -690,17 +690,17 @@ export default function PermitToWorkModal({
                 {filteredPermits.map((permit) => (
                   <div
                     key={permit.id}
-                    className="rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-xs"
+                    className="rounded-xl border border-slate-800 bg-slate-900/90 p-3 text-sm"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-300">
+                          <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-sm font-bold text-amber-300">
                             {permit.permitNumber}
                           </span>
                           <span className="font-bold text-white">{permit.title}</span>
                         </div>
-                        <div className="mt-1 text-[11px] text-slate-400">
+                        <div className="mt-1 text-sm text-slate-400">
                           النوع: <span className="text-sky-300">{permit.category}</span> • الموقع:{' '}
                           <span className="text-slate-200">{permit.location}</span> • المسؤول:{' '}
                           <span className="text-emerald-300">{permit.contractorOrAssignee}</span>
@@ -712,7 +712,7 @@ export default function PermitToWorkModal({
                           const exp = getPermitExpiryBadge(permit);
                           return exp ? (
                             <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${exp.badgeClass}`}
+                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-bold ${exp.badgeClass}`}
                             >
                               <AlertTriangle className="h-3 w-3" />
                               <span>{exp.label}</span>
@@ -720,7 +720,7 @@ export default function PermitToWorkModal({
                           ) : null;
                         })()}
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${getStatusBadgeClass(
+                          className={`rounded-full px-2.5 py-0.5 text-sm font-bold ${getStatusBadgeClass(
                             permit.status
                           )}`}
                         >
@@ -730,7 +730,7 @@ export default function PermitToWorkModal({
                     </div>
 
                     {(permit.validFrom || permit.validTo) && (
-                      <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400">
+                      <div className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-400">
                         <Clock className="h-3.5 w-3.5 text-amber-400" />
                         <span>
                           الصلاحية: {permit.validFrom ? permit.validFrom.replace('T', ' ') : '--'}
@@ -740,12 +740,12 @@ export default function PermitToWorkModal({
                       </div>
                     )}
 
-                    <div className="mt-1.5 text-[11px] text-emerald-300/90">
+                    <div className="mt-1.5 text-sm text-emerald-300/90">
                       الاشتراطات: {permit.precautions}
                     </div>
 
                     {permit.signatureDataUrl && (
-                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-800/50 bg-emerald-950/25 px-2.5 py-1.5 text-[11px]">
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-800/50 bg-emerald-950/25 px-2.5 py-1.5 text-sm">
                         <div className="text-emerald-200">
                           <span className="font-bold">معتمد إلكترونياً: </span>
                           <span>{permit.approvedBy}</span>
@@ -762,7 +762,7 @@ export default function PermitToWorkModal({
 
                     {signingPermitId === permit.id && (
                       <div className="mt-2.5 space-y-2 rounded-xl border border-emerald-600/60 bg-slate-950 p-3">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-emerald-300">
+                        <div className="flex items-center justify-between text-sm font-bold text-emerald-300">
                           <span>ارسم التوقيع الإلكتروني لاعتماد التصريح ({permit.permitNumber})</span>
                           <button
                             type="button"
@@ -780,7 +780,7 @@ export default function PermitToWorkModal({
                           value={approverName}
                           onChange={(e) => setApproverName(e.target.value)}
                           placeholder="اسم أو بريد مسؤول الاعتماد"
-                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-sm text-white focus:border-emerald-500 focus:outline-none"
                         />
                         <canvas
                           ref={signatureCanvasRef}
@@ -799,14 +799,14 @@ export default function PermitToWorkModal({
                           <button
                             type="button"
                             onClick={handleClearSignaturePad}
-                            className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300 hover:bg-slate-700"
+                            className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-sm text-slate-300 hover:bg-slate-700"
                           >
                             مسح اللوحة
                           </button>
                           <button
                             type="button"
                             onClick={handleConfirmDigitalSignature}
-                            className="rounded-lg bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white hover:bg-emerald-500"
+                            className="rounded-lg bg-emerald-600 px-3 py-1 text-sm font-bold text-white hover:bg-emerald-500"
                           >
                             تأكيد التوقيع والاعتماد
                           </button>
@@ -822,7 +822,7 @@ export default function PermitToWorkModal({
                           onChange={(e) =>
                             handleStatusChange(permit.id, e.target.value as PermitWorkflowStatus)
                           }
-                          className="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-100 focus:outline-none"
+                          className="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-sm text-slate-100 focus:outline-none"
                         >
                           {PERMIT_STATUSES.map((st) => (
                             <option key={st} value={st}>
@@ -838,7 +838,7 @@ export default function PermitToWorkModal({
                             setApproverName(defaultAssigneeEmail || permit.approvedBy || '');
                             setHasDrawnSignature(false);
                           }}
-                          className="flex items-center gap-1 rounded-lg bg-emerald-600/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-600/30"
+                          className="flex items-center gap-1 rounded-lg bg-emerald-600/20 px-2.5 py-1 text-sm font-semibold text-emerald-300 hover:bg-emerald-600/30"
                         >
                           <PenTool className="h-3.5 w-3.5" />
                           <span>توقيع واعتماد</span>
@@ -847,7 +847,7 @@ export default function PermitToWorkModal({
                         <button
                           type="button"
                           onClick={() => handleConvertPermitToTask(permit)}
-                          className="flex items-center gap-1 rounded-lg bg-sky-600/20 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-600/30"
+                          className="flex items-center gap-1 rounded-lg bg-sky-600/20 px-2.5 py-1 text-sm font-semibold text-sky-300 hover:bg-sky-600/30"
                         >
                           <ArrowRightCircle className="h-3.5 w-3.5" />
                           <span>تحويل إلى مهمة</span>
@@ -857,7 +857,7 @@ export default function PermitToWorkModal({
                       <button
                         type="button"
                         onClick={() => handleDeletePermit(permit.id)}
-                        className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] text-rose-300 hover:bg-rose-950/50"
+                        className="flex items-center gap-1 rounded-lg px-2 py-1 text-sm text-rose-300 hover:bg-rose-950/50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>حذف</span>

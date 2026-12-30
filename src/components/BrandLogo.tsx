@@ -28,7 +28,7 @@ export default function BrandLogo({
           My Safety Pro
         </div>
         {!compact && (
-          <p className="mt-0.5 truncate text-xs text-slate-600 sm:text-sm">
+          <p className="mt-0.5 truncate text-sm text-slate-600 sm:text-sm">
             {subtitle}
           </p>
         )}

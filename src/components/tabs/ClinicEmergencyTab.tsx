@@ -1022,7 +1022,7 @@ export default function ClinicEmergencyTab({
                   </span>
                   <div>
                     <div className="text-[16px] font-bold leading-tight">{tab.label}</div>
-                    <div className={`mt-0.5 text-[11px] ${active ? "text-white/95 font-medium" : "text-slate-700"}`}>
+                    <div className={`mt-0.5 text-sm ${active ? "text-white/95 font-medium" : "text-slate-700"}`}>
                       {tab.subtitle}
                     </div>
                   </div>
@@ -1074,7 +1074,7 @@ export default function ClinicEmergencyTab({
                       <td className="py-2 px-3">{req.reorderPoint}</td>
                       <td className="py-2 px-3">{req.suggestedQty}</td>
                       <td className="py-2 px-3">
-                        <span className="rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-[11px]">
+                        <span className="rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-sm">
                           {req.status}
                         </span>
                       </td>
@@ -1134,7 +1134,7 @@ export default function ClinicEmergencyTab({
               <tbody>
                 {requisitions.map((req) => (
                   <tr key={req.id} className="border-b border-slate-100">
-                    <td className="py-2 px-3 font-mono text-[11px] text-slate-500">{req.id}</td>
+                    <td className="py-2 px-3 font-mono text-sm text-slate-500">{req.id}</td>
                     <td className="py-2 px-3 font-medium text-slate-900">{req.itemName}</td>
                     <td className="py-2 px-3 text-slate-600">{req.unit}</td>
                     <td className="py-2 px-3">{req.status}</td>
@@ -1178,12 +1178,12 @@ export default function ClinicEmergencyTab({
                 ) : (
                   filteredLogs.map((entry) => (
                     <tr key={entry.id} className="border-b border-slate-100 hover:bg-slate-50/70">
-                      <td className="py-2 px-3 font-mono text-[11px]">{entry.caseCode}</td>
+                      <td className="py-2 px-3 font-mono text-sm">{entry.caseCode}</td>
                       <td className="py-2 px-3">{CASE_TYPE_LABELS[entry.incidentType] ?? entry.incidentType}</td>
                       <td className="py-2 px-3">{entry.locationZone}</td>
                       <td className="py-2 px-3">{entry.summary || entry.firstAidGiven || '-'}</td>
                       <td className="py-2 px-3">
-                        <span className={`rounded-md border px-3 py-1 text-[11px] ${STATUS_BADGES[entry.status] ?? ''}`}>
+                        <span className={`rounded-md border px-3 py-1 text-sm ${STATUS_BADGES[entry.status] ?? ''}`}>
                           {entry.status}
                         </span>
                       </td>
@@ -1238,13 +1238,13 @@ export default function ClinicEmergencyTab({
                     .map((p, idx) => (
                       <tr key={`${p.name}-${idx}`} className="border-b border-slate-100 hover:bg-slate-50/70">
                         <td className="py-2 px-3 font-medium text-slate-900">{p.name}</td>
-                        <td className="py-2 px-3 font-mono text-[11px]">
+                        <td className="py-2 px-3 font-mono text-sm">
                           {p.phone ? (canViewFullPhones ? p.phone : maskPhoneForViewer(p.phone)) : '-'}
                         </td>
                         <td className="py-2 px-3">{p.visits}</td>
                         <td className="py-2 px-3">{p.lastVisit?.slice(0, 10) || '-'}</td>
                         <td className="py-2 px-3">
-                          <span className={`rounded-md border px-3 py-1 text-[11px] ${STATUS_BADGES[p.lastStatus] ?? ''}`}>
+                          <span className={`rounded-md border px-3 py-1 text-sm ${STATUS_BADGES[p.lastStatus] ?? ''}`}>
                             {p.lastStatus}
                           </span>
                         </td>
@@ -1265,7 +1265,7 @@ export default function ClinicEmergencyTab({
           >
             <div className="flex items-center justify-between">
               <h3 className="text-[16px] font-bold text-slate-900">تسجيل زيارة مريض جديدة / العلاج الأولي</h3>
-              <span className="text-[11px] text-slate-500">يُحفظ في سجل العيادة ويُحدّث ملف المريض</span>
+              <span className="text-sm text-slate-500">يُحفظ في سجل العيادة ويُحدّث ملف المريض</span>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <input
@@ -1383,7 +1383,7 @@ export default function ClinicEmergencyTab({
                       const name = extractNameFromEntry(c, contactOverrides[entry.id]);
                       return (
                         <tr key={entry.id} className="border-b border-slate-100">
-                          <td className="py-2 px-3 font-mono text-[11px]">{entry.caseCode}</td>
+                          <td className="py-2 px-3 font-mono text-sm">{entry.caseCode}</td>
                           <td className="py-2 px-3 font-medium">{name}</td>
                           <td className="py-2 px-3">{entry.firstAidGiven || '-'}</td>
                           <td className="py-2 px-3">
@@ -1391,7 +1391,7 @@ export default function ClinicEmergencyTab({
                               disabled={busyRowId === entry.id}
                               value={entry.status}
                               onChange={(e) => handleSafeUpdateStatus(entry.id, e.target.value as ClinicStatus)}
-                              className="rounded border border-slate-300 bg-white px-3 py-1 text-[11px]"
+                              className="rounded border border-slate-300 bg-white px-3 py-1 text-sm"
                             >
                               <option value="Resolved">Resolved</option>
                               <option value="Follow-up">Follow-up</option>
@@ -1402,14 +1402,14 @@ export default function ClinicEmergencyTab({
                             <button
                               type="button"
                               onClick={() => prepareWhatsAppPreview(c, 'called')}
-                              className="rounded border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] text-emerald-700 hover:bg-emerald-100"
+                              className="rounded border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm text-emerald-700 hover:bg-emerald-100"
                             >
                               واتساب
                             </button>
                             <button
                               type="button"
                               onClick={() => openContactEditor(c)}
-                              className="rounded border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] text-slate-700 hover:bg-slate-100"
+                              className="rounded border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700 hover:bg-slate-100"
                             >
                               تعديل
                             </button>
@@ -1491,7 +1491,7 @@ export default function ClinicEmergencyTab({
                           );
                           setFeedbackMessage(`تم تحديث حالة الطلب إلى: ${nextStatus}`);
                         }}
-                        className="rounded border border-slate-300 bg-white px-3 py-1 text-[11px]"
+                        className="rounded border border-slate-300 bg-white px-3 py-1 text-sm"
                       >
                         <option value="مطلوب">مطلوب</option>
                         <option value="معتمد">معتمد</option>
@@ -1510,7 +1510,7 @@ export default function ClinicEmergencyTab({
         <div className="rounded-2xl border-2 border-slate-200/90 bg-white p-5 shadow-sm space-y-2">
           <div className="flex items-center justify-between">
             <h3 className="text-[16px] font-bold text-slate-900">العلاج والصرف للمريض (FEFO Dispense)</h3>
-            <span className="text-[11px] text-slate-500">ربط الصرف بآخر زيارة مسجلة</span>
+            <span className="text-sm text-slate-500">ربط الصرف بآخر زيارة مسجلة</span>
           </div>
           <ClinicDispensePanel
             defaultVisitId={logs[0]?.id ?? ''}

@@ -84,7 +84,7 @@ export function MobileOneHandedShell({
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <span
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold ${
                 isOnline
                   ? 'bg-emerald-100 text-emerald-800'
                   : 'bg-amber-100 text-amber-800'
@@ -92,11 +92,11 @@ export function MobileOneHandedShell({
             >
               {isOnline ? 'متصل' : 'غير متصل'}
             </span>
-            <p className="mt-0.5 truncate text-xs text-slate-600">{siteName}</p>
+            <p className="mt-0.5 truncate text-sm text-slate-600">{siteName}</p>
           </div>
 
           <div className="flex shrink-0 items-center gap-2 font-bold text-slate-900">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-xs text-white">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-sm text-white">
               ✓
             </span>
             <span className="text-sm tracking-normal whitespace-nowrap">My Safety Pro</span>
@@ -124,11 +124,11 @@ export function MobileOneHandedShell({
               <span className="text-2xl font-extrabold text-amber-300">
                 {activePermitsCount}
               </span>
-              <span className="mr-1 text-xs text-slate-200">تصاريح نشطة</span>
+              <span className="mr-1 text-sm text-slate-200">تصاريح نشطة</span>
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-2 rounded-2xl bg-black/25 px-3 py-2 text-xs">
+          <div className="mt-3 grid grid-cols-2 gap-2 rounded-2xl bg-black/25 px-3 py-2 text-sm">
             <div className="truncate">
               <span className="text-slate-300">حالة الموقع: </span>
               <strong className="text-emerald-300">{siteStatusLabel}</strong>
@@ -158,7 +158,7 @@ export function MobileOneHandedShell({
         </section>
 
         {/* شريط تنبيه اليوم */}
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-950">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-950">
           {alertText}
         </div>
 
@@ -169,9 +169,9 @@ export function MobileOneHandedShell({
               key={item.id}
               type="button"
               onClick={item.onClick}
-              className="flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 text-[11px] font-semibold text-slate-800 shadow-2xs active:bg-orange-50"
+              className="flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 text-sm font-semibold text-slate-800 shadow-2xs active:bg-orange-50"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-50 text-xs font-bold text-orange-600">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-50 text-sm font-bold text-orange-600">
                 {item.badge ?? '•'}
               </span>
               <span className="line-clamp-2 leading-tight">{item.label}</span>
@@ -186,9 +186,9 @@ export function MobileOneHandedShell({
               key={tile.id}
               type="button"
               onClick={tile.onClick}
-              className="flex min-h-[78px] min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2 text-center text-[11px] font-semibold text-slate-800 shadow-2xs active:border-orange-300 active:bg-orange-50/50"
+              className="flex min-h-[78px] min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2 text-center text-sm font-semibold text-slate-800 shadow-2xs active:border-orange-300 active:bg-orange-50/50"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-bold text-slate-700">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-700">
                 {tile.badge ?? '■'}
               </span>
               <span className="line-clamp-2 leading-tight">{tile.label}</span>
@@ -202,7 +202,7 @@ export function MobileOneHandedShell({
             <button
               type="button"
               onClick={() => setFeedMode('my')}
-              className={`min-h-[40px] rounded-xl text-xs font-bold transition ${
+              className={`min-h-[40px] rounded-xl text-sm font-bold transition ${
                 feedMode === 'my'
                   ? 'bg-white text-slate-900 shadow-2xs'
                   : 'text-slate-600'
@@ -213,7 +213,7 @@ export function MobileOneHandedShell({
             <button
               type="button"
               onClick={() => setFeedMode('org')}
-              className={`min-h-[40px] rounded-xl text-xs font-bold transition ${
+              className={`min-h-[40px] rounded-xl text-sm font-bold transition ${
                 feedMode === 'org'
                   ? 'bg-white text-slate-900 shadow-2xs'
                   : 'text-slate-600'
@@ -225,14 +225,14 @@ export function MobileOneHandedShell({
 
           <ul className="divide-y divide-slate-100">
             {timelineItems.length === 0 ? (
-              <li className="px-4 py-5 text-center text-xs text-slate-500">
+              <li className="px-4 py-5 text-center text-sm text-slate-500">
                 لا توجد عناصر مسجلة حالياً.
               </li>
             ) : (
               timelineItems.map((row) => (
                 <li
                   key={row.id}
-                  className="flex items-center gap-3 px-4 py-3 text-xs"
+                  className="flex items-center gap-3 px-4 py-3 text-sm"
                 >
                   <span
                     className={`h-2 w-2 shrink-0 rounded-full ${
@@ -247,7 +247,7 @@ export function MobileOneHandedShell({
                     <p className="truncate font-semibold text-slate-900">
                       {row.title}
                     </p>
-                    <p className="truncate text-[11px] text-slate-500">
+                    <p className="truncate text-sm text-slate-500">
                       {row.meta}
                     </p>
                   </div>
@@ -273,7 +273,7 @@ export function MobileOneHandedShell({
                 key={item.id}
                 type="button"
                 onClick={item.onClick}
-                className={`flex h-12 w-full min-w-0 items-center justify-center overflow-hidden rounded-xl px-1 font-sans text-[11px] font-semibold leading-tight tracking-normal whitespace-nowrap transition ${
+                className={`flex h-12 w-full min-w-0 items-center justify-center overflow-hidden rounded-xl px-1 font-sans text-sm font-semibold leading-tight tracking-normal whitespace-nowrap transition ${
                   isActive
                     ? 'bg-orange-50 text-orange-600 '
                     : 'text-slate-600 hover:bg-slate-50'

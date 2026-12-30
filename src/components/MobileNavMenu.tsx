@@ -40,7 +40,7 @@ export default function MobileNavMenu({
   return (
     <div className="relative">
       {workspaceLabel && (
-        <div className="mb-2 text-xs text-slate-600">
+        <div className="mb-2 text-sm text-slate-600">
           {locale === 'ar' ? 'مساحة العمل: ' : 'Workspace: '}
           {workspaceLabel}
         </div>
@@ -94,7 +94,7 @@ export default function MobileNavMenu({
       <button
         type="button"
         onClick={() => setDrawerOpen((prev) => !prev)}
-        className={`mt-2 w-full rounded-xl px-3 py-2 text-[11px] font-bold transition ${
+        className={`mt-2 w-full rounded-xl px-3 py-2 text-sm font-bold transition ${
           drawerOpen
             ? 'bg-slate-900 text-white'
             : 'bg-slate-100 text-slate-800 hover:bg-slate-200'

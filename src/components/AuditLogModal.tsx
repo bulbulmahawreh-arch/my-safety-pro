@@ -42,15 +42,15 @@ export function AuditLogModal({ open, onClose }: AuditLogModalProps) {
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50">
           <div>
             <h2 className="text-base font-bold text-slate-900">سجل التدقيق (Audit Log)</h2>
-            <p className="text-xs text-slate-500">آخر 500 سجل للموقع (SWA)</p>
+            <p className="text-sm text-slate-500">آخر 500 سجل للموقع (SWA)</p>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={handleDownloadJson} className="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">تنزيل JSON</button>
-            <button type="button" onClick={onClose} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800">إغلاق</button>
+            <button type="button" onClick={handleDownloadJson} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">تنزيل JSON</button>
+            <button type="button" onClick={onClose} className="px-3 py-1.5 rounded-lg text-sm font-bold bg-slate-900 text-white hover:bg-slate-800">إغلاق</button>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 px-5 py-3 border-b border-slate-100">
-          <select value={filter} onChange={(e) => setFilter(e.target.value as "ALL" | AuditAction)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700">
+          <select value={filter} onChange={(e) => setFilter(e.target.value as "ALL" | AuditAction)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700">
             <option value="ALL">كل الأحداث</option>
             <option value="SWA_ESCALATE">تصعيد SWA</option>
             <option value="EXPORT_CSV">تصدير CSV</option>
@@ -58,17 +58,17 @@ export function AuditLogModal({ open, onClose }: AuditLogModalProps) {
             <option value="CREATE">إنشاء</option>
             <option value="UPDATE">تحديث</option>
           </select>
-          <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="بحث في السجل أو المستخدم..." className="flex-1 min-w-[200px] rounded-lg border border-slate-300 px-3 py-1.5 text-xs text-slate-800" />
+          <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="بحث في السجل أو المستخدم..." className="flex-1 min-w-[200px] rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800" />
         </div>
         <div className="max-h-[60vh] overflow-y-auto divide-y divide-slate-100">
           {entries.length === 0 ? (
             <div className="p-8 text-center text-sm text-slate-500">لا توجد سجلات مطابقة.</div>
           ) : (
             entries.map((entry) => (
-              <div key={entry.id} className="px-5 py-3 flex flex-col gap-1 text-xs">
+              <div key={entry.id} className="px-5 py-3 flex flex-col gap-1 text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-slate-900">{entry.action} ? <span className="text-slate-600">{entry.targetType}</span>{entry.targetId ? <span className="text-slate-400"> #{entry.targetId}</span> : null}</span>
-                  <span className="text-[11px] text-slate-400" dir="ltr">{new Date(entry.timestamp).toLocaleString()}</span>
+                  <span className="text-sm text-slate-400" dir="ltr">{new Date(entry.timestamp).toLocaleString()}</span>
                 </div>
                 <div className="text-slate-600">المنفذ: <span className="font-semibold">{entry.actor}</span> ({entry.role}){entry.summary ? " ? " + entry.summary : ""}</div>
               </div>

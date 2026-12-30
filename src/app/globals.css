@@ -642,3 +642,26 @@ thead th {
   header button, nav button, [role="tab"] { font-size: 15px !important; line-height: 1.45 !important; }
   label { font-size: 15px !important; font-weight: 600 !important; }
 }
+
+/* ui-unify-words-numbers-v3 */
+@layer utilities {
+  table, table th, table td, table th *, table td * {
+    font-size: 15.5px !important;
+    line-height: 1.55 !important;
+    font-weight: 600 !important;
+  }
+  button, button *, [role="tab"], [role="tab"] * {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+  }
+  label, label *, input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+  }
+  input[type="date"] {
+    direction: ltr !important;
+    text-align: left !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+}

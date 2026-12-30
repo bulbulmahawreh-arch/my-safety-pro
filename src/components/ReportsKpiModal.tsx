@@ -156,7 +156,7 @@ export default function ReportsKpiModal({
             <BarChart3 className="h-5 w-5 text-emerald-400" />
             <div>
               <h2 className="text-base font-bold">KPIs & PDF Executive Report</h2>
-              <p className="text-xs text-slate-400">Workspace: {workspaceName || 'All / Local'}</p>
+              <p className="text-sm text-slate-400">Workspace: {workspaceName || 'All / Local'}</p>
             </div>
           </div>
           <button type="button" onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="Close">
@@ -166,19 +166,19 @@ export default function ReportsKpiModal({
 
         <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-xl border border-slate-800 bg-slate-800/60 p-3">
-            <div className="text-[11px] text-slate-400">Total Tasks</div>
+            <div className="text-sm text-slate-400">Total Tasks</div>
             <div className="mt-1 text-xl font-bold text-white">{totalTasks}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-800/60 p-3">
-            <div className="text-[11px] text-slate-400">Completion</div>
+            <div className="text-sm text-slate-400">Completion</div>
             <div className="mt-1 text-xl font-bold text-emerald-400">{completionRate}%</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-800/60 p-3">
-            <div className="text-[11px] text-slate-400">Overdue</div>
+            <div className="text-sm text-slate-400">Overdue</div>
             <div className="mt-1 text-xl font-bold text-rose-400">{overdueTasks}</div>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-800/60 p-3">
-            <div className="text-[11px] text-slate-400">Team Members</div>
+            <div className="text-sm text-slate-400">Team Members</div>
             <div className="mt-1 text-xl font-bold text-sky-400">{membersCount}</div>
           </div>
         </div>

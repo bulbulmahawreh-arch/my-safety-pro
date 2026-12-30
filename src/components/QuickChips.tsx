@@ -21,7 +21,7 @@ export function QuickChips({
   return (
     <div dir="rtl" className="space-y-3">
       <div>
-        <p className="mb-1.5 text-xs font-semibold text-slate-600">{"\u0627\u0644\u062e\u0637\u0648\u0631\u0629"}</p>
+        <p className="mb-1.5 text-sm font-semibold text-slate-600">{"\u0627\u0644\u062e\u0637\u0648\u0631\u0629"}</p>
         <div className="grid grid-cols-3 gap-2">
           {SEVERITIES.map((s) => (
             <button
@@ -41,7 +41,7 @@ export function QuickChips({
       </div>
 
       <div>
-        <p className="mb-1.5 text-xs font-semibold text-slate-600">{"\u0627\u0644\u062d\u0627\u0644\u0629"}</p>
+        <p className="mb-1.5 text-sm font-semibold text-slate-600">{"\u0627\u0644\u062d\u0627\u0644\u0629"}</p>
         <div className="grid grid-cols-3 gap-2">
           {STATUSES.map((st) => (
             <button

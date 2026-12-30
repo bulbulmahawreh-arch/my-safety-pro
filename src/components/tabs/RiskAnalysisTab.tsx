@@ -244,7 +244,7 @@ export default function RiskAnalysisTab({
                   <td className="py-3 px-4 text-[16px]">{SCOPE_LABELS[r.assessmentScope] || 'عام'}</td>
                   <td className="py-3 px-4 font-bold">{r.activityOrTask}</td>
                   <td className="py-3 px-4 text-[16px]">{r.departmentName} - {r.zoneName}</td>
-                  <td className="py-3 px-4 text-[16px] font-extrabold">{r.riskScore}/25 (<span className={`px-3 py-1 rounded-full text-[11px] font-bold ${getRiskBadgeStyle(r.riskLevel)}`}>{localizeRiskLevel(r.riskLevel)}</span>)</td>
+                  <td className="py-3 px-4 text-[16px] font-extrabold">{r.riskScore}/25 (<span className={`px-3 py-1 rounded-full text-sm font-bold ${getRiskBadgeStyle(r.riskLevel)}`}>{localizeRiskLevel(r.riskLevel)}</span>)</td>
                   <td className="py-3 px-4 text-[16px] text-slate-600">{r.controlMeasures}</td>
                   <td className="py-3 px-4">
                     <button type="button" onClick={() => onSaveAssessments(assessments.filter((x) => x.id !== r.id))} className="p-1.5 text-slate-400 hover:text-rose-600">

@@ -167,10 +167,10 @@ export default function AuthAccountModal({ isOpen, onClose, currentUser, onUserC
         {currentUser ? (
           <div className="space-y-4">
             <div className="rounded-xl border border-emerald-700/50 bg-emerald-950/30 p-4">
-              <div className="text-xs text-emerald-300">Signed in as</div>
+              <div className="text-sm text-emerald-300">Signed in as</div>
               <div className="mt-1 text-sm font-semibold text-white">{currentUser.email}</div>
-              {currentUser.fullName && <div className="mt-0.5 text-xs text-slate-300">{currentUser.fullName}</div>}
-              <div className="mt-2 inline-block rounded bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">Source: {currentUser.mode}</div>
+              {currentUser.fullName && <div className="mt-0.5 text-sm text-slate-300">{currentUser.fullName}</div>}
+              <div className="mt-2 inline-block rounded bg-slate-800 px-2 py-0.5 text-sm text-slate-300">Source: {currentUser.mode}</div>
             </div>
             <button type="button" disabled={loading} onClick={handleSignOut} className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-500 disabled:opacity-50">
               <LogOut className="h-4 w-4" />
@@ -180,11 +180,11 @@ export default function AuthAccountModal({ isOpen, onClose, currentUser, onUserC
         ) : (
           <div>
             <div className="mb-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-800 p-1">
-              <button type="button" onClick={() => { setMode('login'); setErrorMsg(null); }} className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${mode === 'login' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white'}`}>
+              <button type="button" onClick={() => { setMode('login'); setErrorMsg(null); }} className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition ${mode === 'login' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white'}`}>
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Sign In</span>
               </button>
-              <button type="button" onClick={() => { setMode('signup'); setErrorMsg(null); }} className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold transition ${mode === 'signup' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white'}`}>
+              <button type="button" onClick={() => { setMode('signup'); setErrorMsg(null); }} className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition ${mode === 'signup' ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:text-white'}`}>
                 <UserPlus className="h-3.5 w-3.5" />
                 <span>Create Account</span>
               </button>
@@ -192,20 +192,20 @@ export default function AuthAccountModal({ isOpen, onClose, currentUser, onUserC
             <form onSubmit={handleSubmit} className="space-y-3">
               {mode === 'signup' && (
                 <div>
-                  <label className="mb-1 block text-xs text-slate-300">Full Name</label>
+                  <label className="mb-1 block text-sm text-slate-300">Full Name</label>
                   <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="e.g. Ahmad Safety Officer" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
                 </div>
               )}
               <div>
-                <label className="mb-1 block text-xs text-slate-300">Email</label>
+                <label className="mb-1 block text-sm text-slate-300">Email</label>
                 <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-slate-300">Password</label>
+                <label className="mb-1 block text-sm text-slate-300">Password</label>
                 <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
               </div>
-              {errorMsg && <div className="rounded-xl border border-rose-700/60 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">{errorMsg}</div>}
-              {message && <div className="rounded-xl border border-emerald-700/60 bg-emerald-950/40 px-3 py-2 text-xs text-emerald-200">{message}</div>}
+              {errorMsg && <div className="rounded-xl border border-rose-700/60 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">{errorMsg}</div>}
+              {message && <div className="rounded-xl border border-emerald-700/60 bg-emerald-950/40 px-3 py-2 text-sm text-emerald-200">{message}</div>}
               <button type="submit" disabled={loading} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50">
                 <span>{loading ? 'Processing...' : mode === 'login' ? 'Sign In' : 'Create Account'}</span>
               </button>

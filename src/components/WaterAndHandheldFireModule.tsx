@@ -194,7 +194,7 @@ export default function WaterAndHandheldFireModule({
 return (
     <div ref={sectionRef} className="space-y-6">
       {savedNotice && (
-        <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between">
+        <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between">
           <span>{savedNotice}</span>
           <button type="button" onClick={() => setSavedNotice('')} className="text-emerald-700 hover:underline">
             إخفاء
@@ -212,7 +212,7 @@ return (
               <h3 className="text-base font-extrabold text-slate-900">
                 النظام المائي وشبكة المرشات (Sprinklers)
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 تحديد توفر شبكة المرشات المائية في الموقع ومتابعة المضخات والضغط والصمامات
               </p>
             </div>
@@ -220,7 +220,7 @@ return (
         <button
           type="button"
           onClick={() => printWaterFireSection(sectionRef.current)}
-          className="bg-slate-900 text-white hover:bg-slate-800 border border-slate-900 px-3 py-1.5 rounded-lg text-sm font-medium shadow-sm inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50"
+          className="bg-slate-900 text-white hover:bg-slate-800 border border-slate-900 px-3 py-1.5 rounded-lg text-sm font-medium shadow-sm inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-sm hover:bg-slate-50"
         >
           طباعة التقرير
         </button>
@@ -231,7 +231,7 @@ return (
             <button
               type="button"
               onClick={() => persistSprinkler({ ...sprinkler, presence: 'exists' })}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+              className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition ${
                 sprinkler.presence === 'exists'
                   ? 'bg-emerald-700 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -242,7 +242,7 @@ return (
             <button
               type="button"
               onClick={() => persistSprinkler({ ...sprinkler, presence: 'not_exists' })}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+              className={`px-3.5 py-1.5 rounded-lg text-sm font-bold transition ${
                 sprinkler.presence === 'not_exists'
                   ? 'bg-slate-800 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
@@ -254,14 +254,14 @@ return (
         </div>
 
         {sprinkler.presence === 'not_exists' ? (
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-2">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700 flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
             <span>تم ضبط حالة شبكة المرشات المائية كـ (غير موجودة) لهذا الموقع؛ يعتمد الموقع على الطفايات اليدوية وأنظمة الإطفاء الأخرى.</span>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">حالة المضخات</label>
+              <label className="block text-sm font-bold text-slate-700 mb-1">حالة المضخات</label>
               <select
                 value={sprinkler.pumpStatus}
                 onChange={(e) =>
@@ -278,7 +278,7 @@ return (
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">قراءة الضغط (Bar)</label>
+              <label className="block text-sm font-bold text-slate-700 mb-1">قراءة الضغط (Bar)</label>
               <input
                 type="text"
                 value={sprinkler.jockeyPressureBar}
@@ -290,7 +290,7 @@ return (
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">حالة المحبس الرئيسي</label>
+              <label className="block text-sm font-bold text-slate-700 mb-1">حالة المحبس الرئيسي</label>
               <select
                 value={sprinkler.mainValveStatus}
                 onChange={(e) =>
@@ -307,7 +307,7 @@ return (
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">تاريخ آخر فحص / اختبار</label>
+              <label className="block text-sm font-bold text-slate-700 mb-1">تاريخ آخر فحص / اختبار</label>
               <input dir="ltr"
                 type="date"
                 value={sprinkler.lastFlushDate}
@@ -318,7 +318,7 @@ return (
             </div>
 
             <div className="md:col-span-4">
-              <label className="block text-xs font-bold text-slate-700 mb-1">ملاحظات الشبكة والمرشات</label>
+              <label className="block text-sm font-bold text-slate-700 mb-1">ملاحظات الشبكة والمرشات</label>
               <input
                 type="text"
                 value={sprinkler.notes}
@@ -341,13 +341,13 @@ return (
               <h3 className="text-base font-extrabold text-slate-900">
                 سجل الطفايات اليدوية والفحص الدوري ({extinguishers.length})
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 متابعة أرقام الطفايات، المواقع، السعات، وتواريخ الفحص الدوري والصلاحية
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-bold">
+          <div className="flex items-center gap-2 text-sm font-bold">
             <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
               صالحة: {validCount}
             </span>
@@ -359,7 +359,7 @@ return (
 
         <form onSubmit={handleAddExtinguisher} className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">* رقم الطفاية</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">* رقم الطفاية</label>
             <input
               type="text"
               required
@@ -370,7 +370,7 @@ return (
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">النوع</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">النوع</label>
             <select
               value={extType}
               onChange={(e) => setExtType(e.target.value as HandheldExtinguisherItem['extType'])}
@@ -383,7 +383,7 @@ return (
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">السعة</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">السعة</label>
             <input
               type="text"
               value={capacityKg}
@@ -393,7 +393,7 @@ return (
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">حالة الفحص</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">حالة الفحص</label>
             <select
               value={extStatus}
               onChange={(e) => setExtStatus(e.target.value as HandheldExtinguisherItem['status'])}
@@ -405,7 +405,7 @@ return (
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">القسم</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">القسم</label>
             <select
               value={departmentName}
               onChange={(e) => setDepartmentName(e.target.value)}
@@ -419,7 +419,7 @@ return (
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">الموقع</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">الموقع</label>
             <select
               value={locationZone}
               onChange={(e) => setLocationZone(e.target.value)}
@@ -433,7 +433,7 @@ return (
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">تاريخ الفحص الدوري</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">تاريخ الفحص الدوري</label>
             <input dir="ltr"
               type="date"
               value={lastInspectionDate}
@@ -442,7 +442,7 @@ return (
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">موعد الفحص القادم</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">موعد الفحص القادم</label>
             <input dir="ltr"
               type="date"
               value={nextInspectionDate}
@@ -451,7 +451,7 @@ return (
           </div>
 
           <div className="md:col-span-3">
-            <label className="block text-xs font-bold text-slate-700 mb-1">ملاحظات الفحص</label>
+            <label className="block text-sm font-bold text-slate-700 mb-1">ملاحظات الفحص</label>
             <input
               type="text"
               value={extNotes}
@@ -494,18 +494,18 @@ return (
               ) : (
                 extinguishers.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-mono text-xs font-bold">{item.referenceCode}</td>
+                    <td className="py-3 px-4 font-mono text-sm font-bold">{item.referenceCode}</td>
                     <td className="py-3 px-4 font-bold text-slate-900">{item.extNumber}</td>
-                    <td className="py-3 px-4 text-xs">
+                    <td className="py-3 px-4 text-sm">
                       {item.extType} — {item.capacityKg}
                     </td>
-                    <td className="py-3 px-4 text-xs">
+                    <td className="py-3 px-4 text-sm">
                       {item.departmentName} / {item.locationZone}
                     </td>
-                    <td className="py-3 px-4 text-xs">
+                    <td className="py-3 px-4 text-sm">
                       {item.lastInspectionDate} → {item.nextInspectionDate || '-'}
                     </td>
-                    <td className="py-3 px-4 text-xs font-bold">
+                    <td className="py-3 px-4 text-sm font-bold">
                       <span
                         className={`px-2.5 py-1 rounded-full border ${
                           item.status === 'valid'

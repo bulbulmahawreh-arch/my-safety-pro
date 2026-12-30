@@ -553,10 +553,10 @@ export default function ReadyFormsHubTab({ externalSector }: ReadyFormsHubTabPro
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="text-sm font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
                   {tpl.category}
                 </span>
-                <span className="text-[11px] font-bold px-3 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="text-sm font-bold px-3 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
                   {tpl.fileTypeLabel}
                 </span>
               </div>

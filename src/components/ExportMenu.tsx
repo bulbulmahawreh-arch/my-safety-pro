@@ -63,7 +63,7 @@ export function ExportMenu({
         </button>
       ))}
       {error && (
-        <span role="alert" className="text-xs text-red-600">
+        <span role="alert" className="text-sm text-red-600">
           {error}
         </span>
       )}

@@ -146,13 +146,13 @@ export default function CommandStrip({ workspaceId,
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="rounded-lg bg-emerald-700 px-3.5 py-2 text-white">
-        <div className="text-xs opacity-90">{isAr ? 'أيام آمنة متتالية' : 'Consecutive Safe Days'} (LTI-Free)</div>
+        <div className="text-sm opacity-90">{isAr ? 'أيام آمنة متتالية' : 'Consecutive Safe Days'} (LTI-Free)</div>
             <div className="mt-0.5 flex items-center gap-2 text-lg font-bold">
           <span>{ltiDays} {isAr ? 'يوم' : 'days'}</span>
               <button
                 type="button"
                 onClick={() => handleUpdateLti(ltiDays + 1)}
-                className="rounded bg-white/20 px-2 py-0.5 text-xs hover:bg-white/30"
+                className="rounded bg-white/20 px-2 py-0.5 text-sm hover:bg-white/30"
                 title={isAr ? 'إضافة أيام آمنة' : 'Add safe days'}
               >
                 +1
@@ -160,7 +160,7 @@ export default function CommandStrip({ workspaceId,
               <button
                 type="button"
                 onClick={() => handleUpdateLti(0)}
-                className="rounded bg-black/20 px-2 py-0.5 text-xs hover:bg-black/30"
+                className="rounded bg-black/20 px-2 py-0.5 text-sm hover:bg-black/30"
                 title={isAr ? 'تصفير العداد' : 'Reset counter'}
               >
                 0
@@ -169,7 +169,7 @@ export default function CommandStrip({ workspaceId,
           </div>
 
           <div className="rounded-lg border bg-white px-3.5 py-2">
-            <label className="block text-xs text-slate-500">
+            <label className="block text-sm text-slate-500">
               {isAr ? 'نوع القطاع' : 'Sector Profile'}
             </label>
             <select
@@ -219,7 +219,7 @@ export default function CommandStrip({ workspaceId,
         </div>
       </div>
 
-      <p className="mt-2 text-xs text-slate-600">{isAr ? 'يجمع بين أساسيات الإخلاء وجاهزية الإطفاء والمخاطر السائلة والامتثال عبر المواقع ؛ هدف الإخلاء 180' : 'Combines evacuation readiness, fire preparedness, live hazards, and cross-site compliance. Evacuation target: 180 seconds.'}</p>
+      <p className="mt-2 text-sm text-slate-600">{isAr ? 'يجمع بين أساسيات الإخلاء وجاهزية الإطفاء والمخاطر السائلة والامتثال عبر المواقع ؛ هدف الإخلاء 180' : 'Combines evacuation readiness, fire preparedness, live hazards, and cross-site compliance. Evacuation target: 180 seconds.'}</p>
 
       {swaFormOpen && (
         <form
@@ -248,7 +248,7 @@ export default function CommandStrip({ workspaceId,
       )}
 
       {activeSwaList.length > 0 && (
-        <div className="mt-3 space-y-1.5 text-xs">
+        <div className="mt-3 space-y-1.5 text-sm">
           {activeSwaList.map((s) => (
             <div
               key={s.id}
@@ -271,7 +271,7 @@ export default function CommandStrip({ workspaceId,
       )}
 
       {auditOpen && (
-        <div className="mt-3 max-h-48 overflow-y-auto rounded-lg border bg-white p-3 text-xs">
+        <div className="mt-3 max-h-48 overflow-y-auto rounded-lg border bg-white p-3 text-sm">
           <div className="mb-2 font-bold text-slate-800">
             {isAr ? 'سجل التدقيق' : 'Audit Trail'}
           </div>
