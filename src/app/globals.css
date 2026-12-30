@@ -570,3 +570,24 @@ thead th {
     text-align: right;
   }
 }
+
+/* ui-font-polish */
+@layer base {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+  }
+  input[type="date"] {
+    direction: ltr;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    min-width: 11.5rem;
+  }
+  table th, table td {
+    line-height: 1.55;
+  }
+}
