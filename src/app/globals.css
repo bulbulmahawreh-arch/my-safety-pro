@@ -234,8 +234,6 @@ button.bg-\[\#0369a1\] {
 }
 
 /* ØªÙ…ÙŠÙŠØ² Ø²Ø± Ø§Ù„ØªØ­Ø¯ÙŠØ« */
-button[title*="ØªØ­Ø¯ÙŠØ«"],
-button[aria-label*="ØªØ­Ø¯ÙŠØ«"],
 .btn-refresh {
   background-color: #1d4ed8 !important;
   color: #ffffff !important;
@@ -333,9 +331,7 @@ textarea.field-control { min-height: 112px; }
 .popout-btn:active { transform: translateY(1px) scale(0.99); }
 
 /* Ø§Ù„Ù‚ÙˆØ§Ø¦Ù… Ø§Ù„Ø«Ù…Ø§Ù†ÙŠØ©: Ø´Ø¨ÙƒØ© Ù…ØªÙˆØ§Ø²Ù†Ø© 4x2 ÙˆØ®Ø· ÙˆØ§Ø¶Ø­ */
-[role="tablist"],
-nav[aria-label*="tabs"],
-nav[aria-label*="Ø§Ù„ØªØ¨ÙˆÙŠØ¨"] {
+[role="tablist"] {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.65rem;
@@ -343,9 +339,7 @@ nav[aria-label*="Ø§Ù„ØªØ¨ÙˆÙŠØ¨"] {
 }
 
 @media (max-width: 1100px) {
-  [role="tablist"],
-  nav[aria-label*="tabs"],
-  nav[aria-label*="Ø§Ù„ØªØ¨ÙˆÙŠØ¨"] {
+  [role="tablist"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -495,3 +489,35 @@ header p,
   color: #475569 !important;
 }
 /* MSP_HEADER_TITLE_END */
+/* MSP_CLEAN_MENUS_AND_TABS_START */
+[role="tablist"],
+.msp-subtabs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1100px) {
+  [role="tablist"],
+  .msp-subtabs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+[role="tablist"] button,
+[role="tab"],
+.msp-subtabs-grid > button,
+select,
+select.field-control,
+option {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+select,
+select.field-control {
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+}
+/* MSP_CLEAN_MENUS_AND_TABS_END */
