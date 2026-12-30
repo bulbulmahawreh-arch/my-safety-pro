@@ -425,19 +425,19 @@ export function SafetyRecordsTab({
     <div className="msp-page-shell space-y-6 pb-24 text-cyan-950" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="grid grid-cols-2 gap-3 pb-2 md:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-          <div className="text-[16px] font-medium text-cyan-800">{isAr ? 'إجمالي السجلات' : 'Total Records'}</div>
+          <div className="text-[16px] font-medium text-slate-700">{isAr ? 'إجمالي السجلات' : 'Total Records'}</div>
           <div className="mt-1 text-2xl font-bold text-cyan-950">{stats.total}</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-          <div className="text-[16px] font-medium text-amber-800">{isAr ? 'مفتوح' : 'Open'}</div>
+          <div className="text-[16px] font-medium text-slate-700">{isAr ? 'مفتوح' : 'Open'}</div>
           <div className="mt-1 text-2xl font-bold text-amber-900">{stats.open}</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-          <div className="text-[16px] font-medium text-teal-800">{isAr ? 'قيد المعالجة' : 'In Progress'}</div>
+          <div className="text-[16px] font-medium text-slate-700">{isAr ? 'قيد المعالجة' : 'In Progress'}</div>
           <div className="mt-1 text-2xl font-bold text-teal-900">{stats.inProgress}</div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-          <div className="text-[16px] font-medium text-emerald-800">{isAr ? 'مغلق' : 'Closed'}</div>
+          <div className="text-[16px] font-medium text-slate-700">{isAr ? 'مغلق' : 'Closed'}</div>
           <div className="mt-1 text-2xl font-bold text-emerald-900">{stats.closed}</div>
         </div>
       </div>
@@ -775,7 +775,7 @@ export function SafetyRecordsTab({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-[15px] text-cyan-800">
+                <div className="grid grid-cols-2 gap-2 text-[15px] text-slate-700">
                   <div>
                     <span className="font-semibold">{isAr ? 'القطاع: ' : 'Sector: '}</span>
                     {formatSector(getSector(record), isAr)}
@@ -795,7 +795,7 @@ export function SafetyRecordsTab({
                 </div>
 
                 {record.due_date && (
-                  <div className="text-[14px] text-amber-800">
+                  <div className="text-[14px] text-slate-700">
                     {isAr ? 'الاستحقاق: ' : 'Due: '}
                     {record.due_date}
                   </div>
@@ -944,7 +944,7 @@ export function SafetyRecordsTab({
             <h4 className="text-lg font-bold text-cyan-950">
               {isAr ? 'إثبات إغلاق السجل' : 'Closure Proof Required'}
             </h4>
-            <p className="text-sm text-cyan-800">
+            <p className="text-sm text-slate-700">
               {isAr
                 ? 'أدخل ملاحظة إغلاق أو رابط صورة/مرفق إثبات قبل اعتماد إغلاق السجل.'
                 : 'Enter a closure note or evidence URL before closing this record.'}
