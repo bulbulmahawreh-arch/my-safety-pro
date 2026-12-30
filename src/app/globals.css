@@ -52,20 +52,59 @@
 }
 /* MSP_LOCK_END */
 
-
 /* MY_SAFETY_PRO_STRICT_SYSTEM_START */
 @layer base {
   :root {
     --msp-font: var(--font-cairo), "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    --cyan-page-bg: #cfe8f3;
+    --cyan-card-bg: #e8f4fa;
+    --cyan-field-bg: #f4fafd;
+    --cyan-border: #6ba8c2;
+    --cyan-accent: #0369a1;
+    --cyan-ink: #0b2e3d;
+    --bg-canvas: #dbe7ef;
+    --bg-card: #ffffff;
+    --ink-main: #0f2942;
+    --accent-primary: #0369a1;
+    --accent-success: #15803d;
+    --accent-warning: #b45309;
+    --accent-danger: #b91c1c;
+    --accent-info: #1d4ed8;
+    --msp-ink: #0f172a;
+    --msp-muted: #475569;
+    --msp-border: #1e293b;
+    --msp-active-bg: #0f172a;
+    --msp-active-fg: #ffffff;
+    --msp-primary: #0f766e;
+    --msp-primary-hover: #115e59;
+    --msp-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --msp-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.14);
+    --msp-shadow-dialog: 0 28px 64px rgba(2, 6, 23, 0.35);
   }
 
   html,
   body,
   .msp-app-body,
   .msp-page-shell,
-  .msp-page-shell * {
+  .msp-page-shell *,
+  select,
+  option,
+  optgroup,
+  table,
+  th,
+  td,
+  button,
+  input,
+  textarea {
     font-family: var(--msp-font) !important;
     letter-spacing: 0 !important;
+  }
+
+  html,
+  body {
+    direction: rtl;
+    background-color: var(--bg-canvas) !important;
+    color: var(--ink-main);
   }
 
   .msp-page-shell {
@@ -75,7 +114,6 @@
     padding: 16px 0;
   }
 
-  /* Main headers & section titles */
   header h1,
   .msp-page-shell h1,
   .msp-page-shell h2 {
@@ -93,7 +131,6 @@
     line-height: 1.4 !important;
   }
 
-  /* Keep buttons readable without overriding colored active states */
   .msp-page-shell button,
   .msp-page-shell [role="tab"] {
     min-height: 42px;
@@ -101,7 +138,6 @@
     font-weight: 700;
   }
 
-  /* Prevent white background override on colored sub-tab cards */
   .msp-subtabs-grid button {
     min-height: 76px;
     border-width: 2px;
@@ -119,27 +155,6 @@
   .msp-page-shell label {
     font-size: 15px !important;
     line-height: 1.55 !important;
-  }
-}
-/* MY_SAFETY_PRO_STRICT_SYSTEM_END */
-
-
-:root {
-  --cyan-page-bg: #cfe8f3;
-  --cyan-card-bg: #e8f4fa;
-  --cyan-field-bg: #f4fafd;
-  --cyan-border: #6ba8c2;
-  --cyan-accent: #0369a1;
-  --cyan-ink: #0b2e3d;
-}
-
-@layer base {
-  html,
-  body {
-    direction: rtl;
-    background-color: var(--cyan-page-bg);
-    color: var(--cyan-ink);
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
   }
 
   input,
@@ -170,6 +185,8 @@
     color: var(--cyan-ink);
   }
 }
+/* MY_SAFETY_PRO_STRICT_SYSTEM_END */
+
 /* توحيد الأزرار الثانوية والشارات داخل التبويبات مع السماوي المتوازن */
 button.bg-emerald-600, button.bg-emerald-700, a.bg-emerald-600 {
   background-color: #0e7490 !important;
@@ -188,22 +205,6 @@ button.bg-indigo-600:hover, button.bg-indigo-700:hover, button.bg-violet-600:hov
 button.bg-slate-900, button.bg-slate-800, button.bg-gray-900 {
   background-color: #0b2e3d !important;
   border-color: #0b2e3d !important;
-}
-/* لوحة ألوان واضحة وعالية التباين لنظام السلامة */
-:root {
-  --bg-canvas: #dbe7ef;
-  --bg-card: #ffffff;
-  --ink-main: #0f2942;
-  --accent-primary: #0369a1;
-  --accent-success: #15803d;
-  --accent-warning: #b45309;
-  --accent-danger: #b91c1c;
-  --accent-info: #1d4ed8;
-}
-
-body {
-  background-color: var(--bg-canvas) !important;
-  color: var(--ink-main);
 }
 
 /* بطاقات الإحصاءات الأربع */
@@ -264,6 +265,7 @@ thead th {
   background-color: #0c4a6e !important;
   color: #f0f9ff !important;
 }
+
 /* Pop-out & high-contrast field styling */
 .field-label {
   display: block;
@@ -329,19 +331,6 @@ textarea.field-control { min-height: 112px; }
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 .popout-btn:active { transform: translateY(1px) scale(0.99); }
-/* MY_SAFETY_PRO_UI_TOKENS */
-:root {
-  --msp-ink: #0f172a;
-  --msp-muted: #475569;
-  --msp-border: #1e293b;
-  --msp-active-bg: #0f172a;
-  --msp-active-fg: #ffffff;
-  --msp-primary: #0f766e;
-  --msp-primary-hover: #115e59;
-  --msp-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --msp-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.14);
-  --msp-shadow-dialog: 0 28px 64px rgba(2, 6, 23, 0.35);
-}
 
 /* القوائم الثمانية: شبكة متوازنة 4x2 وخط واضح */
 [role="tablist"],
