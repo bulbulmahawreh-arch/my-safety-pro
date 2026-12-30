@@ -424,19 +424,19 @@ export function SafetyRecordsTab({
   return (
     <div className="msp-page-shell space-y-6 pb-24 text-cyan-950" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="grid grid-cols-2 gap-3 pb-2 md:grid-cols-4">
-        <div className="rounded-xl border border-cyan-200 bg-cyan-50 p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
           <div className="text-[16px] font-medium text-cyan-800">{isAr ? 'إجمالي السجلات' : 'Total Records'}</div>
           <div className="mt-1 text-2xl font-bold text-cyan-950">{stats.total}</div>
         </div>
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
           <div className="text-[16px] font-medium text-amber-800">{isAr ? 'مفتوح' : 'Open'}</div>
           <div className="mt-1 text-2xl font-bold text-amber-900">{stats.open}</div>
         </div>
-        <div className="rounded-xl border border-teal-200 bg-teal-50 p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
           <div className="text-[16px] font-medium text-teal-800">{isAr ? 'قيد المعالجة' : 'In Progress'}</div>
           <div className="mt-1 text-2xl font-bold text-teal-900">{stats.inProgress}</div>
         </div>
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
           <div className="text-[16px] font-medium text-emerald-800">{isAr ? 'مغلق' : 'Closed'}</div>
           <div className="mt-1 text-2xl font-bold text-emerald-900">{stats.closed}</div>
         </div>
@@ -892,7 +892,7 @@ export function SafetyRecordsTab({
                     <td className="p-3.5">
                       <div>{formatStatus(String(record.status ?? ''), isAr)}</div>
                       {record.closed_at && (
-                        <div className="text-xs text-emerald-700">
+                        <div className="text-sm text-emerald-700">
                           {new Date(record.closed_at).toLocaleDateString(isAr ? 'ar-JO' : 'en-US')}
                         </div>
                       )}
