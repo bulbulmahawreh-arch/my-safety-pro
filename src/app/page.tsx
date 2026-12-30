@@ -587,20 +587,20 @@ export default function HomePage() {
   const topShortcuts: MobileQuickAction[] = [
     { id: 'hazard', label: 'بلاغ خطر', badge: '!', onClick: openSafetyHazardComposer },
     { id: 'qr', label: 'رمز QR', badge: 'QR', onClick: () => openEquipmentSection('qr') },
-    { id: 'inspect', label: 'فحص ميداني', badge: '🔍', onClick: () => setActiveTab('risk_analysis') },
+    { id: 'inspect', label: 'فحص ميداني', badge: 'INSP', onClick: () => setActiveTab('risk_analysis') },
     { id: 'clinic', label: 'العيادة', badge: '+', onClick: () => setActiveTab('clinic_emergency') },
     { id: 'permits', label: 'التصاريح', badge: 'PTW', onClick: () => openEquipmentSection('permits') },
   ];
 
   const moduleTiles: MobileQuickAction[] = [
-    { id: 'evac', label: 'الإخلاء', badge: 'ðŸš¨', onClick: () => setActiveTab('evacuation_plan') },
-    { id: 'audit', label: 'التدقيق', badge: 'ðŸ“‹', onClick: () => setActiveTab('ready_forms') },
-    { id: 'ppe', label: 'معدات الوقاية', badge: 'ðŸ¦º', onClick: () => openEquipmentSection('vehicles') },
-    { id: 'alarms', label: 'الإنذار', badge: 'ðŸ””', onClick: () => openEquipmentSection('alarms') },
-    { id: 'training', label: 'التدريب', badge: 'ðŸŽ“', onClick: () => setActiveTab('training_awareness') },
-    { id: 'analysis', label: 'تحليل المخاطر', badge: 'ðŸ“Š', onClick: () => setActiveTab('risk_analysis') },
-    { id: 'forms', label: 'النماذج', badge: 'ðŸ“„', onClick: () => setActiveTab('ready_forms') },
-    { id: 'settings', label: 'الإعدادات', badge: '⚙', onClick: () => setActiveTab('settings_zones') },
+    { id: 'evac', label: 'الإخلاء', badge: 'EVAC', onClick: () => setActiveTab('evacuation_plan') },
+    { id: 'audit', label: 'التدقيق', badge: 'AUD', onClick: () => setActiveTab('ready_forms') },
+    { id: 'ppe', label: 'معدات الوقاية', badge: 'PPE', onClick: () => openEquipmentSection('vehicles') },
+    { id: 'alarms', label: 'الإنذار', badge: 'ALM', onClick: () => openEquipmentSection('alarms') },
+    { id: 'training', label: 'التدريب', badge: 'TRN', onClick: () => setActiveTab('training_awareness') },
+    { id: 'analysis', label: 'تحليل المخاطر', badge: 'RSK', onClick: () => setActiveTab('risk_analysis') },
+    { id: 'forms', label: 'النماذج', badge: 'FRM', onClick: () => setActiveTab('ready_forms') },
+    { id: 'settings', label: 'الإعدادات', badge: 'SET', onClick: () => setActiveTab('settings_zones') },
   ];
 
   const activeMobileNav: MobileNavItem['id'] =
