@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import type { DispenseResult } from '@/types/clinic';
 
-const normalizeDigits = (val: string) => val.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+const normalizeDigits = (val: string) => val.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
 
 interface ClinicDispensePanelProps {
   defaultVisitId?: string;
@@ -36,7 +36,7 @@ export function ClinicDispensePanel({
     if (!cleanVisitId || !cleanItemName || !Number.isFinite(cleanQty) || cleanQty <= 0) {
       setFeedback({
         type: 'error',
-        text: '\u0623\u062f\u062e\u0644 \u0631\u0642\u0645 \u0627\u0644\u0632\u064a\u0627\u0631\u0629 \u0648\u0627\u0633\u0645 \u0627\u0644\u0635\u0646\u0641 \u0648\u0643\u0645\u064a\u0629 \u0635\u062d\u064a\u062d\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0635\u0641\u0631.',
+        text: 'أدخل رقم الزيارة واسم الصنف وكمية صحيحة أكبر من صفر.',
       });
       return;
     }
@@ -61,31 +61,31 @@ export function ClinicDispensePanel({
       } catch {
         data = {
           ok: false,
-          error: rawText.slice(0, 180) || `\u0627\u0633\u062a\u062c\u0627\u0628\u0629 \u063a\u064a\u0631 \u0645\u062a\u0648\u0642\u0639\u0629 (${res.status}).`,
+          error: rawText.slice(0, 180) || `استجابة غير متوقعة (${res.status}).`,
         };
       }
 
       if (res.ok && data.ok) {
         setFeedback({
           type: 'success',
-          text: `\u062a\u0645 \u0635\u0631\u0641 ${cleanQty} \u0645\u0646 ${cleanItemName} \u0648\u0641\u0642 FEFO \u0628\u0646\u062c\u0627\u062d.`,
+          text: `تم صرف ${cleanQty} من ${cleanItemName} وفق FEFO بنجاح.`,
         });
         onDispensed?.(data);
       } else if (res.status === 409 && data.details?.code === 'P0001') {
         setFeedback({
           type: 'error',
-          text: `\u0646\u0642\u0635 \u0641\u064a \u0627\u0644\u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0635\u0627\u0644\u062d \u0644\u0640 ${data.itemName ?? cleanItemName}: ${data.error ?? '\u0644\u0627 \u064a\u0648\u062c\u062f \u0631\u0635\u064a\u062f \u0643\u0627\u0641\u064d'}.`,
+          text: `نقص في المخزون الصالح لـ ${data.itemName ?? cleanItemName}: ${data.error ?? 'لا يوجد رصيد كافٍ'}.`,
         });
       } else {
         setFeedback({
           type: 'error',
-          text: data.error ?? `\u062a\u0639\u0630\u0651\u0631 \u0625\u062a\u0645\u0627\u0645 \u0627\u0644\u0635\u0631\u0641 (\u0631\u0645\u0632 ${res.status}).`,
+          text: data.error ?? `تعذّر إتمام الصرف (رمز ${res.status}).`,
         });
       }
     } catch {
       setFeedback({
         type: 'error',
-        text: '\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u062e\u062f\u0645\u0629 \u0627\u0644\u0635\u0631\u0641.',
+        text: 'تعذّر الاتصال بخدمة الصرف.',
       });
     } finally {
       setLoading(false);
@@ -95,8 +95,8 @@ export function ClinicDispensePanel({
   return (
     <form onSubmit={handleDispense} className="space-y-4 rounded-xl border p-4" dir="rtl">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold">{'\u0635\u0631\u0641 \u0645\u0633\u062a\u0644\u0632\u0645\u0627\u062a \u0648\u0641\u0642 FEFO'}</h3>
-        <span className="text-xs text-muted-foreground">{'\u0627\u0644\u0623\u0642\u0631\u0628 \u0627\u0646\u062a\u0647\u0627\u0621\u064b \u0623\u0648\u0644\u0627\u064b'}</span>
+        <h3 className="font-semibold">{'صرف مستلزمات وفق FEFO'}</h3>
+        <span className="text-sm text-muted-foreground">{'الأقرب انتهاءً أولاً'}</span>
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
@@ -132,7 +132,7 @@ export function ClinicDispensePanel({
         disabled={loading}
         className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
       >
-        {loading ? '\u062c\u0627\u0631\u064a \u0627\u0644\u0635\u0631\u0641...' : '\u062a\u0623\u0643\u064a\u062f \u0627\u0644\u0635\u0631\u0641 (FEFO)'}
+        {loading ? 'جاري الصرف...' : 'تأكيد الصرف (FEFO)'}
       </button>
 
       {feedback && (
