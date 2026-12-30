@@ -22,9 +22,9 @@ export default function ClinicPatientMasterTab({ patients }: { patients: ClinicP
             patients.map((p) => (
               <tr key={p.id} className="border-b border-slate-100">
                 <td className="p-3 font-medium">{p.fullName}</td>
-                <td className="p-3 font-mono text-xs">{p.employeeCode ?? '-'}</td>
+                <td className="p-3 font-mono text-sm">{p.employeeCode ?? '-'}</td>
                 <td className="p-3">{p.department ?? '-'}</td>
-                <td className="p-3 font-mono text-xs">{p.phone ?? '-'}</td>
+                <td className="p-3 font-mono text-sm">{p.phone ?? '-'}</td>
                 <td className="p-3 text-rose-700">{p.allergies || p.chronicNotes || '-'}</td>
               </tr>
             ))

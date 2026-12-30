@@ -28,13 +28,13 @@ export default function ClinicStockLedgerTab({ entries, items }: Props) {
           ) : (
             entries.map((e) => (
               <tr key={e.id} className="border-b border-slate-100">
-                <td className="p-3 text-xs font-mono">{e.createdAt}</td>
+                <td className="p-3 text-sm font-mono">{e.createdAt}</td>
                 <td className="p-3 font-medium">{nameOf(e.itemId)}</td>
                 <td className="p-3">{e.type}</td>
                 <td className={`p-3 font-bold ${e.qtyDelta < 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
                   {e.qtyDelta > 0 ? `+${e.qtyDelta}` : e.qtyDelta}
                 </td>
-                <td className="p-3 font-mono text-xs">{e.referenceId ?? '-'}</td>
+                <td className="p-3 font-mono text-sm">{e.referenceId ?? '-'}</td>
                 <td className="p-3 text-slate-600">{e.note ?? '-'}</td>
               </tr>
             ))
