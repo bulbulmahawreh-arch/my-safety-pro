@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React from 'react';
 import { ClinicItem, ClinicBatch } from '@/types/clinic';
 
@@ -27,19 +27,19 @@ export default function ClinicStockStatusTab({ items, batches }: Props) {
     <div className="space-y-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="p-4 rounded-xl bg-white border border-slate-200">
-          <div className="text-xs text-slate-500">الأصناف المتابعة</div>
+          <div className="text-sm font-semibold text-slate-600">إجمالي الأصناف</div>
           <div className="text-2xl font-bold text-slate-900">{items.length}</div>
         </div>
         <div className="p-4 rounded-xl bg-white border border-rose-200">
-          <div className="text-xs text-rose-600">أرصدة سالبة (تحتاج تسوية)</div>
+          <div className="text-sm font-semibold text-rose-700">رصيد سالب (يحتاج مراجعة)</div>
           <div className="text-2xl font-bold text-rose-700">{summary.negative}</div>
         </div>
         <div className="p-4 rounded-xl bg-white border border-amber-200">
-          <div className="text-xs text-amber-600">تحت أو عند الحد الأدنى</div>
+          <div className="text-sm font-semibold text-amber-700">أقل من الحد الأدنى أو نافذ</div>
           <div className="text-2xl font-bold text-amber-700">{summary.belowMin + summary.out}</div>
         </div>
         <div className="p-4 rounded-xl bg-white border border-emerald-200">
-          <div className="text-xs text-emerald-600">إجمالي الوحدات</div>
+          <div className="text-sm font-semibold text-emerald-700">إجمالي الوحدات المتاحة</div>
           <div className="text-2xl font-bold text-emerald-700">{summary.totalUnits}</div>
         </div>
       </div>
