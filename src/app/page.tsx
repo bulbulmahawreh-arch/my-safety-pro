@@ -281,6 +281,43 @@ export default function HomePage() {
     };
   }, [activeWorkspaceId, resolvedWorkspaceId, supabaseReady, refreshRecords]);
 
+  const handleCloseRecord = async (record: {
+    id?: string | number;
+    isDemo?: boolean;
+    attachments?: unknown[];
+  }) => {
+    const recordId = String(record?.id ?? '').trim();
+    const isDemo = Boolean(record?.isDemo) || recordId.startsWith('demo-');
+    if (isDemo) {
+      setStatusBanner('ل ا   ي م ك ن   إ غ ل ا ق   أ و   ت ع د ي ل   س ج ل ا ت   ا ل ع ر ض   ا ل ت ج ر ي ب ي   ( D e m o ) .');
+      return;
+    }
+    const attachments = Array.isArray(record?.attachments) ? record.attachments : [];
+    if (attachments.length === 0) {
+      setStatusBanner('ي ج ب   إ ر ف ا ق   م س ت ن د   أ و   ص و ر ة   إ ث ب ا ت   ق ب ل   إ غ ل ا ق   ا ل س ج ل .');
+      return;
+    }
+    if (!recordId) {
+      setStatusBanner('م ع ر ّ ف   ا ل س ج ل   غ ي ر   ص ا ل ح .');
+      return;
+    }
+    try {
+      const response = await fetch(`/api/records/${encodeURIComponent(recordId)}/close`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'Closed' }),
+      });
+      if (!response.ok) {
+        const details = await response.text().catch(() => '');
+        throw new Error(details || `HTTP ${response.status}`);
+      }
+      setStatusBanner('ت م   إ غ ل ا ق   ا ل س ج ل   ب ن ج ا ح .');
+      await refreshRecords(resolvedWorkspaceId);
+    } catch (err) {
+      const rawMessage = err instanceof Error ? err.message : String(err);
+      setStatusBanner(rawMessage);
+    }
+  };
   const handleAddSafety = async (record: Record<string, unknown>) => {
     try {
       const result = await addSafetyRecord({
