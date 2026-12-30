@@ -690,7 +690,7 @@ export default function HomePage() {
         siteName={activeWorkspaceLabel || 'الشركة التجارية للمواد الأساسية - القسطل'}
         isOnline={isOnline}
         activePermitsCount={activePermitsCount}
-            siteStatusLabel={openSafetyCount > 0 ? `${openSafetyCount} ب ل ا غ   م ف ت و ح` : 'ا ل و ض ع   آ م ن'}
+            siteStatusLabel={openSafetyCount > 0 ? `${openSafetyCount} م ف ت و ح` : 'م غ ل ق'}
             shiftLabel={isAr ? 'الوردية الصباحية' : 'Day Shift'}
         searchValue={mobileSearch}
         onSearchChange={setMobileSearch}
