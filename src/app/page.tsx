@@ -744,7 +744,7 @@ export default function HomePage() {
                   <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">
                     {locale === 'ar' ? '\u0645\u0646\u0635\u0629 \u0633\u0644\u0627\u0645\u062a\u064a \u0627\u0644\u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}
                   </h1>
-                  <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">
+                  <p className="line-clamp-2 text-xs sm:text-sm leading-tight text-cyan-700 sm:truncate sm:text-xs">
                     {locale === 'ar' ? dict.appSubtitle : 'Unified light-cyan HSE workspace'}
                   </p>
                 </div>

@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -483,9 +483,9 @@ header h1,
 header p,
 .msp-header-subtitle {
   font-family: var(--msp-font) !important;
-  font-size: 13.5px !important;
+  font-size: 15px !important;
   font-weight: 600 !important;
-  line-height: 1.45 !important;
+  line-height: 1.55 !important;
   color: #475569 !important;
 }
 /* MSP_HEADER_TITLE_END */
