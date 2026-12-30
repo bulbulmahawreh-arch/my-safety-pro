@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { Cairo } from "next/font/google";
+﻿import type { Metadata } from "next";
+import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 
-const cairo = Cairo({
+const mspFont = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "600", "700"],
   variable: "--font-cairo",
   display: "swap",
 });
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={cairo.variable}>
+    <html lang="ar" dir="rtl" className={mspFont.variable}>
       <body className="msp-app-body font-sans antialiased bg-slate-100 text-slate-900">
         <LanguageProvider>{children}</LanguageProvider>
       </body>

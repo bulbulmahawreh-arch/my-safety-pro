@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -55,7 +55,7 @@
 /* MY_SAFETY_PRO_STRICT_SYSTEM_START */
 @layer base {
   :root {
-    --msp-font: var(--font-cairo), "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    --msp-font: var(--font-cairo), "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
     --cyan-page-bg: #cfe8f3;
     --cyan-card-bg: #e8f4fa;
     --cyan-field-bg: #f4fafd;
@@ -187,7 +187,7 @@
 }
 /* MY_SAFETY_PRO_STRICT_SYSTEM_END */
 
-/* توحيد الأزرار الثانوية والشارات داخل التبويبات مع السماوي المتوازن */
+/* ØªÙˆØ­ÙŠØ¯ Ø§Ù„Ø£Ø²Ø±Ø§Ø± Ø§Ù„Ø«Ø§Ù†ÙˆÙŠØ© ÙˆØ§Ù„Ø´Ø§Ø±Ø§Øª Ø¯Ø§Ø®Ù„ Ø§Ù„ØªØ¨ÙˆÙŠØ¨Ø§Øª Ù…Ø¹ Ø§Ù„Ø³Ù…Ø§ÙˆÙŠ Ø§Ù„Ù…ØªÙˆØ§Ø²Ù† */
 button.bg-emerald-600, button.bg-emerald-700, a.bg-emerald-600 {
   background-color: #0e7490 !important;
   border-color: #0e7490 !important;
@@ -207,7 +207,7 @@ button.bg-slate-900, button.bg-slate-800, button.bg-gray-900 {
   border-color: #0b2e3d !important;
 }
 
-/* بطاقات الإحصاءات الأربع */
+/* Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø¥Ø­ØµØ§Ø¡Ø§Øª Ø§Ù„Ø£Ø±Ø¨Ø¹ */
 .grid.grid-cols-2.gap-3.md\:grid-cols-4 > div:nth-child(1) {
   background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%) !important;
   border-color: #0284c7 !important;
@@ -225,7 +225,7 @@ button.bg-slate-900, button.bg-slate-800, button.bg-gray-900 {
   border-color: #16a34a !important;
 }
 
-/* أزرار الإجراءات حسب الوظيفة */
+/* Ø£Ø²Ø±Ø§Ø± Ø§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø­Ø³Ø¨ Ø§Ù„ÙˆØ¸ÙŠÙØ© */
 button[type="submit"],
 button:has(> span:first-child),
 button.bg-cyan-700,
@@ -233,16 +233,16 @@ button.bg-\[\#0369a1\] {
   font-weight: 700;
 }
 
-/* تمييز زر التحديث */
-button[title*="تحديث"],
-button[aria-label*="تحديث"],
+/* ØªÙ…ÙŠÙŠØ² Ø²Ø± Ø§Ù„ØªØ­Ø¯ÙŠØ« */
+button[title*="ØªØ­Ø¯ÙŠØ«"],
+button[aria-label*="ØªØ­Ø¯ÙŠØ«"],
 .btn-refresh {
   background-color: #1d4ed8 !important;
   color: #ffffff !important;
   border-color: #1e40af !important;
 }
 
-/* تمييز أزرار الحذف في الجدول */
+/* ØªÙ…ÙŠÙŠØ² Ø£Ø²Ø±Ø§Ø± Ø§Ù„Ø­Ø°Ù ÙÙŠ Ø§Ù„Ø¬Ø¯ÙˆÙ„ */
 td[data-cell="actions"] button {
   background-color: #dc2626 !important;
   color: #ffffff !important;
@@ -252,7 +252,7 @@ td[data-cell="actions"] button:hover {
   background-color: #b91c1c !important;
 }
 
-/* تمييز قائمة الحالة في الجدول */
+/* ØªÙ…ÙŠÙŠØ² Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø­Ø§Ù„Ø© ÙÙŠ Ø§Ù„Ø¬Ø¯ÙˆÙ„ */
 td[data-cell="actions"] select {
   background-color: #fef9c3 !important;
   color: #713f12 !important;
@@ -260,7 +260,7 @@ td[data-cell="actions"] select {
   font-weight: 600;
 }
 
-/* ترويسة الجدول */
+/* ØªØ±ÙˆÙŠØ³Ø© Ø§Ù„Ø¬Ø¯ÙˆÙ„ */
 thead th {
   background-color: #0c4a6e !important;
   color: #f0f9ff !important;
@@ -332,10 +332,10 @@ textarea.field-control { min-height: 112px; }
 }
 .popout-btn:active { transform: translateY(1px) scale(0.99); }
 
-/* القوائم الثمانية: شبكة متوازنة 4x2 وخط واضح */
+/* Ø§Ù„Ù‚ÙˆØ§Ø¦Ù… Ø§Ù„Ø«Ù…Ø§Ù†ÙŠØ©: Ø´Ø¨ÙƒØ© Ù…ØªÙˆØ§Ø²Ù†Ø© 4x2 ÙˆØ®Ø· ÙˆØ§Ø¶Ø­ */
 [role="tablist"],
 nav[aria-label*="tabs"],
-nav[aria-label*="التبويب"] {
+nav[aria-label*="Ø§Ù„ØªØ¨ÙˆÙŠØ¨"] {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.65rem;
@@ -345,7 +345,7 @@ nav[aria-label*="التبويب"] {
 @media (max-width: 1100px) {
   [role="tablist"],
   nav[aria-label*="tabs"],
-  nav[aria-label*="التبويب"] {
+  nav[aria-label*="Ø§Ù„ØªØ¨ÙˆÙŠØ¨"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -383,7 +383,7 @@ nav[aria-label*="التبويب"] {
   box-shadow: var(--msp-shadow-md);
 }
 
-/* ألوان أيقونات خفيفة تميّز كل تبويب دون تشويش الخلفية */
+/* Ø£Ù„ÙˆØ§Ù† Ø£ÙŠÙ‚ÙˆÙ†Ø§Øª Ø®ÙÙŠÙØ© ØªÙ…ÙŠÙ‘Ø² ÙƒÙ„ ØªØ¨ÙˆÙŠØ¨ Ø¯ÙˆÙ† ØªØ´ÙˆÙŠØ´ Ø§Ù„Ø®Ù„ÙÙŠØ© */
 [role="tablist"] button:nth-child(1) svg { color: #0369a1; }
 [role="tablist"] button:nth-child(2) svg { color: #be123c; }
 [role="tablist"] button:nth-child(3) svg { color: #b45309; }
@@ -398,7 +398,7 @@ nav[aria-label*="التبويب"] {
   color: #ffffff;
 }
 
-/* أزرار الإجراءات الأساسية في النماذج */
+/* Ø£Ø²Ø±Ø§Ø± Ø§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ© ÙÙŠ Ø§Ù„Ù†Ù…Ø§Ø°Ø¬ */
 button[type="submit"],
 .btn-primary,
 .action-primary {
@@ -416,7 +416,7 @@ button[type="submit"]:hover,
   background-color: var(--msp-primary-hover);
 }
 
-/* صناديق الحوار */
+/* ØµÙ†Ø§Ø¯ÙŠÙ‚ Ø§Ù„Ø­ÙˆØ§Ø± */
 [role="dialog"],
 .modal-card,
 .dialog-panel {
