@@ -1,4 +1,4 @@
-﻿export type ReadyFormCategory = 'log' | 'sop' | 'checklist' | 'matrix' | 'emergency' | 'report';
+export type ReadyFormCategory = 'log' | 'sop' | 'checklist' | 'matrix' | 'emergency' | 'report';
 
 export interface ReadyFormItem {
   id: string;

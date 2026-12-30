@@ -1,4 +1,4 @@
-﻿import { supabase } from './supabase';
+import { supabase } from './supabase';
 
 export { supabase };
 export const DEFAULT_WORKSPACE_SLUG = 'workspace1';

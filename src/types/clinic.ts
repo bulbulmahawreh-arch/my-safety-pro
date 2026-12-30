@@ -1,4 +1,4 @@
-﻿export type StockHealth = 'ok' | 'near_min' | 'low' | 'out_of_stock' | 'negative';
+export type StockHealth = 'ok' | 'near_min' | 'low' | 'out_of_stock' | 'negative';
 
 export interface ClinicItem {
   id: string;

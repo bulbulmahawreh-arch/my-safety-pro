@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { X, LogIn, UserPlus, LogOut, ShieldCheck } from 'lucide-react';

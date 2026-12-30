@@ -1,4 +1,4 @@
-﻿export type SyncEntityType = 'safety' | 'clinic' | 'evacuation_drill';
+export type SyncEntityType = 'safety' | 'clinic' | 'evacuation_drill';
 
 export interface QueuedSyncItem<T = Record<string, unknown>> {
   id: string;

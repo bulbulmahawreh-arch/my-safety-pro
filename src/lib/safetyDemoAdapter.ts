@@ -1,4 +1,4 @@
-﻿import { getInitialDemoState, saveDemoState } from './demoBridge';
+import { getInitialDemoState, saveDemoState } from './demoBridge';
 
 export interface SafetyRecordInput {
   code?: string;

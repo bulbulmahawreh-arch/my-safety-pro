@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { downloadCsvFile } from '../lib/export-reports';
 import React, { useEffect, useMemo, useState } from 'react';

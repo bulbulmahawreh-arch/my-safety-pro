@@ -1,4 +1,4 @@
-﻿import type { DemoClinicLog, DemoWorkPermit } from './demoData';
+import type { DemoClinicLog, DemoWorkPermit } from './demoData';
 
 const STORAGE_KEY = 'my_safety_pro_demo_v1';
 

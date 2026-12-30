@@ -1,4 +1,4 @@
-﻿export interface DemoClinicLog {
+export interface DemoClinicLog {
   id: string;
   employeeName: string;
   department: string;

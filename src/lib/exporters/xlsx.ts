@@ -1,4 +1,4 @@
-﻿import * as XLSX from "xlsx";
+import * as XLSX from "xlsx";
 import type { ExportDocument } from "@/types/export";
 import { buildSafeFileName, sanitizeText, validateExportDocument } from "./validate";
 
