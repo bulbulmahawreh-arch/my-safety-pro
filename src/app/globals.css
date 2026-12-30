@@ -472,3 +472,26 @@ button[type="submit"]:hover,
   }
 }
 /* end-water-fire-print */
+/* MSP_HEADER_TITLE_START */
+header h1,
+.msp-header-title {
+  font-family: var(--msp-font) !important;
+  font-size: clamp(22px, 2vw, 30px) !important;
+  font-weight: 700 !important;
+  line-height: 1.32 !important;
+  letter-spacing: 0.01em !important;
+  word-spacing: 0.08em !important;
+  color: #0f172a !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+header p,
+.msp-header-subtitle {
+  font-family: var(--msp-font) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  color: #475569 !important;
+}
+/* MSP_HEADER_TITLE_END */
