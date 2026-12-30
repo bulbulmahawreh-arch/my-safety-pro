@@ -55,7 +55,7 @@
 /* MY_SAFETY_PRO_STRICT_SYSTEM_START */
 @layer base {
   :root {
-    --msp-font: var(--font-cairo), "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+    --msp-font: var(--font-roboto), var(--font-noto-arabic), "Roboto", "Noto Sans Arabic", Arial, Tahoma, sans-serif;
     --cyan-page-bg: #cfe8f3;
     --cyan-card-bg: #e8f4fa;
     --cyan-field-bg: #f4fafd;
