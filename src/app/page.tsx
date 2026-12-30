@@ -731,7 +731,7 @@ export default function HomePage() {
         </div>
       </MobileOneHandedShell>
 
-      <main dir={isAr ? 'rtl' : 'ltr'} className="hidden min-h-screen bg-[#cfe8f3] p-4 pb-24 text-cyan-950 md:block md:p-6">
+      <main dir={isAr ? 'rtl' : 'ltr'} className="ui-surface hidden min-h-screen p-4 pb-24 md:block md:p-6">
         <SyncQueueBar />
         <div className="mx-auto max-w-7xl space-y-5">
           <header className="min-w-0 max-w-full overflow-visible rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
@@ -799,19 +799,19 @@ export default function HomePage() {
             </nav>
           </header>
           {statusBanner && (
-            <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-4 py-2.5 text-xs font-medium text-cyan-950">
+            <div className="ui-card flex items-center justify-between px-4 py-2.5 text-sm font-medium text-slate-800">
               <span>{statusBanner}</span>
               <button
                 type="button"
                 onClick={() => setStatusBanner('')}
-                className="text-cyan-700 hover:text-cyan-950"
+                className="text-slate-500 transition hover:text-slate-900"
               >
                 ✕
               </button>
             </div>
           )}
 
-          <section className="rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm md:p-6">
+          <section className="ui-card p-4 md:p-6">
             {renderActiveTabContent(safetyRecords)}
           </section>
         </div>
