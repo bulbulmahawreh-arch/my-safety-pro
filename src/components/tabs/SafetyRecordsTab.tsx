@@ -580,8 +580,8 @@ export function SafetyRecordsTab({
           <input
             id="record-due-date"
             name="recordDueDate"
-            aria-label="تاريخ الاستحقاق"
-            type="date"
+            aria-label="ت ا ر ي خ   ا ل ا س ت ح ق ا ق"
+            type="date" dir="ltr"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
             className={fieldClass}
