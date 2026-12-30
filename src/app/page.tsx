@@ -624,7 +624,7 @@ export default function HomePage() {
 
   const renderActiveTabContent = (recordsForSafety: SafetyRecord[]) => (
     <TabErrorBoundary tabName={activeNavLabel}>
-      {activeTab === 'safety_risk' && (
+{activeTab === 'safety_risk' && (
         <SafetyRecordsTab
           records={recordsForSafety as any}
           workspaceId={resolvedWorkspaceId}
@@ -632,14 +632,6 @@ export default function HomePage() {
           onSaveRecord={handleAddSafety as any}
           onRefresh={() => refreshRecords(resolvedWorkspaceId)}
           isLoading={isLoadingRecords}
-        />
-      )}
-      {activeTab === 'clinic_emergency' && (
-        <ClinicEmergencyTab
-          logs={clinicLogs}
-          onAddLog={handleAddClinic}
-          onUpdateStatus={handleChangeClinicStatus}
-          onDeleteLog={handleDeleteClinic}
         />
       )}
       {activeTab === 'permits_equipment' && (
@@ -655,12 +647,13 @@ export default function HomePage() {
           qrOpenNonce={qrOpenNonce}
         />
       )}
-      {activeTab === 'training_awareness' && (
-        <TrainingAwarenessTab
-          departments={departments}
-          zones={zones}
-          sessions={trainings}
-          onSaveSessions={handleSaveTrainings}
+      {activeTab === 'evacuation_plan' && <EvacuationPlanTab />}
+      {activeTab === 'clinic_emergency' && (
+        <ClinicEmergencyTab
+          logs={clinicLogs}
+          onAddLog={handleAddClinic}
+          onUpdateStatus={handleChangeClinicStatus}
+          onDeleteLog={handleDeleteClinic}
         />
       )}
       {activeTab === 'risk_analysis' && (
@@ -671,8 +664,15 @@ export default function HomePage() {
           onSaveAssessments={handleSaveRisks}
         />
       )}
+      {activeTab === 'training_awareness' && (
+        <TrainingAwarenessTab
+          departments={departments}
+          zones={zones}
+          sessions={trainings}
+          onSaveSessions={handleSaveTrainings}
+        />
+      )}
       {activeTab === 'ready_forms' && <ReadyFormsHubTab />}
-      {activeTab === 'evacuation_plan' && <EvacuationPlanTab />}
       {activeTab === 'settings_zones' && (
         <SettingsZonesTab
           departments={departments}
