@@ -57,11 +57,17 @@ export const TABS_COMMON_LABELS = {
   },
 } as const;
 
+export function pickLocale(locale: AppLocale, entry: { ar: string; en: string }): string;
+export function pickLocale(locale: AppLocale, ar: string, en: string): string;
 export function pickLocale(
   locale: AppLocale,
-  entry: { ar: string; en: string }
+  entryOrAr: { ar: string; en: string } | string,
+  en?: string
 ): string {
-  return locale === 'ar' ? entry.ar : entry.en;
+  if (typeof entryOrAr === 'string') {
+    return locale === 'ar' ? entryOrAr : (en ?? entryOrAr);
+  }
+  return locale === 'ar' ? entryOrAr.ar : entryOrAr.en;
 }
 
 export function getOptionLabel<T extends string>(
