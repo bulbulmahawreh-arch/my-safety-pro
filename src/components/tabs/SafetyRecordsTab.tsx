@@ -160,7 +160,7 @@ const CHIP_TO_STATUS: Record<string, SafetyStatus> = {
 };
 
 const fieldClass =
-  'w-full rounded-xl border border-cyan-200 bg-[#f4fdff] px-3.5 py-2.5 text-[16px] text-cyan-950 placeholder:text-cyan-700/70 focus:border-cyan-600 focus:bg-white focus:outline-none';
+  'w-full rounded-xl border border-slate-200/90 bg-[#f4fdff] px-3.5 py-2.5 text-[16px] text-cyan-950 placeholder:text-slate-700/70 focus:border-cyan-600 focus:bg-white focus:outline-none';
 
 export function SafetyRecordsTab({
   records,
@@ -444,7 +444,7 @@ export function SafetyRecordsTab({
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-xl border border-cyan-200 bg-[#f4fdff] p-4"
+        className="space-y-6 rounded-xl border border-slate-200/90 bg-[#f4fdff] p-4"
       >
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-cyan-950">{isAr ? 'إضافة سجل سلامة جديد' : 'Add Safety Record'}</h3>
@@ -453,7 +453,7 @@ export function SafetyRecordsTab({
               type="button"
               onClick={() => void onRefresh()}
               disabled={isLoading || submitting}
-              className="rounded-xl border border-cyan-300 bg-white px-4 py-2.5 text-[16px] font-semibold text-cyan-900 hover:bg-cyan-100 disabled:opacity-50"
+              className="rounded-xl border border-cyan-300 bg-white px-4 py-2.5 text-[16px] font-semibold text-slate-800 hover:bg-cyan-100 disabled:opacity-50"
             >
               {isAr ? 'تحديث' : 'Refresh'}
             </button>
@@ -610,8 +610,8 @@ export function SafetyRecordsTab({
             onChange={(e) => setCorrectiveAction(e.target.value)}
             className={fieldClass}
           />
-          <div className="flex items-center gap-2 rounded-xl border border-cyan-200 bg-white px-3 py-2 text-[15px]">
-            <span className="font-semibold text-cyan-900">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[15px]">
+            <span className="font-semibold text-slate-800">
               {isAr ? 'درجة الخطورة:' : 'Risk:'} {likelihood * impact}/25
             </span>
             <input
@@ -621,7 +621,7 @@ export function SafetyRecordsTab({
               value={likelihood}
               onChange={(e) => setLikelihood(Number(e.target.value) || 3)}
               aria-label="الاحتمالية"
-              className="w-16 rounded border border-cyan-200 px-2 py-1 text-center"
+              className="w-16 rounded border border-slate-200/90 px-2 py-1 text-center"
             />
             <span>×</span>
             <input
@@ -631,7 +631,7 @@ export function SafetyRecordsTab({
               value={impact}
               onChange={(e) => setImpact(Number(e.target.value) || 3)}
               aria-label="الأثر"
-              className="w-16 rounded border border-cyan-200 px-2 py-1 text-center"
+              className="w-16 rounded border border-slate-200/90 px-2 py-1 text-center"
             />
           </div>
           {isClosedValue(status) && (
@@ -663,7 +663,7 @@ export function SafetyRecordsTab({
         <button
           type="submit"
           disabled={submitting}
-          className="min-h-[44px] w-full rounded-xl bg-cyan-600 px-5 py-2.5 text-[16px] font-semibold text-white transition hover:bg-[#15803d] disabled:opacity-50 md:w-auto"
+          className="min-h-[44px] w-full rounded-xl bg-slate-800 px-5 py-2.5 text-[16px] font-semibold text-white transition hover:bg-slate-900 disabled:opacity-50 md:w-auto"
         >
           {submitting ? (isAr ? 'جاري الحفظ...' : 'Saving...') : isAr ? 'حفظ السجل' : 'Save Record'}
         </button>
@@ -742,11 +742,11 @@ export function SafetyRecordsTab({
       {/* بطاقات عرض للموبايل */}
       <div className="space-y-5 md:hidden">
         {isLoading ? (
-          <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-[16px] text-cyan-700">
+          <div className="rounded-xl border border-slate-200/90 bg-white p-5 text-center text-[16px] text-slate-700">
             {isAr ? 'جاري تحميل السجلات...' : 'Loading records...'}
           </div>
         ) : filteredRecords.length === 0 ? (
-          <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-[16px] text-cyan-700">
+          <div className="rounded-xl border border-slate-200/90 bg-white p-5 text-center text-[16px] text-slate-700">
             {isAr ? 'لا توجد سجلات مطابقة.' : 'No matching records.'}
           </div>
         ) : (
@@ -760,16 +760,16 @@ export function SafetyRecordsTab({
             return (
               <div
                 key={record.id ?? `${getRefCode(record)}-${idx}`}
-                className="space-y-2.5 rounded-xl border border-cyan-200 bg-white p-4 shadow-sm"
+                className="space-y-2.5 rounded-xl border border-slate-200/90 bg-white p-4 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <div className="font-mono text-[16px] text-cyan-700">{getRefCode(record) || '-'}</div>
+                    <div className="font-mono text-[16px] text-slate-700">{getRefCode(record) || '-'}</div>
                     <div className="break-words text-[16px] font-bold text-cyan-950">
                       {getHazardTitle(record) || '-'}
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-lg bg-cyan-50 px-2 py-1 text-[16px] font-semibold text-cyan-900">
+                  <span className="shrink-0 rounded-lg bg-cyan-50 px-2 py-1 text-[16px] font-semibold text-slate-800">
                     {formatSeverity(String(record.severity ?? ''), isAr)}
                     {record.risk_score ? ` (${record.risk_score})` : ''}
                   </span>
@@ -802,7 +802,7 @@ export function SafetyRecordsTab({
                 )}
 
                 {getCorrectiveAction(record) && (
-                  <div className="break-words rounded-lg bg-[#f4fdff] px-3 py-2 text-[16px] text-cyan-900">
+                  <div className="break-words rounded-lg bg-[#f4fdff] px-3 py-2 text-[16px] text-slate-800">
                     <span className="font-semibold">{isAr ? 'الإجراء التصحيحي: ' : 'Corrective Action: '}</span>
                     {getCorrectiveAction(record)}
                   </div>
@@ -836,9 +836,9 @@ export function SafetyRecordsTab({
       </div>
 
       {/* جدول لسطح المكتب */}
-      <div className="no-scrollbar hidden overflow-x-auto rounded-xl border border-cyan-200 bg-white md:block">
+      <div className="no-scrollbar hidden overflow-x-auto rounded-xl border border-slate-200/90 bg-white md:block">
         <table className="w-full min-w-[920px] text-start text-[16px] text-cyan-950">
-          <thead className="border-b border-cyan-200 bg-cyan-100 text-cyan-950">
+          <thead className="border-b border-slate-200/90 bg-slate-100 text-slate-800">
             <tr>
               <th className="p-3.5 font-semibold">{isAr ? 'الرمز' : 'Code'}</th>
               <th className="p-3.5 font-semibold">{isAr ? 'القطاع / الموقع' : 'Sector / Site'}</th>
@@ -855,13 +855,13 @@ export function SafetyRecordsTab({
           <tbody>
             {isLoading ? (
               <tr>
-                <td colSpan={8} className="p-5 text-center text-cyan-700">
+                <td colSpan={8} className="p-5 text-center text-slate-700">
                   {isAr ? 'جاري تحميل السجلات...' : 'Loading records...'}
                 </td>
               </tr>
             ) : filteredRecords.length === 0 ? (
               <tr>
-                <td colSpan={8} className="p-5 text-center text-cyan-700">
+                <td colSpan={8} className="p-5 text-center text-slate-700">
                   {isAr ? 'لا توجد سجلات مطابقة.' : 'No matching records.'}
                 </td>
               </tr>
@@ -871,18 +871,18 @@ export function SafetyRecordsTab({
                 return (
                   <tr
                     key={record.id ?? `${getRefCode(record)}-${idx}`}
-                    className="border-b border-cyan-100 hover:bg-cyan-50/80"
+                    className="border-b border-slate-200/80 hover:bg-slate-50"
                   >
-                    <td className="p-3.5 font-mono text-cyan-900">{getRefCode(record) || '-'}</td>
+                    <td className="p-3.5 font-mono text-slate-800">{getRefCode(record) || '-'}</td>
                     <td className="p-3.5">
                       <div className="font-semibold text-cyan-950">{getSiteName(record)}</div>
-                      <div className="text-sm text-cyan-700">{formatSector(getSector(record), isAr)}</div>
+                      <div className="text-sm text-slate-700">{formatSector(getSector(record), isAr)}</div>
                     </td>
                     <td className="p-3.5">{formatZone(getZoneName(record), isAr)}</td>
                     <td className="p-3.5">
                       <div className="font-semibold text-cyan-950">{getHazardTitle(record) || '-'}</div>
                       {getCorrectiveAction(record) && (
-                        <div className="text-sm text-cyan-700">{getCorrectiveAction(record)}</div>
+                        <div className="text-sm text-slate-700">{getCorrectiveAction(record)}</div>
                       )}
                     </td>
                     <td className="p-3.5">
@@ -897,7 +897,7 @@ export function SafetyRecordsTab({
                         </div>
                       )}
                     </td>
-                    <td className="p-3.5 text-cyan-700">
+                    <td className="p-3.5 text-slate-700">
                       {record.due_date ||
                         (getCreatedAt(record)
                           ? new Date(getCreatedAt(record)).toLocaleDateString(isAr ? 'ar-JO' : 'en-US')
@@ -939,7 +939,7 @@ export function SafetyRecordsTab({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
           <form
             onSubmit={handleConfirmClosureModal}
-            className="w-full max-w-md space-y-4 rounded-2xl border border-cyan-200 bg-white p-5 shadow-xl"
+            className="w-full max-w-md space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xl"
           >
             <h4 className="text-lg font-bold text-cyan-950">
               {isAr ? 'إثبات إغلاق السجل' : 'Closure Proof Required'}
