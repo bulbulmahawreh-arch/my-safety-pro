@@ -535,3 +535,26 @@ thead th {
   white-space: nowrap;
   vertical-align: middle;
 }
+
+/* my-safety-pro-modern-ui */
+.ui-surface {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.ui-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ui-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
