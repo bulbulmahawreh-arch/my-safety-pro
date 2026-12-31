@@ -20,6 +20,7 @@ import { attachAuditMetadata, type AuditEntry } from '../lib/recordGovernance';
 import { KpiSummaryStrip, type KpiSummaryItem } from '../components/ui/KpiSummaryStrip';
 import { ReportExportBar } from '../components/ui/ReportExportBar';
 import { PrintReportHeader } from '../components/ui/PrintReportHeader';
+import { PrintReportFooter } from '../components/ui/PrintReportFooter';
 import { ClinicFefoTab } from '../components/tabs/ClinicFefoTab';
 import { ExtraTabModal, type ExtraModalField } from '../components/tabs/ExtraTabModal';
 import { EmergencyDrillsTab } from '../components/tabs/EmergencyDrillsTab';
@@ -1160,7 +1161,7 @@ export default function HomePage() {
               extraNote="UTF-8 BOM"
               onExport={() => exportRowsToCsv('clinic-fefo-report', clinicFefoItems as unknown as Record<string, unknown>[])}
             />
-            <ClinicFefoTab items={clinicFefoItems} /></div>)}
+            <ClinicFefoTab items={clinicFefoItems} /><PrintReportFooter referenceCode="v1.0-audit-ready" /></div>)}
           {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('fire_systems')} onEdit={(item) => openEditExtraModal('fire_systems', item)} onDelete={(id) => handleDeleteExtraTabRecord('fire_systems', id)} />}
           {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('fleet_safety')} onEdit={(item) => openEditExtraModal('fleet_safety', item)} onDelete={(id) => handleDeleteExtraTabRecord('fleet_safety', id)} />}
           {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => openAddExtraModal('trainings')} onEdit={(item) => openEditExtraModal('trainings', item)} onDelete={(id) => handleDeleteExtraTabRecord('trainings', id)} />}
