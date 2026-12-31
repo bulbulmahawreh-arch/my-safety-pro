@@ -1,6 +1,7 @@
-﻿'use client';
+'use client';
 
 import { loadExtraTabState, saveExtraTabState } from '../services/extraTabsStorageService';
+import { SmartAssistantModal } from '../components/SmartAssistantModal';
 import { SyncQueueBar } from '../components/SyncQueueBar';
 import { loadLocalClinicLogs } from '../lib/clinicDemoAdapter';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
@@ -185,6 +186,7 @@ export default function HomePage() {
   const [permitsPtw, setPermitsPtw] = useState<PermitToWorkEntry[]>(() => loadExtraTabState<PermitToWorkEntry[]>('permits_ptw', [], resolvedWorkspaceId));
   const [ppeUniforms, setPpeUniforms] = useState<PpeUniformEntry[]>(() => loadExtraTabState<PpeUniformEntry[]>('ppe_uniforms', [], resolvedWorkspaceId));
   const [emergencyDrills, setEmergencyDrills] = useState<EmergencyDrillEntry[]>(() => loadExtraTabState<EmergencyDrillEntry[]>('emergency_drills', [], resolvedWorkspaceId));
+  const [isSmartAssistantOpen, setIsSmartAssistantOpen] = useState(false);
   const [hasHydratedTab, setHasHydratedTab] = useState<boolean>(false);
   const [mobileSearch, setMobileSearch] = useState<string>('');
   const [isOnline, setIsOnline] = useState<boolean>(true);
@@ -785,6 +787,15 @@ export default function HomePage() {
       </MobileOneHandedShell>
 
       <main dir={isAr ? 'rtl' : 'ltr'} className="ui-surface hidden min-h-screen p-4 pb-24 md:block md:p-6">
+        <div className="mx-auto mb-2 flex max-w-7xl items-center justify-end px-1">
+          <button
+            type="button"
+            onClick={() => setIsSmartAssistantOpen(true)}
+            className="rounded-lg border border-sky-500/40 bg-sky-950/70 px-3 py-1.5 text-xs font-medium text-sky-200 hover:bg-sky-900/70"
+          >
+            فحص ذكي
+          </button>
+        </div>
         <SyncQueueBar />
         <div className="mx-auto max-w-7xl space-y-5">
           <header className="min-w-0 max-w-full overflow-visible rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
@@ -867,7 +878,16 @@ export default function HomePage() {
           <section className="ui-card p-4 md:p-6">
             {renderActiveTabContent(safetyRecords)}
           </section>
-        </div>
+        
+      <SmartAssistantModal
+        isOpen={isSmartAssistantOpen}
+        onClose={() => setIsSmartAssistantOpen(false)}
+        workspaceId={resolvedWorkspaceId}
+        onAfterRepair={() => {
+          void refreshRecords(resolvedWorkspaceId);
+        }}
+      />
+</div>
         <OneHandSafetyBar
           activeTab={activeTab as any}
           onSelectTab={(tab: string) => setActiveTab(tab as any)}
