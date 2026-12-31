@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { SyncQueueBar } from '../components/SyncQueueBar';
 import { loadLocalClinicLogs } from '../lib/clinicDemoAdapter';
@@ -13,6 +13,26 @@ import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileChec
 import { logAudit } from '../lib/safetySync';
 
 import React, { Component, type ErrorInfo, type ReactNode, useEffect, useMemo, useState, useCallback } from 'react';
+import { ClinicFefoTab } from '../components/tabs/ClinicFefoTab';
+import { EmergencyDrillsTab } from '../components/tabs/EmergencyDrillsTab';
+import { FireSystemsTab } from '../components/tabs/FireSystemsTab';
+import { FleetSafetyTab } from '../components/tabs/FleetSafetyTab';
+import { InspectionsTab } from '../components/tabs/InspectionsTab';
+import { PermitsPtwTab } from '../components/tabs/PermitsPtwTab';
+import { PpeUniformsTab } from '../components/tabs/PpeUniformsTab';
+import { TrainingsTab } from '../components/tabs/TrainingsTab';
+import type {
+  InspectionEntry,
+  ClinicFefoItem,
+  FirePanelEntry,
+  FleetEntry,
+  TrainingEntry,
+} from '../components/tabs/extraTabsTypes';
+import type {
+  PermitToWorkEntry,
+  PpeUniformEntry,
+  EmergencyDrillEntry,
+} from '../components/tabs/extraTabsPhaseTwoTypes';
 import BrandLogo from '../components/BrandLogo';
 import { useLanguage } from '../i18n/LanguageContext';
 import { pickLocale } from '../i18n/tabsDictionary';
@@ -67,7 +87,7 @@ import type {
 import { asArray, extractClinicLogs, extractSafetyRecords, normalizeWorkspaceSnapshotRows } from "@/core/workspaceNormalizers";
 
 type ExtendedMenuKey = MainMenuKey | 'ready_forms';
-type ActiveTabKey = ExtendedMenuKey | 'evacuation_plan';
+type ActiveTabKey = ExtendedMenuKey | 'evacuation_plan' | 'inspections' | 'clinic_fefo' | 'fire_systems' | 'fleet_safety' | 'trainings' | 'permits_ptw' | 'ppe_uniforms' | 'emergency_drills';
 type EquipmentQuickSection = 'vehicles' | 'permits' | 'alarms' | 'qr';
 
 const ACTIVE_TAB_STORAGE_KEY = 'msp_active_tab';
@@ -146,6 +166,15 @@ export default function HomePage() {
   const isAr = dir === 'rtl';
 
   const [activeTab, setActiveTab] = useState<ActiveTabKey>('safety_risk');
+  const [inspections, setInspections] = useState<InspectionEntry[]>([]);
+  const [trainingSessions, setTrainingSessions] = useState<TrainingSessionEntry[]>([]);
+  const [extraTrainings] = useState<TrainingEntry[]>([]);
+  const [clinicFefoItems] = useState<ClinicFefoItem[]>([]);
+  const [firePanels] = useState<FirePanelEntry[]>([]);
+  const [fleetVehicles] = useState<FleetEntry[]>([]);
+  const [permitsPtw] = useState<PermitToWorkEntry[]>([]);
+  const [ppeUniforms] = useState<PpeUniformEntry[]>([]);
+  const [emergencyDrills] = useState<EmergencyDrillEntry[]>([]);
   const [hasHydratedTab, setHasHydratedTab] = useState<boolean>(false);
   const [mobileSearch, setMobileSearch] = useState<string>('');
   const [isOnline, setIsOnline] = useState<boolean>(true);
@@ -156,7 +185,6 @@ export default function HomePage() {
   const [vehicles, setVehicles] = useState<VehicleInspectionEntry[]>([]);
   const [permits, setPermits] = useState<WorkPermitEntry[]>([]);
   const [alarms, setAlarms] = useState<FireAlarmEntry[]>([]);
-  const [trainings, setTrainings] = useState<TrainingSessionEntry[]>([]);
   const [risks, setRisks] = useState<RiskAssessmentEntry[]>([]);
   const [workspaces, setWorkspaces] = useState<WorkspaceItem[]>([]);
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string | null>(null);
@@ -264,7 +292,7 @@ export default function HomePage() {
         setVehicles(snapshot.vehicles as VehicleInspectionEntry[]);
         setPermits(snapshot.permits as WorkPermitEntry[]);
         setAlarms(snapshot.alarms as FireAlarmEntry[]);
-        setTrainings(snapshot.trainings as TrainingSessionEntry[]);
+        setTrainingSessions(snapshot.trainings as TrainingSessionEntry[]);
         setRisks(snapshot.risks as RiskAssessmentEntry[]);
 
         const remoteWorkspaces = await loadUserWorkspaces().catch(() => []);
@@ -478,7 +506,7 @@ export default function HomePage() {
   };
 
   const handleSaveTrainings = (items: TrainingSessionEntry[]) => {
-    setTrainings(items);
+    setTrainingSessions(items);
     void saveTrainingSessions(items);
     setStatusBanner('تعذر تحديث السجل.');
   };
@@ -670,7 +698,7 @@ export default function HomePage() {
         <TrainingAwarenessTab
           departments={departments}
           zones={zones}
-          sessions={trainings}
+          sessions={trainingSessions}
           onSaveSessions={handleSaveTrainings}
         />
       )}
@@ -683,6 +711,19 @@ export default function HomePage() {
           onSaveZones={handleSaveZones}
         />
       )}
+          {activeTab === 'inspections' && (
+            <InspectionsTab
+              items={inspections}
+              onAdd={(entry: InspectionEntry) => setInspections((prev) => [entry, ...prev])}
+            />
+          )}
+          {activeTab === 'clinic_fefo' && <ClinicFefoTab items={clinicFefoItems} />}
+          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels} />}
+          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles} />}
+          {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} />}
+          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw} />}
+          {activeTab === 'ppe_uniforms' && <PpeUniformsTab entries={ppeUniforms} />}
+          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills} />}
     </TabErrorBoundary>
   );
 
@@ -826,3 +867,7 @@ export default function HomePage() {
     </>
   );
 }
+
+
+
+
