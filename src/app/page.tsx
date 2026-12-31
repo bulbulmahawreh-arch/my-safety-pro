@@ -16,6 +16,7 @@ import { logAudit } from '../lib/safetySync';
 
 import React, { Component, type ErrorInfo, type ReactNode, useEffect, useMemo, useState, useCallback } from 'react';
 import { exportRowsToCsv } from '../lib/csvExport';
+import { KpiSummaryStrip, type KpiSummaryItem } from '../components/ui/KpiSummaryStrip';
 import { ClinicFefoTab } from '../components/tabs/ClinicFefoTab';
 import { ExtraTabModal, type ExtraModalField } from '../components/tabs/ExtraTabModal';
 import { EmergencyDrillsTab } from '../components/tabs/EmergencyDrillsTab';
