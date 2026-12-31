@@ -1154,7 +1154,7 @@ export default function HomePage() {
               items={inspections}
               onAdd={(entry: InspectionEntry) => setInspections((prev) => [entry, ...prev])}
             />
-            <PrintReportFooter referenceCode="v1.0-audit-ready-inspections" />
+            <PrintReportFooter referenceCode="v1.0.1-print-unified" />
           </>)}
           {activeTab === 'clinic_fefo' && (<div><div className="mb-3 flex justify-end" dir="rtl"><button type="button" onClick={() => exportRowsToCsv('clinic-fefo', clinicFefoItems as unknown as Record<string, unknown>[])} className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">تصدير CSV</button></div><ReportExportBar
               title="ملخص مخزون العيادة FEFO"
@@ -1163,7 +1163,7 @@ export default function HomePage() {
               extraNote="UTF-8 BOM"
               onExport={() => exportRowsToCsv('clinic-fefo-report', clinicFefoItems as unknown as Record<string, unknown>[])}
             />
-            <ClinicFefoTab items={clinicFefoItems} /><PrintReportFooter referenceCode="v1.0-audit-ready" /></div>)}
+            <ClinicFefoTab items={clinicFefoItems} /><PrintReportFooter referenceCode="v1.0.1-print-unified" /></div>)}
           {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('fire_systems')} onEdit={(item) => openEditExtraModal('fire_systems', item)} onDelete={(id) => handleDeleteExtraTabRecord('fire_systems', id)} />}
           {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('fleet_safety')} onEdit={(item) => openEditExtraModal('fleet_safety', item)} onDelete={(id) => handleDeleteExtraTabRecord('fleet_safety', id)} />}
           {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => openAddExtraModal('trainings')} onEdit={(item) => openEditExtraModal('trainings', item)} onDelete={(id) => handleDeleteExtraTabRecord('trainings', id)} />}
