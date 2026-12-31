@@ -16,6 +16,7 @@ import { logAudit } from '../lib/safetySync';
 
 import React, { Component, type ErrorInfo, type ReactNode, useEffect, useMemo, useState, useCallback } from 'react';
 import { exportRowsToCsv } from '../lib/csvExport';
+import { attachAuditMetadata, type AuditEntry } from '../lib/recordGovernance';
 import { KpiSummaryStrip, type KpiSummaryItem } from '../components/ui/KpiSummaryStrip';
 import { ClinicFefoTab } from '../components/tabs/ClinicFefoTab';
 import { ExtraTabModal, type ExtraModalField } from '../components/tabs/ExtraTabModal';
@@ -342,6 +343,12 @@ export default function HomePage() {
   };
   const handleSaveExtraModal = (values: Record<string, any>) => {
     const { mode, tabKey } = extraModalState;
+    const prevLog = Array.isArray(values?.auditLog) ? (values.auditLog as AuditEntry[]) : [];
+    const auditedRecord = attachAuditMetadata(values ?? {}, {
+      isEdit: mode === 'edit',
+      actor: 'Nabil Mahawreh',
+      previousAuditLog: prevLog,
+    });
     const id = values.id || `${tabKey}-${Date.now()}`;
 
     if (tabKey === 'fire_systems') {
