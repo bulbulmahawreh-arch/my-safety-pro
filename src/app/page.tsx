@@ -15,6 +15,7 @@ import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileChec
 import { logAudit } from '../lib/safetySync';
 
 import React, { Component, type ErrorInfo, type ReactNode, useEffect, useMemo, useState, useCallback } from 'react';
+import { exportRowsToCsv } from '../lib/csvExport';
 import { ClinicFefoTab } from '../components/tabs/ClinicFefoTab';
 import { ExtraTabModal, type ExtraModalField } from '../components/tabs/ExtraTabModal';
 import { EmergencyDrillsTab } from '../components/tabs/EmergencyDrillsTab';
@@ -1131,13 +1132,11 @@ export default function HomePage() {
           onSaveZones={handleSaveZones}
         />
       )}
-          {activeTab === 'inspections' && (
-            <InspectionsTab
+          {activeTab === 'inspections' && (<><div className="mb-3 flex justify-end" dir="rtl"><button type="button" onClick={() => exportRowsToCsv('inspections', inspections as unknown as Record<string, unknown>[])} className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">تصدير CSV</button></div><InspectionsTab
               items={inspections}
               onAdd={(entry: InspectionEntry) => setInspections((prev) => [entry, ...prev])}
-            />
-          )}
-          {activeTab === 'clinic_fefo' && <ClinicFefoTab items={clinicFefoItems} />}
+            /></>)}
+          {activeTab === 'clinic_fefo' && (<div><div className="mb-3 flex justify-end" dir="rtl"><button type="button" onClick={() => exportRowsToCsv('clinic-fefo', clinicFefoItems as unknown as Record<string, unknown>[])} className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">تصدير CSV</button></div><ClinicFefoTab items={clinicFefoItems} /></div>)}
           {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('fire_systems')} onEdit={(item) => openEditExtraModal('fire_systems', item)} onDelete={(id) => handleDeleteExtraTabRecord('fire_systems', id)} />}
           {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('fleet_safety')} onEdit={(item) => openEditExtraModal('fleet_safety', item)} onDelete={(id) => handleDeleteExtraTabRecord('fleet_safety', id)} />}
           {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => openAddExtraModal('trainings')} onEdit={(item) => openEditExtraModal('trainings', item)} onDelete={(id) => handleDeleteExtraTabRecord('trainings', id)} />}
