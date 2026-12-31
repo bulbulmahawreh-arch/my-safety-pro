@@ -1,5 +1,6 @@
 ﻿'use client';
 
+import { loadExtraTabState, saveExtraTabState } from '../services/extraTabsStorageService';
 import { SyncQueueBar } from '../components/SyncQueueBar';
 import { loadLocalClinicLogs } from '../lib/clinicDemoAdapter';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
@@ -177,13 +178,13 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState<ActiveTabKey>('safety_risk');
   const [inspections, setInspections] = useState<InspectionEntry[]>([]);
   const [trainingSessions, setTrainingSessions] = useState<TrainingSessionEntry[]>([]);
-  const [extraTrainings] = useState<TrainingEntry[]>([]);
+  const [extraTrainings, setExtraTrainings] = useState<TrainingEntry[]>(() => loadExtraTabState<TrainingEntry[]>('trainings', [], resolvedWorkspaceId));
   const [clinicFefoItems] = useState<ClinicFefoItem[]>([]);
-  const [firePanels] = useState<FirePanelEntry[]>([]);
-  const [fleetVehicles] = useState<FleetEntry[]>([]);
-  const [permitsPtw] = useState<PermitToWorkEntry[]>([]);
-  const [ppeUniforms] = useState<PpeUniformEntry[]>([]);
-  const [emergencyDrills] = useState<EmergencyDrillEntry[]>([]);
+  const [firePanels, setFirePanels] = useState<FirePanelEntry[]>(() => loadExtraTabState<FirePanelEntry[]>('fire_systems', [], resolvedWorkspaceId));
+  const [fleetVehicles, setFleetVehicles] = useState<FleetEntry[]>(() => loadExtraTabState<FleetEntry[]>('fleet_safety', [], resolvedWorkspaceId));
+  const [permitsPtw, setPermitsPtw] = useState<PermitToWorkEntry[]>(() => loadExtraTabState<PermitToWorkEntry[]>('permits_ptw', [], resolvedWorkspaceId));
+  const [ppeUniforms, setPpeUniforms] = useState<PpeUniformEntry[]>(() => loadExtraTabState<PpeUniformEntry[]>('ppe_uniforms', [], resolvedWorkspaceId));
+  const [emergencyDrills, setEmergencyDrills] = useState<EmergencyDrillEntry[]>(() => loadExtraTabState<EmergencyDrillEntry[]>('emergency_drills', [], resolvedWorkspaceId));
   const [hasHydratedTab, setHasHydratedTab] = useState<boolean>(false);
   const [mobileSearch, setMobileSearch] = useState<string>('');
   const [isOnline, setIsOnline] = useState<boolean>(true);
@@ -876,6 +877,8 @@ export default function HomePage() {
     </>
   );
 }
+
+
 
 
 
