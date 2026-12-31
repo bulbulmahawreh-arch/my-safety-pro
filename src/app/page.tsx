@@ -187,6 +187,113 @@ export default function HomePage() {
   const [ppeUniforms, setPpeUniforms] = useState<PpeUniformEntry[]>(() => loadExtraTabState<PpeUniformEntry[]>('ppe_uniforms', [], resolvedWorkspaceId));
   const [emergencyDrills, setEmergencyDrills] = useState<EmergencyDrillEntry[]>(() => loadExtraTabState<EmergencyDrillEntry[]>('emergency_drills', [], resolvedWorkspaceId));
 
+    const handleDeleteExtraTabRecord = (tabKey: string, id: string) => {
+    if (!window.confirm('هل أنت متأكد من حذف هذا السجل؟')) return;
+    if (tabKey === 'fire_systems') {
+      const next = firePanels.filter((item) => item.id !== id);
+      setFirePanels(next);
+      saveExtraTabState('fire_systems', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'fleet_safety') {
+      const next = fleetVehicles.filter((item) => item.id !== id);
+      setFleetVehicles(next);
+      saveExtraTabState('fleet_safety', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'trainings') {
+      const next = extraTrainings.filter((item) => item.id !== id);
+      setExtraTrainings(next);
+      saveExtraTabState('trainings', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'permits_ptw') {
+      const next = permitsPtw.filter((item) => item.id !== id);
+      setPermitsPtw(next);
+      saveExtraTabState('permits_ptw', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'ppe_uniforms') {
+      const next = ppeUniforms.filter((item) => item.id !== id);
+      setPpeUniforms(next);
+      saveExtraTabState('ppe_uniforms', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'emergency_drills') {
+      const next = emergencyDrills.filter((item) => item.id !== id);
+      setEmergencyDrills(next);
+      saveExtraTabState('emergency_drills', next, resolvedWorkspaceId);
+    }
+  };
+
+  const handleEditExtraTabRecord = (tabKey: string, item: any) => {
+    if (tabKey === 'fire_systems') {
+      const panelName = window.prompt('اسم اللوحة:', item.panelName);
+      if (panelName === null) return;
+      const status = window.prompt('الحالة (Normal / Fault / Maintenance):', item.status);
+      if (status === null) return;
+      const allowedFireStatus: FirePanelEntry['status'][] = ['Normal', 'Fault', 'Maintenance'];
+      const normalizedStatus = allowedFireStatus.find((s) => s.toLowerCase() === status.trim().toLowerCase()) ?? item.status;
+      const next: FirePanelEntry[] = firePanels.map((p) => (p.id === item.id ? { ...p, panelName: panelName.trim() || p.panelName, status: normalizedStatus } : p));
+      setFirePanels(next);
+      saveExtraTabState('fire_systems', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'fleet_safety') {
+      const plateOrCode = window.prompt('رقم اللوحة / الرمز:', item.plateOrCode);
+      if (plateOrCode === null) return;
+      const vehicleModel = window.prompt('الطراز:', item.vehicleModel);
+      if (vehicleModel === null) return;
+      const next = fleetVehicles.map((v) => (v.id === item.id ? { ...v, plateOrCode: plateOrCode.trim() || v.plateOrCode, vehicleModel: vehicleModel.trim() || v.vehicleModel } : v));
+      setFleetVehicles(next);
+      saveExtraTabState('fleet_safety', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'trainings') {
+      const courseTitle = window.prompt('اسم الدورة:', item.courseTitle);
+      if (courseTitle === null) return;
+      const countStr = window.prompt('عدد المتدربين:', String(item.attendeesCount ?? 0));
+      if (countStr === null) return;
+      const next = extraTrainings.map((t) => (t.id === item.id ? { ...t, courseTitle: courseTitle.trim() || t.courseTitle, attendeesCount: Number(countStr) || t.attendeesCount } : t));
+      setExtraTrainings(next);
+      saveExtraTabState('trainings', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'permits_ptw') {
+      const permitType = window.prompt('نوع التصريح:', item.permitType);
+      if (permitType === null) return;
+      const status = window.prompt('الحالة (Pending / Approved / Active / Closed):', item.status);
+      if (status === null) return;
+      const allowedPermitTypes: PermitToWorkEntry['permitType'][] = ['Hot Work', 'Confined Space', 'LOTO', 'General'];
+      const normalizedType = allowedPermitTypes.find((t) => t.toLowerCase() === permitType.trim().toLowerCase()) ?? item.permitType;
+      const allowedPermitStatus: PermitToWorkEntry['status'][] = ['Closed', 'Pending', 'Approved', 'Expired'];
+      const normalizedPermitStatus = allowedPermitStatus.find((s) => s.toLowerCase() === status.trim().toLowerCase()) ?? item.status;
+      const next: PermitToWorkEntry[] = permitsPtw.map((x) => (x.id === item.id ? { ...x, permitType: normalizedType, status: normalizedPermitStatus } : x));
+      setPermitsPtw(next);
+      saveExtraTabState('permits_ptw', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'ppe_uniforms') {
+      const itemName = window.prompt('اسم العنصر:', item.itemName);
+      if (itemName === null) return;
+      const employeeOrDept = window.prompt('المستفيد / القسم:', item.employeeOrDept);
+      if (employeeOrDept === null) return;
+      const next = ppeUniforms.map((x) => (x.id === item.id ? { ...x, itemName: itemName.trim() || x.itemName, employeeOrDept: employeeOrDept.trim() || x.employeeOrDept } : x));
+      setPpeUniforms(next);
+      saveExtraTabState('ppe_uniforms', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'emergency_drills') {
+      const siteName = window.prompt('اسم الموقع:', item.siteName);
+      if (siteName === null) return;
+      const durationStr = window.prompt('المدة (دقائق):', String(item.durationMinutes ?? 0));
+      if (durationStr === null) return;
+      const next = emergencyDrills.map((d) => (d.id === item.id ? { ...d, siteName: siteName.trim() || d.siteName, durationMinutes: Number(durationStr) || d.durationMinutes } : d));
+      setEmergencyDrills(next);
+      saveExtraTabState('emergency_drills', next, resolvedWorkspaceId);
+    }
+  };
+
   const handleAddExtraTabRecord = (
     tabKey:
       | 'fire_systems'
@@ -796,12 +903,12 @@ export default function HomePage() {
             />
           )}
           {activeTab === 'clinic_fefo' && <ClinicFefoTab items={clinicFefoItems} />}
-          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels} onAdd={() => handleAddExtraTabRecord('fire_systems')} />}
-          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles} onAdd={() => handleAddExtraTabRecord('fleet_safety')} />}
-          {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => handleAddExtraTabRecord('trainings')} />}
-          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw} onAdd={() => handleAddExtraTabRecord('permits_ptw')} />}
-          {activeTab === 'ppe_uniforms' && <PpeUniformsTab entries={ppeUniforms} onAdd={() => handleAddExtraTabRecord('ppe_uniforms')} />}
-          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills} onAdd={() => handleAddExtraTabRecord('emergency_drills')} />}
+          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels} onAdd={() => handleAddExtraTabRecord('fire_systems')} onEdit={(item) => handleEditExtraTabRecord('fire_systems', item)} onDelete={(id) => handleDeleteExtraTabRecord('fire_systems', id)} />}
+          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles} onAdd={() => handleAddExtraTabRecord('fleet_safety')} onEdit={(item) => handleEditExtraTabRecord('fleet_safety', item)} onDelete={(id) => handleDeleteExtraTabRecord('fleet_safety', id)} />}
+          {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => handleAddExtraTabRecord('trainings')} onEdit={(item) => handleEditExtraTabRecord('trainings', item)} onDelete={(id) => handleDeleteExtraTabRecord('trainings', id)} />}
+          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw} onAdd={() => handleAddExtraTabRecord('permits_ptw')} onEdit={(item) => handleEditExtraTabRecord('permits_ptw', item)} onDelete={(id) => handleDeleteExtraTabRecord('permits_ptw', id)} />}
+          {activeTab === 'ppe_uniforms' && <PpeUniformsTab entries={ppeUniforms} onAdd={() => handleAddExtraTabRecord('ppe_uniforms')} onEdit={(item) => handleEditExtraTabRecord('ppe_uniforms', item)} onDelete={(id) => handleDeleteExtraTabRecord('ppe_uniforms', id)} />}
+          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills} onAdd={() => handleAddExtraTabRecord('emergency_drills')} onEdit={(item) => handleEditExtraTabRecord('emergency_drills', item)} onDelete={(id) => handleDeleteExtraTabRecord('emergency_drills', id)} />}
     </TabErrorBoundary>
   );
 
