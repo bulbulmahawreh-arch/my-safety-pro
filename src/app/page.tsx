@@ -186,13 +186,13 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState<ActiveTabKey>('safety_risk');
   const [inspections, setInspections] = useState<InspectionEntry[]>([]);
   const [trainingSessions, setTrainingSessions] = useState<TrainingSessionEntry[]>([]);
-  const [extraTrainings, setExtraTrainings] = useState<TrainingEntry[]>(() => loadExtraTabState<TrainingEntry[]>('trainings', [], resolvedWorkspaceId));
+  const [extraTrainings, setExtraTrainings] = useState<TrainingEntry[]>(() => loadExtraTabState<TrainingEntry[]>('trainings', [], 'default'));
   const [clinicFefoItems] = useState<ClinicFefoItem[]>([]);
-  const [firePanels, setFirePanels] = useState<FirePanelEntry[]>(() => loadExtraTabState<FirePanelEntry[]>('fire_systems', [], resolvedWorkspaceId));
-  const [fleetVehicles, setFleetVehicles] = useState<FleetEntry[]>(() => loadExtraTabState<FleetEntry[]>('fleet_safety', [], resolvedWorkspaceId));
-  const [permitsPtw, setPermitsPtw] = useState<PermitToWorkEntry[]>(() => loadExtraTabState<PermitToWorkEntry[]>('permits_ptw', [], resolvedWorkspaceId));
-  const [ppeUniforms, setPpeUniforms] = useState<PpeUniformEntry[]>(() => loadExtraTabState<PpeUniformEntry[]>('ppe_uniforms', [], resolvedWorkspaceId));
-  const [emergencyDrills, setEmergencyDrills] = useState<EmergencyDrillEntry[]>(() => loadExtraTabState<EmergencyDrillEntry[]>('emergency_drills', [], resolvedWorkspaceId));
+  const [firePanels, setFirePanels] = useState<FirePanelEntry[]>(() => loadExtraTabState<FirePanelEntry[]>('fire_systems', [], 'default'));
+  const [fleetVehicles, setFleetVehicles] = useState<FleetEntry[]>(() => loadExtraTabState<FleetEntry[]>('fleet_safety', [], 'default'));
+  const [permitsPtw, setPermitsPtw] = useState<PermitToWorkEntry[]>(() => loadExtraTabState<PermitToWorkEntry[]>('permits_ptw', [], 'default'));
+  const [ppeUniforms, setPpeUniforms] = useState<PpeUniformEntry[]>(() => loadExtraTabState<PpeUniformEntry[]>('ppe_uniforms', [], 'default'));
+  const [emergencyDrills, setEmergencyDrills] = useState<EmergencyDrillEntry[]>(() => loadExtraTabState<EmergencyDrillEntry[]>('emergency_drills', [], 'default'));
 
         const [extraSearchQuery, setExtraSearchQuery] = useState('');
   const [extraStatusFilter, setExtraStatusFilter] = useState('ALL');
@@ -366,7 +366,7 @@ export default function HomePage() {
       };
       const next = mode === 'add' ? [entry, ...firePanels] : firePanels.map((x) => (x.id === id ? entry : x));
       setFirePanels(next);
-      saveExtraTabState('fire_systems', next, resolvedWorkspaceId);
+      saveExtraTabState('fire_systems', next, 'default');
     } else if (tabKey === 'fleet_safety') {
       const entry: FleetEntry = {
         id,
@@ -377,7 +377,7 @@ export default function HomePage() {
       };
       const next = mode === 'add' ? [entry, ...fleetVehicles] : fleetVehicles.map((x) => (x.id === id ? entry : x));
       setFleetVehicles(next);
-      saveExtraTabState('fleet_safety', next, resolvedWorkspaceId);
+      saveExtraTabState('fleet_safety', next, 'default');
     } else if (tabKey === 'trainings') {
       const entry: TrainingEntry = {
         id,
@@ -388,7 +388,7 @@ export default function HomePage() {
       };
       const next = mode === 'add' ? [entry, ...extraTrainings] : extraTrainings.map((x) => (x.id === id ? entry : x));
       setExtraTrainings(next);
-      saveExtraTabState('trainings', next, resolvedWorkspaceId);
+      saveExtraTabState('trainings', next, 'default');
     } else if (tabKey === 'permits_ptw') {
       const allowedTypes: PermitToWorkEntry['permitType'][] = ['Hot Work', 'Confined Space', 'LOTO', 'General'];
       const allowedStatus: PermitToWorkEntry['status'][] = ['Pending', 'Approved', 'Closed', 'Expired'];
@@ -402,7 +402,7 @@ export default function HomePage() {
       };
       const next = mode === 'add' ? [entry, ...permitsPtw] : permitsPtw.map((x) => (x.id === id ? entry : x));
       setPermitsPtw(next);
-      saveExtraTabState('permits_ptw', next, resolvedWorkspaceId);
+      saveExtraTabState('permits_ptw', next, 'default');
     } else if (tabKey === 'ppe_uniforms') {
       const entry: PpeUniformEntry = {
         id,
@@ -414,7 +414,7 @@ export default function HomePage() {
       };
       const next = mode === 'add' ? [entry, ...ppeUniforms] : ppeUniforms.map((x) => (x.id === id ? entry : x));
       setPpeUniforms(next);
-      saveExtraTabState('ppe_uniforms', next, resolvedWorkspaceId);
+      saveExtraTabState('ppe_uniforms', next, 'default');
     } else {
             const allowedDrills: EmergencyDrillEntry['drillType'][] = ['Evacuation', 'Fire Alarm', 'Spill'];
       const normalizedDrillType: EmergencyDrillEntry['drillType'] = allowedDrills.includes(values.drillType) ? values.drillType : 'Evacuation';
@@ -428,7 +428,7 @@ export default function HomePage() {
       };
       const next = mode === 'add' ? [entry, ...emergencyDrills] : emergencyDrills.map((x) => (x.id === id ? entry : x));
       setEmergencyDrills(next);
-      saveExtraTabState('emergency_drills', next, resolvedWorkspaceId);
+      saveExtraTabState('emergency_drills', next, 'default');
     }
 
     setExtraModalState((prev) => ({ ...prev, open: false }));
@@ -439,37 +439,37 @@ export default function HomePage() {
     if (tabKey === 'fire_systems') {
       const next = firePanels.filter((item) => item.id !== id);
       setFirePanels(next);
-      saveExtraTabState('fire_systems', next, resolvedWorkspaceId);
+      saveExtraTabState('fire_systems', next, 'default');
       return;
     }
     if (tabKey === 'fleet_safety') {
       const next = fleetVehicles.filter((item) => item.id !== id);
       setFleetVehicles(next);
-      saveExtraTabState('fleet_safety', next, resolvedWorkspaceId);
+      saveExtraTabState('fleet_safety', next, 'default');
       return;
     }
     if (tabKey === 'trainings') {
       const next = extraTrainings.filter((item) => item.id !== id);
       setExtraTrainings(next);
-      saveExtraTabState('trainings', next, resolvedWorkspaceId);
+      saveExtraTabState('trainings', next, 'default');
       return;
     }
     if (tabKey === 'permits_ptw') {
       const next = permitsPtw.filter((item) => item.id !== id);
       setPermitsPtw(next);
-      saveExtraTabState('permits_ptw', next, resolvedWorkspaceId);
+      saveExtraTabState('permits_ptw', next, 'default');
       return;
     }
     if (tabKey === 'ppe_uniforms') {
       const next = ppeUniforms.filter((item) => item.id !== id);
       setPpeUniforms(next);
-      saveExtraTabState('ppe_uniforms', next, resolvedWorkspaceId);
+      saveExtraTabState('ppe_uniforms', next, 'default');
       return;
     }
     if (tabKey === 'emergency_drills') {
       const next = emergencyDrills.filter((item) => item.id !== id);
       setEmergencyDrills(next);
-      saveExtraTabState('emergency_drills', next, resolvedWorkspaceId);
+      saveExtraTabState('emergency_drills', next, 'default');
     }
   };
 
@@ -483,7 +483,7 @@ export default function HomePage() {
       const normalizedStatus = allowedFireStatus.find((s) => s.toLowerCase() === status.trim().toLowerCase()) ?? item.status;
       const next: FirePanelEntry[] = firePanels.map((p) => (p.id === item.id ? { ...p, panelName: panelName.trim() || p.panelName, status: normalizedStatus } : p));
       setFirePanels(next);
-      saveExtraTabState('fire_systems', next, resolvedWorkspaceId);
+      saveExtraTabState('fire_systems', next, 'default');
       return;
     }
     if (tabKey === 'fleet_safety') {
@@ -493,7 +493,7 @@ export default function HomePage() {
       if (vehicleModel === null) return;
       const next = fleetVehicles.map((v) => (v.id === item.id ? { ...v, plateOrCode: plateOrCode.trim() || v.plateOrCode, vehicleModel: vehicleModel.trim() || v.vehicleModel } : v));
       setFleetVehicles(next);
-      saveExtraTabState('fleet_safety', next, resolvedWorkspaceId);
+      saveExtraTabState('fleet_safety', next, 'default');
       return;
     }
     if (tabKey === 'trainings') {
@@ -503,7 +503,7 @@ export default function HomePage() {
       if (countStr === null) return;
       const next = extraTrainings.map((t) => (t.id === item.id ? { ...t, courseTitle: courseTitle.trim() || t.courseTitle, attendeesCount: Number(countStr) || t.attendeesCount } : t));
       setExtraTrainings(next);
-      saveExtraTabState('trainings', next, resolvedWorkspaceId);
+      saveExtraTabState('trainings', next, 'default');
       return;
     }
     if (tabKey === 'permits_ptw') {
@@ -517,7 +517,7 @@ export default function HomePage() {
       const normalizedPermitStatus = allowedPermitStatus.find((s) => s.toLowerCase() === status.trim().toLowerCase()) ?? item.status;
       const next: PermitToWorkEntry[] = permitsPtw.map((x) => (x.id === item.id ? { ...x, permitType: normalizedType, status: normalizedPermitStatus } : x));
       setPermitsPtw(next);
-      saveExtraTabState('permits_ptw', next, resolvedWorkspaceId);
+      saveExtraTabState('permits_ptw', next, 'default');
       return;
     }
     if (tabKey === 'ppe_uniforms') {
@@ -527,7 +527,7 @@ export default function HomePage() {
       if (employeeOrDept === null) return;
       const next = ppeUniforms.map((x) => (x.id === item.id ? { ...x, itemName: itemName.trim() || x.itemName, employeeOrDept: employeeOrDept.trim() || x.employeeOrDept } : x));
       setPpeUniforms(next);
-      saveExtraTabState('ppe_uniforms', next, resolvedWorkspaceId);
+      saveExtraTabState('ppe_uniforms', next, 'default');
       return;
     }
     if (tabKey === 'emergency_drills') {
@@ -537,7 +537,7 @@ export default function HomePage() {
       if (durationStr === null) return;
       const next = emergencyDrills.map((d) => (d.id === item.id ? { ...d, siteName: siteName.trim() || d.siteName, durationMinutes: Number(durationStr) || d.durationMinutes } : d));
       setEmergencyDrills(next);
-      saveExtraTabState('emergency_drills', next, resolvedWorkspaceId);
+      saveExtraTabState('emergency_drills', next, 'default');
     }
   };
 
@@ -559,7 +559,7 @@ export default function HomePage() {
         ...firePanels,
       ];
       setFirePanels(next);
-      saveExtraTabState('fire_systems', next, resolvedWorkspaceId);
+      saveExtraTabState('fire_systems', next, 'default');
       return;
     }
     if (tabKey === 'fleet_safety') {
@@ -568,7 +568,7 @@ export default function HomePage() {
         ...fleetVehicles,
       ];
       setFleetVehicles(next);
-      saveExtraTabState('fleet_safety', next, resolvedWorkspaceId);
+      saveExtraTabState('fleet_safety', next, 'default');
       return;
     }
     if (tabKey === 'trainings') {
@@ -577,7 +577,7 @@ export default function HomePage() {
         ...extraTrainings,
       ];
       setExtraTrainings(next);
-      saveExtraTabState('trainings', next, resolvedWorkspaceId);
+      saveExtraTabState('trainings', next, 'default');
       return;
     }
     if (tabKey === 'permits_ptw') {
@@ -586,7 +586,7 @@ export default function HomePage() {
         ...permitsPtw,
       ];
       setPermitsPtw(next);
-      saveExtraTabState('permits_ptw', next, resolvedWorkspaceId);
+      saveExtraTabState('permits_ptw', next, 'default');
       return;
     }
     if (tabKey === 'ppe_uniforms') {
@@ -595,7 +595,7 @@ export default function HomePage() {
         ...ppeUniforms,
       ];
       setPpeUniforms(next);
-      saveExtraTabState('ppe_uniforms', next, resolvedWorkspaceId);
+      saveExtraTabState('ppe_uniforms', next, 'default');
       return;
     }
     const next: EmergencyDrillEntry[] = [
@@ -603,7 +603,7 @@ export default function HomePage() {
       ...emergencyDrills,
     ];
     setEmergencyDrills(next);
-    saveExtraTabState('emergency_drills', next, resolvedWorkspaceId);
+    saveExtraTabState('emergency_drills', next, 'default');
   };
 
   const [isSmartAssistantOpen, setIsSmartAssistantOpen] = useState(false);
