@@ -188,7 +188,19 @@ export default function HomePage() {
   const [ppeUniforms, setPpeUniforms] = useState<PpeUniformEntry[]>(() => loadExtraTabState<PpeUniformEntry[]>('ppe_uniforms', [], resolvedWorkspaceId));
   const [emergencyDrills, setEmergencyDrills] = useState<EmergencyDrillEntry[]>(() => loadExtraTabState<EmergencyDrillEntry[]>('emergency_drills', [], resolvedWorkspaceId));
 
-      const [extraModalState, setExtraModalState] = useState<{
+        const [extraSearchQuery, setExtraSearchQuery] = useState('');
+  const [extraStatusFilter, setExtraStatusFilter] = useState('ALL');
+
+  const matchesExtraFilter = (record: Record<string, unknown>) => {
+    const q = extraSearchQuery.trim().toLowerCase();
+    const statusVal = String(record.status ?? record.drillType ?? record.permitType ?? '');
+    if (extraStatusFilter !== 'ALL' && statusVal !== extraStatusFilter) {
+      return false;
+    }
+    if (!q) return true;
+    return Object.values(record).some((v) => String(v ?? '').toLowerCase().includes(q));
+  };
+  const [extraModalState, setExtraModalState] = useState<{
     open: boolean;
     mode: 'add' | 'edit';
     tabKey: 'fire_systems' | 'fleet_safety' | 'trainings' | 'permits_ptw' | 'ppe_uniforms' | 'emergency_drills';
@@ -1094,12 +1106,12 @@ export default function HomePage() {
             />
           )}
           {activeTab === 'clinic_fefo' && <ClinicFefoTab items={clinicFefoItems} />}
-          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels} onAdd={() => openAddExtraModal('fire_systems')} onEdit={(item) => openEditExtraModal('fire_systems', item)} onDelete={(id) => handleDeleteExtraTabRecord('fire_systems', id)} />}
-          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles} onAdd={() => openAddExtraModal('fleet_safety')} onEdit={(item) => openEditExtraModal('fleet_safety', item)} onDelete={(id) => handleDeleteExtraTabRecord('fleet_safety', id)} />}
+          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('fire_systems')} onEdit={(item) => openEditExtraModal('fire_systems', item)} onDelete={(id) => handleDeleteExtraTabRecord('fire_systems', id)} />}
+          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('fleet_safety')} onEdit={(item) => openEditExtraModal('fleet_safety', item)} onDelete={(id) => handleDeleteExtraTabRecord('fleet_safety', id)} />}
           {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => openAddExtraModal('trainings')} onEdit={(item) => openEditExtraModal('trainings', item)} onDelete={(id) => handleDeleteExtraTabRecord('trainings', id)} />}
-          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw} onAdd={() => openAddExtraModal('permits_ptw')} onEdit={(item) => openEditExtraModal('permits_ptw', item)} onDelete={(id) => handleDeleteExtraTabRecord('permits_ptw', id)} />}
+          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('permits_ptw')} onEdit={(item) => openEditExtraModal('permits_ptw', item)} onDelete={(id) => handleDeleteExtraTabRecord('permits_ptw', id)} />}
           {activeTab === 'ppe_uniforms' && <PpeUniformsTab entries={ppeUniforms} onAdd={() => openAddExtraModal('ppe_uniforms')} onEdit={(item) => openEditExtraModal('ppe_uniforms', item)} onDelete={(id) => handleDeleteExtraTabRecord('ppe_uniforms', id)} />}
-          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills} onAdd={() => openAddExtraModal('emergency_drills')} onEdit={(item) => openEditExtraModal('emergency_drills', item)} onDelete={(id) => handleDeleteExtraTabRecord('emergency_drills', id)} />}
+          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills.filter((x) => matchesExtraFilter(x as unknown as Record<string, unknown>))} onAdd={() => openAddExtraModal('emergency_drills')} onEdit={(item) => openEditExtraModal('emergency_drills', item)} onDelete={(id) => handleDeleteExtraTabRecord('emergency_drills', id)} />}
     </TabErrorBoundary>
   );
 
