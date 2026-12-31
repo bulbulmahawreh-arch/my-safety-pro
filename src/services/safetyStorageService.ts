@@ -1,5 +1,6 @@
-import { supabase } from '../lib/supabase';
+﻿import { supabase } from '../lib/supabase';
 import { toNullableWorkspaceUuid } from './syncContract';
+import { mergeSafetyMetadata } from "../lib/safetyMetadataHelper";
 
 export type SafetySeverity = 'Low' | 'Medium' | 'High' | 'Critical' | 'عالي' | 'متوسط' | 'منخفض';
 export type SafetyStatus = 'Open' | 'In Progress' | 'Closed' | 'مفتوح' | 'قيد المعالجة' | 'مغلق';
@@ -191,11 +192,15 @@ function sanitizePayload(
 export function toSafetyRecordPayload(
   record: SafetyRecordInput
 ): SafetyRecordInsertPayload {
-  const metadata: SafetyRecordMetadataPayload = {
+  const baseMetadata: SafetyRecordMetadataPayload = {
     likelihood: 3,
     impact: 3,
     ...(record.metadata ?? {}),
   };
+  const metadata = mergeSafetyMetadata(baseMetadata, {
+    inspectionType: (record as { inspectionType?: string }).inspectionType,
+    extraNotes: (record as { extraNotes?: string }).extraNotes,
+  }) as SafetyRecordMetadataPayload;
 
   const computedRiskScore =
     record.risk_score ??
@@ -542,3 +547,5 @@ export async function saveTrainingSessions<T = unknown>(items: T[]): Promise<T[]
 export async function saveRiskAssessments<T = unknown>(items: T[]): Promise<T[]> {
   return safeSaveTable('risk_assessments', items);
 }
+
+
