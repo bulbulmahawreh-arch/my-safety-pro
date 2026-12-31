@@ -1153,7 +1153,9 @@ export default function HomePage() {
             <InspectionsTab
               items={inspections}
               onAdd={(entry: InspectionEntry) => setInspections((prev) => [entry, ...prev])}
-            /></>)}
+            />
+            <PrintReportFooter referenceCode="v1.0-audit-ready-inspections" />
+          </>)}
           {activeTab === 'clinic_fefo' && (<div><div className="mb-3 flex justify-end" dir="rtl"><button type="button" onClick={() => exportRowsToCsv('clinic-fefo', clinicFefoItems as unknown as Record<string, unknown>[])} className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">تصدير CSV</button></div><ReportExportBar
               title="ملخص مخزون العيادة FEFO"
               count={clinicFefoItems.length}
