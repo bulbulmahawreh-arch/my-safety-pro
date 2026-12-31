@@ -100,6 +100,15 @@ const ALLOWED_TABS: ActiveTabKey[] = [
   'risk_analysis',
   'ready_forms',
   'settings_zones',
+
+  'inspections',
+  'clinic_fefo',
+  'fire_systems',
+  'fleet_safety',
+  'trainings',
+  'permits_ptw',
+  'ppe_uniforms',
+  'emergency_drills',
 ];
 
 function formatTaskStatusAr(status: unknown): string {
@@ -867,6 +876,7 @@ export default function HomePage() {
     </>
   );
 }
+
 
 
 
