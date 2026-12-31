@@ -15,6 +15,7 @@ import { logAudit } from '../lib/safetySync';
 import React, { Component, type ErrorInfo, type ReactNode, useEffect, useMemo, useState, useCallback } from 'react';
 import BrandLogo from '../components/BrandLogo';
 import { useLanguage } from '../i18n/LanguageContext';
+import { pickLocale } from '../i18n/tabsDictionary';
 import SafetyRecordsTab from '../components/tabs/SafetyRecordsTab';
 import ClinicEmergencyTab from '../components/tabs/ClinicEmergencyTab';
 import EvacuationPlanTab from '../components/tabs/EvacuationPlanTab';
@@ -589,7 +590,7 @@ export default function HomePage() {
     { id: 'qr', label: 'رمز QR', badge: 'QR', onClick: () => openEquipmentSection('qr') },
     { id: 'inspect', label: 'فحص ميداني', badge: 'INSP', onClick: () => setActiveTab('risk_analysis') },
     { id: 'clinic', label: 'العيادة', badge: '+', onClick: () => setActiveTab('clinic_emergency') },
-    { id: 'permits', label: 'التصاريح', badge: 'PTW', onClick: () => openEquipmentSection('permits') },
+    { id: 'permits', label: pickLocale(locale, 'التصاريح والمعدات', 'Permits & Equipment'), badge: 'PTW', onClick: () => openEquipmentSection('permits') },
   ];
 
   const moduleTiles: MobileQuickAction[] = [
@@ -598,7 +599,7 @@ export default function HomePage() {
     { id: 'ppe', label: 'معدات الوقاية', badge: 'PPE', onClick: () => openEquipmentSection('vehicles') },
     { id: 'alarms', label: 'الإنذار', badge: 'ALM', onClick: () => openEquipmentSection('alarms') },
     { id: 'training', label: 'التدريب', badge: 'TRN', onClick: () => setActiveTab('training_awareness') },
-    { id: 'analysis', label: 'تحليل المخاطر', badge: 'RSK', onClick: () => setActiveTab('risk_analysis') },
+    { id: 'analysis', label: pickLocale(locale, 'تحليل المخاطر', 'Risk Analysis'), badge: 'RSK', onClick: () => setActiveTab('risk_analysis') },
     { id: 'forms', label: 'النماذج', badge: 'FRM', onClick: () => setActiveTab('ready_forms') },
     { id: 'settings', label: 'الإعدادات', badge: 'SET', onClick: () => setActiveTab('settings_zones') },
   ];
@@ -616,7 +617,7 @@ export default function HomePage() {
 
   const mobileNavItems: MobileNavItem[] = [
     { id: 'home', label: 'الرئيسية', onClick: () => setActiveTab('safety_risk') },
-    { id: 'permits', label: 'التصاريح', onClick: () => openEquipmentSection('permits') },
+    { id: 'permits', label: pickLocale(locale, 'التصاريح والمعدات', 'Permits & Equipment'), onClick: () => openEquipmentSection('permits') },
     { id: 'map', label: 'الخريطة', onClick: () => setActiveTab('evacuation_plan') },
     { id: 'reports', label: 'التقارير', onClick: () => setActiveTab('risk_analysis') },
     { id: 'more', label: 'المزيد', onClick: () => setActiveTab('ready_forms') },
