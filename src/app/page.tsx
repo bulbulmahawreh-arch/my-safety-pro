@@ -186,6 +186,72 @@ export default function HomePage() {
   const [permitsPtw, setPermitsPtw] = useState<PermitToWorkEntry[]>(() => loadExtraTabState<PermitToWorkEntry[]>('permits_ptw', [], resolvedWorkspaceId));
   const [ppeUniforms, setPpeUniforms] = useState<PpeUniformEntry[]>(() => loadExtraTabState<PpeUniformEntry[]>('ppe_uniforms', [], resolvedWorkspaceId));
   const [emergencyDrills, setEmergencyDrills] = useState<EmergencyDrillEntry[]>(() => loadExtraTabState<EmergencyDrillEntry[]>('emergency_drills', [], resolvedWorkspaceId));
+
+  const handleAddExtraTabRecord = (
+    tabKey:
+      | 'fire_systems'
+      | 'fleet_safety'
+      | 'trainings'
+      | 'permits_ptw'
+      | 'ppe_uniforms'
+      | 'emergency_drills'
+  ) => {
+    const id = `${tabKey}-${Date.now()}`;
+    const today = new Date().toISOString().slice(0, 10);
+
+    if (tabKey === 'fire_systems') {
+      const next: FirePanelEntry[] = [
+        { id, panelName: 'Qastal Alarm Panel', loopOrZone: 'Qastal', status: 'Normal', nextServiceDate: today },
+        ...firePanels,
+      ];
+      setFirePanels(next);
+      saveExtraTabState('fire_systems', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'fleet_safety') {
+      const next: FleetEntry[] = [
+        { id, plateOrCode: 'FLT-NEW', vehicleModel: 'Operations Vehicle', registrationExpiry: today, ready: true },
+        ...fleetVehicles,
+      ];
+      setFleetVehicles(next);
+      saveExtraTabState('fleet_safety', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'trainings') {
+      const next: TrainingEntry[] = [
+        { id, courseTitle: 'HSE Training', attendeesCount: 1, completedDate: today, renewalDate: today },
+        ...extraTrainings,
+      ];
+      setExtraTrainings(next);
+      saveExtraTabState('trainings', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'permits_ptw') {
+      const next: PermitToWorkEntry[] = [
+        { id, permitType: 'General', zone: 'Qastal', contractorOrTeam: 'Safety Team', status: 'Pending', expiresAt: today },
+        ...permitsPtw,
+      ];
+      setPermitsPtw(next);
+      saveExtraTabState('permits_ptw', next, resolvedWorkspaceId);
+      return;
+    }
+    if (tabKey === 'ppe_uniforms') {
+      const next: PpeUniformEntry[] = [
+        { id, employeeOrDept: 'Safety Dept', itemName: 'PPE Item', sizeOrSpec: 'Standard', issuedAt: today, nextReplacementAt: today },
+        ...ppeUniforms,
+      ];
+      setPpeUniforms(next);
+      saveExtraTabState('ppe_uniforms', next, resolvedWorkspaceId);
+      return;
+    }
+    const next: EmergencyDrillEntry[] = [
+      { id, siteName: 'Qastal', drillType: 'Evacuation', assemblyPoint: 'Main Assembly Point', drillDate: today, durationMinutes: 15 },
+      ...emergencyDrills,
+    ];
+    setEmergencyDrills(next);
+    saveExtraTabState('emergency_drills', next, resolvedWorkspaceId);
+  };
+
   const [isSmartAssistantOpen, setIsSmartAssistantOpen] = useState(false);
   const [hasHydratedTab, setHasHydratedTab] = useState<boolean>(false);
   const [mobileSearch, setMobileSearch] = useState<string>('');
@@ -730,12 +796,12 @@ export default function HomePage() {
             />
           )}
           {activeTab === 'clinic_fefo' && <ClinicFefoTab items={clinicFefoItems} />}
-          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels} />}
-          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles} />}
-          {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} />}
-          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw} />}
-          {activeTab === 'ppe_uniforms' && <PpeUniformsTab entries={ppeUniforms} />}
-          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills} />}
+          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels} onAdd={() => handleAddExtraTabRecord('fire_systems')} />}
+          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles} onAdd={() => handleAddExtraTabRecord('fleet_safety')} />}
+          {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => handleAddExtraTabRecord('trainings')} />}
+          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw} onAdd={() => handleAddExtraTabRecord('permits_ptw')} />}
+          {activeTab === 'ppe_uniforms' && <PpeUniformsTab entries={ppeUniforms} onAdd={() => handleAddExtraTabRecord('ppe_uniforms')} />}
+          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills} onAdd={() => handleAddExtraTabRecord('emergency_drills')} />}
     </TabErrorBoundary>
   );
 
@@ -897,7 +963,6 @@ export default function HomePage() {
     </>
   );
 }
-
 
 
 
