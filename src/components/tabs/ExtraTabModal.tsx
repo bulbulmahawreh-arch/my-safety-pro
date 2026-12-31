@@ -1,3 +1,5 @@
+import { AuditBadgeList } from '../ui/AuditBadgeList';
+import type { AuditEntry } from '../../lib/recordGovernance';
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -87,6 +89,15 @@ export function ExtraTabModal({
           </button>
         </div>
 
+        {mode === 'edit' && (
+          <div className="px-5 pt-4">
+            <AuditBadgeList
+              updatedAt={String(values?.updatedAt ?? initialValues?.updatedAt ?? '')}
+              updatedBy={String(values?.updatedBy ?? initialValues?.updatedBy ?? '')}
+              auditLog={Array.isArray(values?.auditLog) ? (values.auditLog as AuditEntry[]) : Array.isArray(initialValues?.auditLog) ? (initialValues.auditLog as AuditEntry[]) : []}
+            />
+          </div>
+        )}
         <form onSubmit={handleSubmit} className="space-y-4 p-5">
         {formError && <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">{formError}</div>}
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
