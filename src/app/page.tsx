@@ -19,6 +19,7 @@ import { exportRowsToCsv } from '../lib/csvExport';
 import { attachAuditMetadata, type AuditEntry } from '../lib/recordGovernance';
 import { KpiSummaryStrip, type KpiSummaryItem } from '../components/ui/KpiSummaryStrip';
 import { ReportExportBar } from '../components/ui/ReportExportBar';
+import { PrintReportHeader } from '../components/ui/PrintReportHeader';
 import { ClinicFefoTab } from '../components/tabs/ClinicFefoTab';
 import { ExtraTabModal, type ExtraModalField } from '../components/tabs/ExtraTabModal';
 import { EmergencyDrillsTab } from '../components/tabs/EmergencyDrillsTab';
