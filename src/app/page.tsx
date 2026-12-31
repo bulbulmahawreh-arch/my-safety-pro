@@ -306,6 +306,38 @@ export default function HomePage() {
     setExtraModalState({ open: true, mode: 'edit', tabKey, initialValues: { ...item } });
   };
 
+  const exportExtraTabCsv = (
+    tabKey: 'fire_systems' | 'fleet_safety' | 'trainings' | 'permits_ptw' | 'ppe_uniforms' | 'emergency_drills',
+    rows: Record<string, unknown>[]
+  ) => {
+    if (!rows.length) return;
+    const headers = Array.from(
+      rows.reduce((set, row) => {
+        Object.keys(row).forEach((k) => set.add(k));
+        return set;
+      }, new Set<string>())
+    );
+    const escapeCell = (val: unknown) => {
+      const str = String(val ?? '').replace(/"/g, '""');
+      return `"${str}"`;
+    };
+    const csvLines = [
+      headers.map(escapeCell).join(','),
+      ...rows.map((row) => headers.map((h) => escapeCell(row[h])).join(',')),
+    ];
+    const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], {
+      type: 'text/csv;charset=utf-8;',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    link.href = url;
+    link.download = `my-safety-pro-${tabKey}-${dateStamp}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
   const handleSaveExtraModal = (values: Record<string, any>) => {
     const { mode, tabKey } = extraModalState;
     const id = values.id || `${tabKey}-${Date.now()}`;
