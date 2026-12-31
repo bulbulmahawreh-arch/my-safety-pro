@@ -677,3 +677,34 @@ thead th {
 .tabs-bar button, .tabs-bar [role="tab"] { flex: 0 0 auto; white-space: nowrap; font-size: 0.875rem; padding: 0.5rem 0.75rem; }
 .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
+
+
+/* Compact KPI cards sizing */
+.kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.625rem !important;
+}
+@media (min-width: 640px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+}
+.kpi-grid > div,
+.kpi-grid > button,
+.kpi-card {
+  min-height: 74px !important;
+  max-height: 92px !important;
+  padding: 0.625rem 0.875rem !important;
+  border-radius: 0.75rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+.kpi-grid .kpi-value,
+.kpi-card .kpi-value {
+  font-size: 1.5rem !important;
+  line-height: 1.15 !important;
+  font-variant-numeric: tabular-nums !important;
+}
