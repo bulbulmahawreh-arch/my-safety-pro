@@ -11,3 +11,7 @@
    npm run dev
    ```
 3. افتح المتصفح على `http://localhost:3000` واضغط `Ctrl + Shift + R`.
+## v1.0-audit-ready
+- **Governance & Audit Trail:** Centralized record metadata with `AuditBadgeList` inside `ExtraTabModal` edit mode.
+- **Exports & Printing:** Unified `ReportExportBar` with UTF-8 BOM CSV export and `@media print` controls.
+- **Executive Print Headers:** Added `PrintReportHeader` for inspection and FEFO clinic summaries.
