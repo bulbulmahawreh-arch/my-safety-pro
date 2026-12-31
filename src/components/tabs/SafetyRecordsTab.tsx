@@ -423,20 +423,20 @@ export function SafetyRecordsTab({
 
   return (
     <div className="msp-page-shell space-y-6 pb-24 text-cyan-950" dir={isAr ? 'rtl' : 'ltr'}>
-      <div className="grid grid-cols-2 gap-3 pb-2 md:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+      <div className="kpi-grid grid grid-cols-2 gap-2 pb-2 md:grid-cols-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 kpi-card px-3 py-2">
           <div className="text-[16px] font-medium text-slate-700">{isAr ? 'إجمالي السجلات' : 'Total Records'}</div>
           <div className="mt-1 text-2xl font-bold text-cyan-950">{stats.total}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 kpi-card px-3 py-2">
           <div className="text-[16px] font-medium text-slate-700">{isAr ? 'مفتوح' : 'Open'}</div>
           <div className="mt-1 text-2xl font-bold text-amber-900">{stats.open}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 kpi-card px-3 py-2">
           <div className="text-[16px] font-medium text-slate-700">{isAr ? 'قيد المعالجة' : 'In Progress'}</div>
           <div className="mt-1 text-2xl font-bold text-teal-900">{stats.inProgress}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 kpi-card px-3 py-2">
           <div className="text-[16px] font-medium text-slate-700">{isAr ? 'مغلق' : 'Closed'}</div>
           <div className="mt-1 text-2xl font-bold text-emerald-900">{stats.closed}</div>
         </div>
