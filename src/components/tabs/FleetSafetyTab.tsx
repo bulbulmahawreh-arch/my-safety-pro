@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 import React from "react";
 import type { FleetEntry } from "./extraTabsTypes";
 
-export function FleetSafetyTab({ vehicles }: { vehicles: FleetEntry[] }) {
+export function FleetSafetyTab({ vehicles, onAdd }: { vehicles: FleetEntry[]; onAdd?: () => void }) {
   return (
     <div className="overflow-x-auto rounded-xl border">
       <table className="w-full text-right text-sm">

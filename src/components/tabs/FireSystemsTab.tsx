@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 import React from "react";
 import type { FirePanelEntry } from "./extraTabsTypes";
 
-export function FireSystemsTab({ panels }: { panels: FirePanelEntry[] }) {
+export function FireSystemsTab({ panels, onAdd }: { panels: FirePanelEntry[]; onAdd?: () => void }) {
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {panels.map((p) => (

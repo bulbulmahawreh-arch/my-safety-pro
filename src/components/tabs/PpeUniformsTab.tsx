@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 import React from "react";
 import type { PpeUniformEntry } from "./extraTabsPhaseTwoTypes";
 
-export function PpeUniformsTab({ entries }: { entries: PpeUniformEntry[] }) {
+export function PpeUniformsTab({ entries, onAdd }: { entries: PpeUniformEntry[]; onAdd?: () => void }) {
   return (
     <div className="overflow-x-auto rounded-xl border">
       <table className="w-full text-right text-sm">

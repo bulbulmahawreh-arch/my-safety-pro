@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 import React from "react";
 import type { TrainingEntry } from "./extraTabsTypes";
 
-export function TrainingsTab({ sessions }: { sessions: TrainingEntry[] }) {
+export function TrainingsTab({ sessions, onAdd }: { sessions: TrainingEntry[]; onAdd?: () => void }) {
   return (
     <div className="overflow-x-auto rounded-xl border">
       <table className="w-full text-right text-sm">

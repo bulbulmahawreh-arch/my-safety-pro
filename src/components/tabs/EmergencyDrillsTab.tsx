@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 import React from "react";
 import type { EmergencyDrillEntry } from "./extraTabsPhaseTwoTypes";
 
-export function EmergencyDrillsTab({ drills }: { drills: EmergencyDrillEntry[] }) {
+export function EmergencyDrillsTab({ drills, onAdd }: { drills: EmergencyDrillEntry[]; onAdd?: () => void }) {
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {drills.map((d) => (

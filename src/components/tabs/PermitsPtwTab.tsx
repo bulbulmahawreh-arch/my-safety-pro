@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 import React from "react";
 import type { PermitToWorkEntry } from "./extraTabsPhaseTwoTypes";
 
-export function PermitsPtwTab({ permits }: { permits: PermitToWorkEntry[] }) {
+export function PermitsPtwTab({ permits, onAdd }: { permits: PermitToWorkEntry[]; onAdd?: () => void }) {
   return (
     <div className="overflow-x-auto rounded-xl border">
       <table className="w-full text-right text-sm">
