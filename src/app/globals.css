@@ -723,3 +723,31 @@ thead th {
   white-space: nowrap !important;
   flex-shrink: 0 !important;
 }
+
+
+/* Records tab layout polish */
+html, body {
+  background: linear-gradient(180deg, #e0e7ff 0%, #eef2ff 55%, #e6ecff 100%) !important;
+  color: #0f172a !important;
+}
+.records-shell {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.records-shell > section, .records-shell > div.rounded-2xl, .records-shell > div.bg-white {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(99, 102, 241, 0.22) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 6px 20px rgba(30, 41, 59, 0.05) !important;
+}
+.records-kpi-grid > div, .records-kpi-grid > button {
+  min-height: 70px !important;
+  max-height: 82px !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+}
+.records-shell .grid-cols-3 > button, .records-shell [role='group'] > button {
+  min-height: 40px !important;
+  padding-block: 0.45rem !important;
+  font-weight: 600 !important;
+}
