@@ -111,3 +111,59 @@ export function repairCorruptedExtraTabKeys(
 
   return { repairedKeys };
 }
+export interface ExtraTabDomainMetric {
+  domain: ExtraTabDomainKey;
+  storageKey: string;
+  exists: boolean;
+  bytes: number;
+  recordCount: number | null;
+  isEmpty: boolean;
+  parseOk: boolean;
+}
+
+export function inspectExtraTabMetrics(
+  workspaceId?: string | null
+): ExtraTabDomainMetric[] {
+  if (typeof window === 'undefined') return [];
+
+  return ALL_DOMAINS.map((domain) => {
+    const storageKey = buildExtraTabStorageKey(domain, workspaceId);
+    const raw = window.localStorage.getItem(storageKey);
+    if (!raw) {
+      return {
+        domain,
+        storageKey,
+        exists: false,
+        bytes: 0,
+        recordCount: 0,
+        isEmpty: true,
+        parseOk: true,
+      };
+    }
+
+    const bytes = new TextEncoder().encode(raw).length;
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      const recordCount = Array.isArray(parsed) ? parsed.length : null;
+      return {
+        domain,
+        storageKey,
+        exists: true,
+        bytes,
+        recordCount,
+        isEmpty: Array.isArray(parsed) ? parsed.length === 0 : false,
+        parseOk: true,
+      };
+    } catch {
+      return {
+        domain,
+        storageKey,
+        exists: true,
+        bytes,
+        recordCount: null,
+        isEmpty: false,
+        parseOk: false,
+      };
+    }
+  });
+}
