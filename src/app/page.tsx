@@ -16,6 +16,7 @@ import { logAudit } from '../lib/safetySync';
 
 import React, { Component, type ErrorInfo, type ReactNode, useEffect, useMemo, useState, useCallback } from 'react';
 import { ClinicFefoTab } from '../components/tabs/ClinicFefoTab';
+import { ExtraTabModal, type ExtraModalField } from '../components/tabs/ExtraTabModal';
 import { EmergencyDrillsTab } from '../components/tabs/EmergencyDrillsTab';
 import { FireSystemsTab } from '../components/tabs/FireSystemsTab';
 import { FleetSafetyTab } from '../components/tabs/FleetSafetyTab';
@@ -187,7 +188,197 @@ export default function HomePage() {
   const [ppeUniforms, setPpeUniforms] = useState<PpeUniformEntry[]>(() => loadExtraTabState<PpeUniformEntry[]>('ppe_uniforms', [], resolvedWorkspaceId));
   const [emergencyDrills, setEmergencyDrills] = useState<EmergencyDrillEntry[]>(() => loadExtraTabState<EmergencyDrillEntry[]>('emergency_drills', [], resolvedWorkspaceId));
 
-    const handleDeleteExtraTabRecord = (tabKey: string, id: string) => {
+      const [extraModalState, setExtraModalState] = useState<{
+    open: boolean;
+    mode: 'add' | 'edit';
+    tabKey: 'fire_systems' | 'fleet_safety' | 'trainings' | 'permits_ptw' | 'ppe_uniforms' | 'emergency_drills';
+    initialValues: Record<string, any>;
+  }>({
+    open: false,
+    mode: 'add',
+    tabKey: 'fire_systems',
+    initialValues: {},
+  });
+
+  const getExtraModalConfig = (
+    tabKey: 'fire_systems' | 'fleet_safety' | 'trainings' | 'permits_ptw' | 'ppe_uniforms' | 'emergency_drills'
+  ): { title: string; fields: ExtraModalField[] } => {
+    if (tabKey === 'fire_systems') {
+      return {
+        title: 'أنظمة الإنذار والحريق',
+        fields: [
+          { key: 'panelName', label: 'اسم اللوحة', type: 'text', required: true },
+          { key: 'loopOrZone', label: 'المنطقة / الحلقة', type: 'text' },
+          { key: 'status', label: 'الحالة', type: 'select', options: ['Normal', 'Fault', 'Maintenance'] },
+          { key: 'nextServiceDate', label: 'موعد الصيانة القادم', type: 'date' },
+        ],
+      };
+    }
+    if (tabKey === 'fleet_safety') {
+      return {
+        title: 'سلامة الأسطول',
+        fields: [
+          { key: 'plateOrCode', label: 'رقم اللوحة / الرمز', type: 'text', required: true },
+          { key: 'vehicleModel', label: 'الطراز', type: 'text', required: true },
+          { key: 'registrationExpiry', label: 'انتهاء الترخيص', type: 'date' },
+          { key: 'ready', label: 'جاهزة للتشغيل', type: 'checkbox' },
+        ],
+      };
+    }
+    if (tabKey === 'trainings') {
+      return {
+        title: 'التدريب والسلامة',
+        fields: [
+          { key: 'courseTitle', label: 'عنوان الدورة', type: 'text', required: true },
+          { key: 'attendeesCount', label: 'عدد المتدربين', type: 'number' },
+          { key: 'completedDate', label: 'تاريخ التنفيذ', type: 'date' },
+          { key: 'renewalDate', label: 'تاريخ التجديد', type: 'date' },
+        ],
+      };
+    }
+    if (tabKey === 'permits_ptw') {
+      return {
+        title: 'تصاريح العمل (PTW)',
+        fields: [
+          { key: 'permitType', label: 'نوع التصريح', type: 'select', options: ['Hot Work', 'Confined Space', 'LOTO', 'General'] },
+          { key: 'zone', label: 'الموقع / المنطقة', type: 'text' },
+          { key: 'contractorOrTeam', label: 'المقاول / الفريق', type: 'text' },
+          { key: 'status', label: 'الحالة', type: 'select', options: ['Pending', 'Approved', 'Closed', 'Expired'] },
+          { key: 'expiresAt', label: 'تاريخ الانتهاء', type: 'date' },
+        ],
+      };
+    }
+    if (tabKey === 'ppe_uniforms') {
+      return {
+        title: 'معدات الحماية والزي',
+        fields: [
+          { key: 'itemName', label: 'اسم العنصر', type: 'text', required: true },
+          { key: 'employeeOrDept', label: 'المستفيد / القسم', type: 'text', required: true },
+          { key: 'sizeOrSpec', label: 'المقاس / المواصفة', type: 'text' },
+          { key: 'issuedAt', label: 'تاريخ الصرف', type: 'date' },
+          { key: 'nextReplacementAt', label: 'موعد الاستبدال', type: 'date' },
+        ],
+      };
+    }
+    return {
+      title: 'تمارين الطوارئ',
+      fields: [
+        { key: 'siteName', label: 'الموقع', type: 'text', required: true },
+        { key: 'drillType', label: 'نوع التمرين', type: 'select', options: ['Evacuation', 'Fire Alarm', 'Spill'] },
+        { key: 'assemblyPoint', label: 'نقطة التجمع', type: 'text' },
+          { key: 'durationMinutes', label: 'المدة (دقائق)', type: 'number' },
+        { key: 'drillDate', label: 'تاريخ التمرين', type: 'date' },
+      ],
+    };
+  };
+
+  const openAddExtraModal = (
+    tabKey: 'fire_systems' | 'fleet_safety' | 'trainings' | 'permits_ptw' | 'ppe_uniforms' | 'emergency_drills'
+  ) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const defaults: Record<string, Record<string, any>> = {
+      fire_systems: { panelName: 'Panel-New', loopOrZone: 'Main Zone', status: 'Normal', nextServiceDate: today },
+      fleet_safety: { plateOrCode: 'FLT-NEW', vehicleModel: 'Operations Vehicle', registrationExpiry: today, ready: true },
+      trainings: { courseTitle: 'HSE Training', attendeesCount: 1, completedDate: today, renewalDate: today },
+      permits_ptw: { permitType: 'General', zone: 'Qastal', contractorOrTeam: 'Safety Team', status: 'Pending', expiresAt: today },
+      ppe_uniforms: { itemName: 'PPE Item', employeeOrDept: 'Safety Dept', sizeOrSpec: 'Standard', issuedAt: today, nextReplacementAt: today },
+      emergency_drills: { siteName: 'Qastal Plant', drillType: 'Evacuation', assemblyPoint: 'Main Gate', durationMinutes: 15, drillDate: today },
+    };
+    setExtraModalState({ open: true, mode: 'add', tabKey, initialValues: defaults[tabKey] });
+  };
+
+  const openEditExtraModal = (
+    tabKey: 'fire_systems' | 'fleet_safety' | 'trainings' | 'permits_ptw' | 'ppe_uniforms' | 'emergency_drills',
+    item: any
+  ) => {
+    setExtraModalState({ open: true, mode: 'edit', tabKey, initialValues: { ...item } });
+  };
+
+  const handleSaveExtraModal = (values: Record<string, any>) => {
+    const { mode, tabKey } = extraModalState;
+    const id = values.id || `${tabKey}-${Date.now()}`;
+
+    if (tabKey === 'fire_systems') {
+      const allowed: FirePanelEntry['status'][] = ['Normal', 'Fault', 'Maintenance'];
+      const status = allowed.includes(values.status) ? values.status : 'Normal';
+      const entry: FirePanelEntry = {
+        id,
+        panelName: String(values.panelName || 'Panel').trim(),
+        loopOrZone: String(values.loopOrZone || 'Zone').trim(),
+        status,
+        nextServiceDate: String(values.nextServiceDate || ''),
+      };
+      const next = mode === 'add' ? [entry, ...firePanels] : firePanels.map((x) => (x.id === id ? entry : x));
+      setFirePanels(next);
+      saveExtraTabState('fire_systems', next, resolvedWorkspaceId);
+    } else if (tabKey === 'fleet_safety') {
+      const entry: FleetEntry = {
+        id,
+        plateOrCode: String(values.plateOrCode || 'FLT').trim(),
+        vehicleModel: String(values.vehicleModel || 'Vehicle').trim(),
+        registrationExpiry: String(values.registrationExpiry || ''),
+        ready: Boolean(values.ready),
+      };
+      const next = mode === 'add' ? [entry, ...fleetVehicles] : fleetVehicles.map((x) => (x.id === id ? entry : x));
+      setFleetVehicles(next);
+      saveExtraTabState('fleet_safety', next, resolvedWorkspaceId);
+    } else if (tabKey === 'trainings') {
+      const entry: TrainingEntry = {
+        id,
+        courseTitle: String(values.courseTitle || 'Training').trim(),
+        attendeesCount: Number(values.attendeesCount) || 0,
+        completedDate: String(values.completedDate || ''),
+        renewalDate: String(values.renewalDate || ''),
+      };
+      const next = mode === 'add' ? [entry, ...extraTrainings] : extraTrainings.map((x) => (x.id === id ? entry : x));
+      setExtraTrainings(next);
+      saveExtraTabState('trainings', next, resolvedWorkspaceId);
+    } else if (tabKey === 'permits_ptw') {
+      const allowedTypes: PermitToWorkEntry['permitType'][] = ['Hot Work', 'Confined Space', 'LOTO', 'General'];
+      const allowedStatus: PermitToWorkEntry['status'][] = ['Pending', 'Approved', 'Closed', 'Expired'];
+      const entry: PermitToWorkEntry = {
+        id,
+        permitType: allowedTypes.includes(values.permitType) ? values.permitType : 'General',
+        zone: String(values.zone || '').trim(),
+        contractorOrTeam: String(values.contractorOrTeam || '').trim(),
+        status: allowedStatus.includes(values.status) ? values.status : 'Pending',
+        expiresAt: String(values.expiresAt || ''),
+      };
+      const next = mode === 'add' ? [entry, ...permitsPtw] : permitsPtw.map((x) => (x.id === id ? entry : x));
+      setPermitsPtw(next);
+      saveExtraTabState('permits_ptw', next, resolvedWorkspaceId);
+    } else if (tabKey === 'ppe_uniforms') {
+      const entry: PpeUniformEntry = {
+        id,
+        itemName: String(values.itemName || '').trim(),
+        employeeOrDept: String(values.employeeOrDept || '').trim(),
+        sizeOrSpec: String(values.sizeOrSpec || '').trim(),
+        issuedAt: String(values.issuedAt || ''),
+        nextReplacementAt: String(values.nextReplacementAt || ''),
+      };
+      const next = mode === 'add' ? [entry, ...ppeUniforms] : ppeUniforms.map((x) => (x.id === id ? entry : x));
+      setPpeUniforms(next);
+      saveExtraTabState('ppe_uniforms', next, resolvedWorkspaceId);
+    } else {
+            const allowedDrills: EmergencyDrillEntry['drillType'][] = ['Evacuation', 'Fire Alarm', 'Spill'];
+      const normalizedDrillType: EmergencyDrillEntry['drillType'] = allowedDrills.includes(values.drillType) ? values.drillType : 'Evacuation';
+      const entry: EmergencyDrillEntry = {
+        id,
+        siteName: String(values.siteName || '').trim(),
+        drillType: normalizedDrillType,
+        assemblyPoint: String(values.assemblyPoint || 'Main Gate').trim(),
+        durationMinutes: Number(values.durationMinutes) || 0,
+        drillDate: String(values.drillDate || ''),
+      };
+      const next = mode === 'add' ? [entry, ...emergencyDrills] : emergencyDrills.map((x) => (x.id === id ? entry : x));
+      setEmergencyDrills(next);
+      saveExtraTabState('emergency_drills', next, resolvedWorkspaceId);
+    }
+
+    setExtraModalState((prev) => ({ ...prev, open: false }));
+  };
+
+  const handleDeleteExtraTabRecord = (tabKey: string, id: string) => {
     if (!window.confirm('هل أنت متأكد من حذف هذا السجل؟')) return;
     if (tabKey === 'fire_systems') {
       const next = firePanels.filter((item) => item.id !== id);
@@ -903,12 +1094,12 @@ export default function HomePage() {
             />
           )}
           {activeTab === 'clinic_fefo' && <ClinicFefoTab items={clinicFefoItems} />}
-          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels} onAdd={() => handleAddExtraTabRecord('fire_systems')} onEdit={(item) => handleEditExtraTabRecord('fire_systems', item)} onDelete={(id) => handleDeleteExtraTabRecord('fire_systems', id)} />}
-          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles} onAdd={() => handleAddExtraTabRecord('fleet_safety')} onEdit={(item) => handleEditExtraTabRecord('fleet_safety', item)} onDelete={(id) => handleDeleteExtraTabRecord('fleet_safety', id)} />}
-          {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => handleAddExtraTabRecord('trainings')} onEdit={(item) => handleEditExtraTabRecord('trainings', item)} onDelete={(id) => handleDeleteExtraTabRecord('trainings', id)} />}
-          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw} onAdd={() => handleAddExtraTabRecord('permits_ptw')} onEdit={(item) => handleEditExtraTabRecord('permits_ptw', item)} onDelete={(id) => handleDeleteExtraTabRecord('permits_ptw', id)} />}
-          {activeTab === 'ppe_uniforms' && <PpeUniformsTab entries={ppeUniforms} onAdd={() => handleAddExtraTabRecord('ppe_uniforms')} onEdit={(item) => handleEditExtraTabRecord('ppe_uniforms', item)} onDelete={(id) => handleDeleteExtraTabRecord('ppe_uniforms', id)} />}
-          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills} onAdd={() => handleAddExtraTabRecord('emergency_drills')} onEdit={(item) => handleEditExtraTabRecord('emergency_drills', item)} onDelete={(id) => handleDeleteExtraTabRecord('emergency_drills', id)} />}
+          {activeTab === 'fire_systems' && <FireSystemsTab panels={firePanels} onAdd={() => openAddExtraModal('fire_systems')} onEdit={(item) => openEditExtraModal('fire_systems', item)} onDelete={(id) => handleDeleteExtraTabRecord('fire_systems', id)} />}
+          {activeTab === 'fleet_safety' && <FleetSafetyTab vehicles={fleetVehicles} onAdd={() => openAddExtraModal('fleet_safety')} onEdit={(item) => openEditExtraModal('fleet_safety', item)} onDelete={(id) => handleDeleteExtraTabRecord('fleet_safety', id)} />}
+          {activeTab === 'trainings' && <TrainingsTab sessions={extraTrainings} onAdd={() => openAddExtraModal('trainings')} onEdit={(item) => openEditExtraModal('trainings', item)} onDelete={(id) => handleDeleteExtraTabRecord('trainings', id)} />}
+          {activeTab === 'permits_ptw' && <PermitsPtwTab permits={permitsPtw} onAdd={() => openAddExtraModal('permits_ptw')} onEdit={(item) => openEditExtraModal('permits_ptw', item)} onDelete={(id) => handleDeleteExtraTabRecord('permits_ptw', id)} />}
+          {activeTab === 'ppe_uniforms' && <PpeUniformsTab entries={ppeUniforms} onAdd={() => openAddExtraModal('ppe_uniforms')} onEdit={(item) => openEditExtraModal('ppe_uniforms', item)} onDelete={(id) => handleDeleteExtraTabRecord('ppe_uniforms', id)} />}
+          {activeTab === 'emergency_drills' && <EmergencyDrillsTab drills={emergencyDrills} onAdd={() => openAddExtraModal('emergency_drills')} onEdit={(item) => openEditExtraModal('emergency_drills', item)} onDelete={(id) => handleDeleteExtraTabRecord('emergency_drills', id)} />}
     </TabErrorBoundary>
   );
 
