@@ -143,11 +143,50 @@ export function pickLocale(
   entryOrAr: LocaleEntry | string,
   en?: string
 ): string {
-  if (typeof entryOrAr === 'string') {
+  const EXTRA_PHRASES: Record<string, Partial<Record<Exclude<AppLocale, 'ar' | 'en'>, string>>> = {
+  'Permits & Equipment': {
+    fr: 'Permis et équipements',
+    hi: 'परमिट और उपकरण',
+    la: 'Permissus et instrumenta',
+    zh: '许可与设备',
+  },
+  'Risk Analysis': {
+    fr: 'Analyse des risques',
+    hi: 'जोखिम विश्लेषण',
+    la: 'Analysis periculorum',
+    zh: '风险分析',
+  },
+  'Vehicle & Equipment Safety Inspection Form': {
+    fr: "Fiche d'inspection sécurité véhicule et équipement",
+    hi: 'वाहन और उपकरण सुरक्षा निरीक्षण प्रपत्र',
+    la: 'Formula inspectionis vehiculi et apparatus',
+    zh: '车辆与设备安全检查表',
+  },
+  'Export CSV': {
+    fr: 'Exporter CSV',
+    hi: 'CSV निर्यात करें',
+    la: 'Exportare CSV',
+    zh: '导出 CSV',
+  },
+  'Vehicle / Plate No.': {
+    fr: 'Véhicule / N° de plaque',
+    hi: 'वाहन / प्लेट संख्या',
+    la: 'Vehiculum / Numerus laminae',
+    zh: '车辆 / 车牌号',
+  },
+  'Freight Distribution': {
+    fr: 'Distribution du fret',
+    hi: 'माल वितरण',
+    la: 'Distributio oneris',
+    zh: '货运配送',
+  },
+};
+
+if (typeof entryOrAr === 'string') {
     if (locale === 'ar') return entryOrAr;
     return en ?? entryOrAr;
   }
-  return entryOrAr[locale] ?? (locale === 'ar' ? entryOrAr.ar : entryOrAr.en) ?? entryOrAr.ar;
+  return entryOrAr[locale] ?? entryOrAr.en ?? entryOrAr.ar;
 }
 
 export function getOptionLabel<T extends string>(
