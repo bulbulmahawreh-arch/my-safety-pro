@@ -4,7 +4,8 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { ar, Dictionary } from "./ar";
 import { en } from "./en";
 
-export type Locale = "ar" | "en";
+import type { SupportedLocale } from "@/lib/i18n/config";
+export type Locale = SupportedLocale;
 
 interface LanguageContextType {
   locale: Locale;
