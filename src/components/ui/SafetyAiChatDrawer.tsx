@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useLocale } from "@/lib/i18n/context";
 import {
   AI_CHAT_STRINGS,
   SUPPORTED_LOCALES,

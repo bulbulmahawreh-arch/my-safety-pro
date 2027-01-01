@@ -1,6 +1,7 @@
 'use client';
 
-import { loadExtraTabState, saveExtraTabState } from '../services/extraTabsStorageService';
+import { loadExtraTabState, saveExtraTabState } from '../services/extraTabsStorageService';
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { SmartAssistantModal } from '../components/SmartAssistantModal';
 import { SyncQueueBar } from '../components/SyncQueueBar';
 import { loadLocalClinicLogs } from '../lib/clinicDemoAdapter';
@@ -1296,7 +1297,10 @@ export default function HomePage() {
                 );
               })}
             </nav>
-          </header>
+        <div className="mt-3 flex justify-end">
+          <LanguageSwitcher />
+        </div>
+      </header>
           {statusBanner && (
             <div className="ui-card flex items-center justify-between px-4 py-2.5 text-sm font-medium text-slate-800">
               <span>{statusBanner}</span>
