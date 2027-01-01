@@ -1,6 +1,7 @@
 'use client';
 
-import { loadExtraTabState, saveExtraTabState } from '../services/extraTabsStorageService';
+import { loadExtraTabState, saveExtraTabState } from '../services/extraTabsStorageService';
+
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { SmartAssistantModal } from '../components/SmartAssistantModal';
 import { SyncQueueBar } from '../components/SyncQueueBar';
@@ -1265,14 +1266,6 @@ export default function HomePage() {
                     ))}
                   </select>
                 )}
-                <button
-                  type="button"
-                  onClick={toggleLocale}
-                  aria-label={locale === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
-                  className="inline-flex shrink-0 items-center rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-sm font-bold text-cyan-950 whitespace-nowrap hover:bg-cyan-50"
-                >
-                  {locale === 'ar' ? 'EN' : 'العربية'}
-                </button>
               </div>
             </div>
 
