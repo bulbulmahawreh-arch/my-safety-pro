@@ -1,6 +1,10 @@
 import type { SupportedLocale } from "../config";
 import { arDictionary } from "./ar";
 import { enDictionary } from "./en";
+import { frDictionary } from "./fr";
+import { hiDictionary } from "./hi";
+import { laDictionary } from "./la";
+import { zhDictionary } from "./zh";
 
 export interface AppDictionary {
   common: {
@@ -30,10 +34,10 @@ export interface AppDictionary {
 const FALLBACK_DICTIONARIES: Record<SupportedLocale, AppDictionary> = {
   ar: arDictionary,
   en: enDictionary,
-  fr: enDictionary,
-  hi: enDictionary,
-  la: enDictionary,
-  zh: enDictionary,
+  fr: frDictionary,
+  hi: hiDictionary,
+  la: laDictionary,
+  zh: zhDictionary,
 };
 
 export function getDictionary(locale: SupportedLocale): AppDictionary {
