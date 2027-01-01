@@ -1,4 +1,5 @@
-export type AppLocale = 'ar' | 'en';
+import type { SupportedLocale } from "@/lib/i18n/config";
+export type AppLocale = SupportedLocale;
 export type RecordStatus = 'Open' | 'In Progress' | 'Closed';
 export type SeverityLevel = 'Low' | 'Medium' | 'High';
 
