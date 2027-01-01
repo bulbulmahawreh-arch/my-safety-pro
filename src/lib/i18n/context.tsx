@@ -35,6 +35,7 @@ export function LocaleProvider({
       document.cookie = `${LOCALE_COOKIE_NAME}=${next}; path=/; max-age=31536000; SameSite=Lax`;
       document.documentElement.lang = next;
       document.documentElement.dir = getLocaleDir(next);
+    window.dispatchEvent(new CustomEvent('msp:locale-change', { detail: next }));
     }
   };
 

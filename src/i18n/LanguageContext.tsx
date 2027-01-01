@@ -42,7 +42,19 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
     } catch {}
   };
-  const setLocale = (lang: Locale) => applyLocale(lang);
+    useEffect(() => {
+    const onLocaleChange = (e: Event) => {
+      const next = (e as CustomEvent<Locale>).detail;
+      if (next) {
+        setLocaleState(next);
+        document.documentElement.lang = next;
+        document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+      }
+    };
+    window.addEventListener("msp:locale-change", onLocaleChange);
+    return () => window.removeEventListener("msp:locale-change", onLocaleChange);
+  }, []);
+const setLocale = (lang: Locale) => applyLocale(lang);
   const toggleLocale = () => applyLocale(locale === "ar" ? "en" : "ar");
 
   const value: LanguageContextType = {
