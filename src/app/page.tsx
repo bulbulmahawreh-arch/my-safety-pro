@@ -972,13 +972,13 @@ export default function HomePage() {
 
   const navItems: { key: ActiveTabKey; label: string; icon: any }[] = [
   { key: 'safety_risk', label: locale === 'ar' ? '\u0633\u062c\u0644 \u0627\u0644\u0645\u062e\u0627\u0637\u0631 \u0648\u0627\u0644\u062a\u0641\u062a\u064a\u0634' : 'Safety Risk & Inspection', icon: ShieldAlert },
-  { key: 'clinic_emergency', label: locale === 'ar' ? '\u0627\u0644\u0639\u064a\u0627\u062f\u0629 \u0648\u0627\u0644\u0637\u0648\u0627\u0631\u0626' : 'Clinic & Emergency', icon: Siren },
-  { key: 'evacuation_plan', label: locale === 'ar' ? '\u062e\u0637\u0629 \u0627\u0644\u0625\u062e\u0644\u0627\u0621 \u0648\u0627\u0644\u0637\u0648\u0627\u0631\u0626' : 'Evacuation Plan', icon: BellRing },
-  { key: 'permits_equipment', label: locale === 'ar' ? '\u0627\u0644\u062a\u0635\u0627\u0631\u064a\u062d \u0648\u0627\u0644\u0645\u0639\u062f\u0627\u062a' : 'Permits & Equipment', icon: Flame },
-  { key: 'training_awareness', label: locale === 'ar' ? '\u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0648\u0627\u0644\u062a\u0648\u0639\u064a\u0629' : 'Training & Awareness', icon: GraduationCap },
-  { key: 'risk_analysis', label: locale === 'ar' ? '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0645\u062e\u0627\u0637\u0631' : 'Risk Analysis', icon: BarChart3 },
-  { key: 'ready_forms', label: locale === 'ar' ? '\u0627\u0644\u0646\u0645\u0627\u0630\u062c \u0627\u0644\u062c\u0627\u0647\u0632\u0629' : 'Ready Forms', icon: FileCheck },
-  { key: 'settings_zones', label: locale === 'ar' ? '\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u0645\u0648\u0627\u0642\u0639' : 'Settings & Zones', icon: Settings },
+  { key: 'clinic_emergency', label: pickLocale(locale, dict.tabs.clinic, 'Clinic & Emergency'), icon: Siren },
+  { key: 'evacuation_plan', label: pickLocale(locale, dict.tabs.clinic, 'Evacuation Plan'), icon: BellRing },
+  { key: 'permits_equipment', label: pickLocale(locale, dict.tabs.permits, 'Permits & Equipment'), icon: Flame },
+  { key: 'training_awareness', label: pickLocale(locale, dict.tabs.training, 'Training & Awareness'), icon: GraduationCap },
+  { key: 'risk_analysis', label: pickLocale(locale, dict.tabs.risk, 'Risk Analysis'), icon: BarChart3 },
+  { key: 'ready_forms', label: pickLocale(locale, dict.tabs.forms, 'Ready Forms'), icon: FileCheck },
+  { key: 'settings_zones', label: pickLocale(locale, dict.tabs.settings, 'Settings & Zones'), icon: Settings },
 ];
 
   const activeNavLabel = navItems.find((n) => n.key === activeTab)?.label ?? '';
@@ -1062,7 +1062,7 @@ export default function HomePage() {
     { id: 'ppe', label: 'معدات الوقاية', badge: 'PPE', onClick: () => openEquipmentSection('vehicles') },
     { id: 'alarms', label: 'الإنذار', badge: 'ALM', onClick: () => openEquipmentSection('alarms') },
     { id: 'training', label: 'التدريب', badge: 'TRN', onClick: () => setActiveTab('training_awareness') },
-    { id: 'analysis', label: pickLocale(locale, 'تحليل المخاطر', 'Risk Analysis'), badge: 'RSK', onClick: () => setActiveTab('risk_analysis') },
+    { id: 'analysis', label: pickLocale(locale, dict.tabs.risk, 'Risk Analysis'), badge: 'RSK', onClick: () => setActiveTab('risk_analysis') },
     { id: 'forms', label: 'النماذج', badge: 'FRM', onClick: () => setActiveTab('ready_forms') },
     { id: 'settings', label: 'الإعدادات', badge: 'SET', onClick: () => setActiveTab('settings_zones') },
   ];
@@ -1243,10 +1243,10 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">
-                    {locale === 'ar' ? '\u0645\u0646\u0635\u0629 \u0633\u0644\u0627\u0645\u062a\u064a \u0627\u0644\u0645\u064a\u062f\u0627\u0646\u064a\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}
+                    {pickLocale(locale, dict.appTitle, 'Safety & HSE Platform')}
                   </h1>
                   <p className="line-clamp-2 text-sm sm:text-sm leading-tight text-cyan-700 sm:truncate sm:text-sm">
-                    {locale === 'ar' ? dict.appSubtitle : 'Unified light-cyan HSE workspace'}
+                    {pickLocale(locale, dict.appSubtitle, 'Unified light-cyan HSE workspace')}
                   </p>
                 </div>
               </div>
