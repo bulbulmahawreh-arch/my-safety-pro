@@ -5,6 +5,7 @@ import { SmartAssistantModal } from '../components/SmartAssistantModal';
 import { SyncQueueBar } from '../components/SyncQueueBar';
 import { loadLocalClinicLogs } from '../lib/clinicDemoAdapter';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
+import { SafetyAiChatDrawer } from '@/components/ui/SafetyAiChatDrawer';
 import MobileOneHandedShell, {
   type MobileNavItem,
   type MobileQuickAction,
@@ -1327,6 +1328,13 @@ export default function HomePage() {
           onSelectTab={(tab: string) => setActiveTab(tab as any)}
           openCount={openSafetyCount}
         />
+      {/* Smart Safety AI Drawer (Global Ready - Nabil Mahmoud Abdullah Mahawreh) */}
+      <section className="print:hidden mt-6">
+        <SafetyAiChatDrawer
+          workspaceId={resolvedWorkspaceId}
+          contextTab={typeof activeTab === 'string' ? activeTab : 'inspections'}
+        />
+      </section>
       </main>
     </>
   );
