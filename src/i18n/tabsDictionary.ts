@@ -37,37 +37,116 @@ export const SEVERITY_OPTIONS = [
 ] as const satisfies readonly BilingualOption<SeverityLevel>[];
 
 export const TABS_COMMON_LABELS = {
-  severity: { ar: 'الخطورة', en: 'Severity' },
-  status: { ar: 'الحالة', en: 'Status' },
-  dueDate: { ar: 'تاريخ الاستحقاق', en: 'Due Date' },
-  actions: { ar: 'الإجراءات', en: 'Actions' },
-  loading: { ar: 'جاري التحميل...', en: 'Loading records...' },
-  noMatches: { ar: 'لا توجد سجلات مطابقة.', en: 'No matching records.' },
-  delete: { ar: 'حذف', en: 'Delete' },
-  cancel: { ar: 'إلغاء', en: 'Cancel' },
-  confirmClose: { ar: 'تأكيد الإغلاق', en: 'Confirm Close' },
-  closureProofTitle: { ar: 'إثبات الإغلاق مطلوب', en: 'Closure Proof Required' },
+  severity: {
+    ar: 'الخطورة',
+    en: 'Severity',
+    fr: 'Gravité',
+    hi: 'गंभीरता',
+    la: 'Gravitas',
+    zh: '严重程度',
+  },
+  status: {
+    ar: 'الحالة',
+    en: 'Status',
+    fr: 'Statut',
+    hi: 'स्थिति',
+    la: 'Status',
+    zh: '状态',
+  },
+  dueDate: {
+    ar: 'تاريخ الاستحقاق',
+    en: 'Due Date',
+    fr: 'Échéance',
+    hi: 'नियत तिथि',
+    la: 'Dies debitus',
+    zh: '截止日期',
+  },
+  actions: {
+    ar: 'الإجراءات',
+    en: 'Actions',
+    fr: 'Actions',
+    hi: 'कार्रवाइयाँ',
+    la: 'Actiones',
+    zh: '操作',
+  },
+  loading: {
+    ar: 'جاري تحميل السجلات...',
+    en: 'Loading records...',
+    fr: 'Chargement des enregistrements...',
+    hi: 'रिकॉर्ड लोड हो रहे हैं...',
+    la: 'Acta onerantur...',
+    zh: '正在加载记录...',
+  },
+  noMatches: {
+    ar: 'لا توجد سجلات مطابقة.',
+    en: 'No matching records.',
+    fr: 'Aucun enregistrement correspondant.',
+    hi: 'कोई मेल खाता रिकॉर्ड नहीं मिला।',
+    la: 'Nulla acta congruentia.',
+    zh: '没有匹配的记录。',
+  },
+  delete: {
+    ar: 'حذف',
+    en: 'Delete',
+    fr: 'Supprimer',
+    hi: 'हटाएँ',
+    la: 'Delere',
+    zh: '删除',
+  },
+  cancel: {
+    ar: 'إلغاء',
+    en: 'Cancel',
+    fr: 'Annuler',
+    hi: 'रद्द करें',
+    la: 'Cancelare',
+    zh: '取消',
+  },
+  confirmClose: {
+    ar: 'تأكيد الإغلاق',
+    en: 'Confirm Close',
+    fr: 'Confirmer la fermeture',
+    hi: 'बंद करने की पुष्टि करें',
+    la: 'Clausuram confirma',
+    zh: '确认关闭',
+  },
+  closureProofTitle: {
+    ar: 'إثبات الإغلاق مطلوب',
+    en: 'Closure Proof Required',
+    fr: 'Preuve de clôture requise',
+    hi: 'बंद करने का प्रमाण आवश्यक',
+    la: 'Probatio clausurae requiritur',
+    zh: '需要关闭凭证',
+  },
   closureNotePlaceholder: {
-    ar: 'ملاحظة الإغلاق / الإجراء المنفّذ...',
+    ar: 'ملاحظة الإغلاق...',
     en: 'Closure note...',
+    fr: 'Note de clôture...',
+    hi: 'बंद करने का नोट...',
+    la: 'Nota clausurae...',
+    zh: '关闭备注...',
   },
   evidenceUrlPlaceholder: {
-    ar: 'رابط الدليل أو المرفق (اختياري)',
+    ar: 'رابط الدليل (اختياري)',
     en: 'Evidence URL (optional)',
-  },
-} as const;
+    fr: 'URL de preuve (facultatif)',
+    hi: 'प्रमाण URL (वैकल्पिक)',
+    la: 'URL probationis (optionalis)',
+    zh: '证据链接（可选）',
+  },} as const;
 
-export function pickLocale(locale: AppLocale, entry: { ar: string; en: string }): string;
+type LocaleEntry = Partial<Record<AppLocale, string>> & { ar: string; en: string };
+export function pickLocale(locale: AppLocale, entry: LocaleEntry): string;
 export function pickLocale(locale: AppLocale, ar: string, en: string): string;
 export function pickLocale(
   locale: AppLocale,
-  entryOrAr: { ar: string; en: string } | string,
+  entryOrAr: LocaleEntry | string,
   en?: string
 ): string {
   if (typeof entryOrAr === 'string') {
-    return locale === 'ar' ? entryOrAr : (en ?? entryOrAr);
+    if (locale === 'ar') return entryOrAr;
+    return en ?? entryOrAr;
   }
-  return locale === 'ar' ? entryOrAr.ar : entryOrAr.en;
+  return entryOrAr[locale] ?? (locale === 'ar' ? entryOrAr.ar : entryOrAr.en) ?? entryOrAr.ar;
 }
 
 export function getOptionLabel<T extends string>(
